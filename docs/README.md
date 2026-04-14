@@ -2,13 +2,14 @@
 
 Informações básicas do projeto.
 
-* **Projeto:** [NOME DO PROJETO]
-* **Repositório GitHub:** [LINK PARA O REPOSITÓRIO NO GITHUB]
+* **Projeto:** [ausência de coleta seletiva]
+* **Repositório GitHub:** [https://github.com/ICEI-PUC-Minas-PMGES-TI/pmg-es-2026-1-ti1-0427100-g11-ausencia-de-coleta-seletiva.git]
 * **Membros da equipe:**
 
-  * [Fulano](https://github.com/fulano) ⚠️ EXEMPLO ⚠️
-  * [Beltrano](https://github.com/beltrano) ⚠️ EXEMPLO ⚠️
-  * [Cicrano](https://github.com/cicrano) ⚠️ EXEMPLO ⚠️
+* [Tiago Belico](https://github.com/tiagoB140) 
+* [David Aurélio](https://github.com/DavidAurelio07)
+* [Saul Macedo](https://github.com/SaulMacedo) 
+* [Daniel Tsuruga](https://github.com/DanielTsuruga)
 
 A documentação do projeto é estruturada da seguinte forma:
 
