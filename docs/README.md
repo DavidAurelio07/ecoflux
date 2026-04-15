@@ -25,60 +25,29 @@ A documentação do projeto é estruturada da seguinte forma:
 
 # Contexto
 
-Detalhes sobre o espaço de problema, os objetivos do projeto, sua justificativa e público-alvo.
+O projeto aborda o problema do descarte incorreto de lixo e da baixa reciclagem, que acontecem tanto pela falta de informação quanto pela falta de acesso à coleta seletiva, além da pouca valorização dos catadores. O objetivo é tornar a reciclagem mais simples e acessível no dia a dia, ajudando as pessoas a entenderem como descartar corretamente e valorizando quem já faz parte desse processo. A proposta se justifica pelo impacto ambiental e social do problema, já que ele afeta a cidade e o trabalho de muitas pessoas. O público-alvo envolve a população em geral, catadores e gestores públicos, que juntos fazem parte da solução.
 
 ## Problema
 
-**✳️✳️✳️ COLOQUE AQUI O SEU TEXTO ✳️✳️✳️**
-
-> ⚠️ **APAGUE ESSA PARTE ANTES DE ENTREGAR SEU TRABALHO**
->
-> Nesse momento você deve apresentar o problema que a sua aplicação deve resolver. No entanto, não é a hora de comentar sobre a aplicação. Descreva também o contexto em que essa aplicação será usada, se houver: empresa, tecnologias, etc. Novamente, descreva apenas o que de fato existir, pois ainda não é a hora de apresentar requisitos detalhados ou projetos.
->
-> **Orientações**:
->
-> - [Objetivos, Problema de pesquisa e Justificativa](https://medium.com/@versioparole/objetivos-problema-de-pesquisa-e-justificativa-c98c8233b9c3)
-> - [Matriz Certezas, Suposições e Dúvidas](https://medium.com/educa%C3%A7%C3%A3o-fora-da-caixa/matriz-certezas-suposi%C3%A7%C3%B5es-e-d%C3%BAvidas-fa2263633655)
-> - [Brainstorming](https://www.euax.com.br/2018/09/brainstorming/)
+O problema está relacionado ao descarte incorreto de lixo e à baixa participação à reciclagem nas cidades, causados principalmente pela falta de informação da população e pela limitação da coleta seletiva em muitas regiões. Muitas pessoas não sabem como separar corretamente os lixos ou não têm acesso a um sistema eficiente de coleta, o que acaba prejudicando todo o processo. Além disso, os catadores, que são parte essencial da reciclagem, muitas vezes trabalham em condições pouco valorizadas. Esse cenário ocorre no contexto urbano, envolvendo a população, serviços públicos de limpeza e trabalhos de reciclagem já existentes, que nem sempre estão bem organizados.
 
 ## Objetivos
 
-**✳️✳️✳️ COLOQUE AQUI O SEU TEXTO ✳️✳️✳️**
+O objetivo geral deste trabalho é desenvolver um software capaz de ajudar a reduzir o descarte incorreto de lixo e melhorar a prática da reciclagem nas cidades, tornando esse processo mais simples e acessível para a população.
 
-> ⚠️ **APAGUE ESSA PARTE ANTES DE ENTREGAR SEU TRABALHO**
->
-> Aqui você deve descrever os objetivos do trabalho indicando que o objetivo geral é desenvolver um software para solucionar o problema apresentado acima. Apresente também alguns (pelo menos 2) objetivos específicos dependendo de onde você vai querer concentrar a sua prática investigativa, ou como você vai aprofundar no seu trabalho.
->
-> **Orientações**:
->
-> - [Objetivo geral e objetivo específico: como fazer e quais verbos utilizar](https://blog.mettzer.com/diferenca-entre-objetivo-geral-e-objetivo-especifico/)
+Como objetivos específicos, o trabalho busca: facilitar o acesso à informação sobre como separar corretamente os resíduos, ajudando as pessoas no cotidiano, melhorar a conexão entre população e serviços de coleta seletiva, tornando o processo mais eficiente, e compreender melhor os principais fatores que dificultam a reciclagem, para propor soluções que realmente funcionem na prática.
 
 ## Justificativa
 
-**✳️✳️✳️ COLOQUE AQUI O SEU TEXTO ✳️✳️✳️**
+A escolha desse tema se deve à sua importância no dia a dia das cidades, já que o descarte incorreto de lixo afeta o meio ambiente e o trabalho de diversas pessoas, como os catadores. Além disso, é um problema comum que muitas vezes acontece por falta de informação e dificuldade de acesso à coleta seletiva.
 
-> ⚠️ **APAGUE ESSA PARTE ANTES DE ENTREGAR SEU TRABALHO**
->
-> Descreva a importância ou a motivação para trabalhar com esta aplicação que você escolheu. Indique as razões pelas quais você escolheu seus objetivos específicos ou as razões para aprofundar em certos aspectos do software.
->
-> O grupo de trabalho pode fazer uso de questionários, entrevistas e dados estatísticos, que podem ser apresentados, com o objetivo de esclarecer detalhes do problema que será abordado pelo grupo.
->
-> **Orientações**:
->
-> - [Como montar a justificativa](https://guiadamonografia.com.br/como-montar-justificativa-do-tcc/)
+Os objetivos específicos foram definidos com foco em tornar a reciclagem mais simples e acessível, principalmente ajudando na falta de informação da população e na conexão com os serviços existentes. Esses pontos foram escolhidos porque têm grande impacto no funcionamento da reciclagem.
+
+Para entender melhor o problema, foram considerados dados e pesquisas sobre a coleta seletiva no Brasil, que mostram dificuldades no acesso e na separação correta dos resíduos.
 
 ## Público-Alvo
 
-**✳️✳️✳️ COLOQUE AQUI O SEU TEXTO ✳️✳️✳️**
-
-> ⚠️ **APAGUE ESSA PARTE ANTES DE ENTREGAR SEU TRABALHO**
->
-> Descreva o mercado para o qual a solução está sendo desenvolvida, detalhando um pouco mais sobre o perfil dos usuários: conhecimentos prévios, relação com a tecnologia, relações hierárquicas, etc. Adicione informações sobre o público-alvo por meio de uma descrição textual ou por meio do mapa de stakeholders, ou como o grupo achar mais conveniente.
->
-> **Orientações**:
->
-> - [Público-alvo: o que é, tipos, como definir seu público e exemplos](https://klickpages.com.br/blog/publico-alvo-o-que-e/)
-> - [Qual a diferença entre público-alvo e persona?](https://rockcontent.com/blog/diferenca-publico-alvo-e-persona/)
+A solução está inserida no contexto urbano, dentro da gestão de resíduos, envolvendo população, catadores e gestores públicos. A população, principal público-alvo, geralmente tem conhecimento básico sobre reciclagem, mas dificuldade em aplicar no dia a dia. A maioria tem acesso aos aparelhos eletrônicos, o que facilita o uso de soluções digitais simples. Já os catadores podem ter acesso mais limitado à tecnologia, enquanto os gestores públicos têm um papel mais estratégico na organização do sistema. Esses grupos são interdependentes: a população gera o lixo, os catadores atuam na reciclagem e os gestores organizam o processo.
 
 # Product Discovery
 
