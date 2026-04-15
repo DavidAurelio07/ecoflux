@@ -6,7 +6,7 @@ Escreva um ou dois parágrafo resumindo o objetivo do seu projeto.
 ## Alunos integrantes da equipe
 
 * Tiago Belico de Oliveira e Silva
-* Nome completo do aluno 2
+* Saul de Castro Macedo
 * Nome completo do aluno 3
 * Nome completo do aluno 4
 
