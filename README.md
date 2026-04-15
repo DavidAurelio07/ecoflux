@@ -7,13 +7,14 @@ Escreva um ou dois parágrafo resumindo o objetivo do seu projeto.
 
 * Tiago Belico de Oliveira e Silva
 * Saul de Castro Macedo
-* Nome completo do aluno 3
-* Nome completo do aluno 4
+* David Aurélio Pedrosa
+* Daniel Eiji Serra Tsuruga
 
 ## Professores responsáveis
 
-* Nome completo do professor 1
-* Nome completo do professor 2
+* Cleiton Silva Tavares
+* Ricardo Bruno da Cruz Costa
+* Rommel Vieira Carneiro
 
 
 

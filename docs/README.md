@@ -2,7 +2,7 @@
 
 Informações básicas do projeto.
 
-* **Projeto:** [ausência de coleta seletiva]
+* **Projeto:** [Ausência de Coleta Seletiva]
 * **Repositório GitHub:** [https://github.com/ICEI-PUC-Minas-PMGES-TI/pmg-es-2026-1-ti1-0427100-g11-ausencia-de-coleta-seletiva.git]
 * **Membros da equipe:**
 
@@ -21,7 +21,7 @@ A documentação do projeto é estruturada da seguinte forma:
 6. Solução
 7. Referências Bibliográficas
 
-✅ [Documentação de Design Thinking (MIRO)](files/processo-dt.pdf)
+✅ [Documentação de Design Thinking (MIRO)](files/G11-Miro.pdf)
 
 # Contexto
 
@@ -78,24 +78,18 @@ Uso da solução: App simples, comunicação clara
 
 2. João Silva — Catador (Operacional)
 
-Objetivo: Aumentar renda com coleta reciclável
-Dores: Renda instável, pouca valorização, falta de apoio
-Ganhos: Previsibilidade, reconhecimento, mais oportunidades
-Uso da solução: Ferramentas simples (rotas, pontos, pagamento)
+Objetivo: Aumentar renda com coleta reciclável. 
+Dores: Renda instável, pouca valorização, falta de apoio. 
+Ganhos: Previsibilidade, reconhecimento, mais oportunidades. 
+Uso da solução: Ferramentas simples (rotas, pontos, pagamento). 
 
 3. Gustavo Moura — Gestor Público (Estratégico)
 
-Objetivo: Reduzir custos e melhorar gestão de resíduos
-Dores: Falta de dados, ineficiência, pressão por resultados
-Ganhos: Eficiência, controle, transparência
-Uso da solução: Dashboards, métricas e planejamento
+Objetivo: Reduzir custos e melhorar gestão de resíduos. 
+Dores: Falta de dados, ineficiência, pressão por resultados. 
+Ganhos: Eficiência, controle, transparência. 
+Uso da solução: Dashboards, métricas e planejamento. 
 
-> **Orientações**:
->
-> - [Persona x Público-alvo](https://flammo.com.br/blog/persona-e-publico-alvo-qual-a-diferenca/)
-> - [O que é persona?](https://resultadosdigitais.com.br/blog/persona-o-que-e/)
-> - [Rock Content](https://rockcontent.com/blog/personas/)
-> - [Criar personas (Hotmart)](https://blog.hotmart.com/pt-br/como-criar-persona-negocio/)
 
 # Product Design
 
@@ -125,7 +119,7 @@ Com base na análise das personas foram identificadas as seguintes histórias de
 
 ![Persona2_Proposta](images/proposta_2.jpeg)
 
-##### Proposta de valor para Persona (Maria Clara)
+##### Proposta de valor para Persona (Gustavo Moura)
 
 ![Persona3_Proposta](images/proposta_3.jpeg)
 
@@ -195,21 +189,13 @@ Relação de ferramentas empregadas pelo grupo durante o projeto.
 
 Divisão de papéis no grupo e apresentação da estrutura da ferramenta de controle de tarefas (Kanban).
 
-![Exemplo de Kanban](images/exemplo-kanban.png)
+David : Pesquisa do problema, criação das personas, proposta de Valor e criação Wireframe
+Daniel: Pesquisa do problema, mapa de Stakeholders e Brainstorming de soluções
+Tiago: Proposta de valor , pesquisas  sobre o  problema e ajuda na criação do Wireframe
+Saul: Matriz CSD , criação das personas, pesquisar o problema de cada persona e organização da apresentação
 
-> ⚠️ **APAGUE ESSA PARTE ANTES DE ENTREGAR SEU TRABALHO**
->
-> Nesta parte do documento, você deve apresentar  o processo de trabalho baseado nas metodologias ágeis, a divisão de papéis e tarefas, as ferramentas empregadas e como foi realizada a gestão de configuração do projeto via GitHub.
->
-> Coloque detalhes sobre o processo de Design Thinking e a implementação do Framework Scrum seguido pelo grupo. O grupo poderá fazer uso de ferramentas on-line para acompanhar o andamento do projeto, a execução das tarefas e o status de desenvolvimento da solução.
->
-> **Orientações**:
->
-> - [Sobre Projects - GitHub Docs](https://docs.github.com/pt/issues/planning-and-tracking-with-projects/learning-about-projects/about-projects)
-> - [Gestão de projetos com GitHub | balta.io](https://balta.io/blog/gestao-de-projetos-com-github)
-> - [(460) GitHub Projects - YouTube](https://www.youtube.com/playlist?list=PLiO7XHcmTsldZR93nkTFmmWbCEVF_8F5H)
-> - [11 Passos Essenciais para Implantar Scrum no seu Projeto](https://mindmaster.com.br/scrum-11-passos/)
-> - [Scrum em 9 minutos](https://www.youtube.com/watch?v=XfvQWnRgxG0)
+![Controle de Tarefas](images/Recursos.png)
+
 
 # Solução Implementada
 
