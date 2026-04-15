@@ -2,13 +2,14 @@
 
 Informações básicas do projeto.
 
-* **Projeto:** [NOME DO PROJETO]
-* **Repositório GitHub:** [LINK PARA O REPOSITÓRIO NO GITHUB]
+* **Projeto:** [ausência de coleta seletiva]
+* **Repositório GitHub:** [https://github.com/ICEI-PUC-Minas-PMGES-TI/pmg-es-2026-1-ti1-0427100-g11-ausencia-de-coleta-seletiva.git]
 * **Membros da equipe:**
 
-  * [Fulano](https://github.com/fulano) ⚠️ EXEMPLO ⚠️
-  * [Beltrano](https://github.com/beltrano) ⚠️ EXEMPLO ⚠️
-  * [Cicrano](https://github.com/cicrano) ⚠️ EXEMPLO ⚠️
+* [Tiago Belico](https://github.com/tiagoB140) 
+* [David Aurélio](https://github.com/DavidAurelio07)
+* [Saul Macedo](https://github.com/SaulMacedo) 
+* [Daniel Tsuruga](https://github.com/DanielTsuruga)
 
 A documentação do projeto é estruturada da seguinte forma:
 
@@ -123,29 +124,28 @@ Com base na análise das personas foram identificadas as seguintes histórias de
 
 | EU COMO...`PERSONA` | QUERO/PRECISO ...`FUNCIONALIDADE`        | PARA ...`MOTIVO/VALOR`               |
 | --------------------- | ------------------------------------------ | -------------------------------------- |
-| Usuário do sistema   | Registrar minhas tarefas ⚠️ EXEMPLO ⚠️ | Não esquecer de fazê-las             |
-| Administrador         | Alterar permissões ⚠️ EXEMPLO ⚠️      | Permitir que possam administrar contas |
+| Maria Clara  | Sistema de coleta eficiente | Melhorar a qualidade do meio ambiente  |
+| João Silva    | Valorização em relação ao trabalho      | Melhorar a eficiência da coleta de lixo e garantir renda  |
+| Gustavo Moura | Criar soluções que sejam eficientes para a cidade | Melhorar a qualidade e garantir reconhecimento profissional |
 
-> ⚠️ **APAGUE ESSA PARTE ANTES DE ENTREGAR SEU TRABALHO**
->
-> Apresente aqui as histórias de usuário que são relevantes para o projeto de sua solução. As Histórias de Usuário consistem em uma ferramenta poderosa para a compreensão das necessidades de cada persona. Se possível, agrupe as histórias de usuário por contexto, para facilitar consultas recorrentes à essa parte do documento.
->
-> **Orientações**:
->
-> - [Histórias de usuários com exemplos e template](https://www.atlassian.com/br/agile/project-management/user-stories)
-> - [Como escrever boas histórias de usuário (User Stories)](https://medium.com/vertice/como-escrever-boas-users-stories-hist%C3%B3rias-de-usu%C3%A1rios-b29c75043fac)
+
 
 ## Proposta de Valor
 
 **✳️✳️✳️ APRESENTE O DIAGRAMA DA PROPOSTA DE VALOR PARA CADA PERSONA ✳️✳️✳️**
 
-##### Proposta de valor para Persona XPTO ⚠️ EXEMPLO ⚠️
+##### Proposta de valor para Persona (Maria Clara)
 
-![Exemplo de proposta de valor](images/exemplo-proposta-valor.png)
+![Persona1_Proposta](images/proposta_1.jpeg)
 
-> ⚠️ **APAGUE ESSA PARTE ANTES DE ENTREGAR SEU TRABALHO**
->
-> O mapa da proposta de valor é uma ferramenta que nos ajuda a definir qual tipo de produto ou serviço melhor atende às personas definidas anteriormente.
+##### Proposta de valor para Persona (João Silva)
+
+![Persona2_Proposta](images/proposta_2.jpeg)
+
+##### Proposta de valor para Persona (Maria Clara)
+
+![Persona3_Proposta](images/proposta_3.jpeg)
+
 
 ## Projeto de Interface
 
@@ -159,46 +159,36 @@ Estes são os protótipos de telas do sistema.
 
 ##### TELA XPTO ⚠️ EXEMPLO ⚠️
 
-Descrição para a tela XPTO
+Descrição para a tela Inicial
 
-![Exemplo de wireframe](images/exemplo-wireframe.png)
+![Página_Inicial](images/Wireframe.jpg)
 
-> ⚠️ **APAGUE ESSA PARTE ANTES DE ENTREGAR SEU TRABALHO**
->
-> Wireframes são protótipos das telas da aplicação usados em design de interface para sugerir a estrutura de um site web e seu relacionamentos entre suas páginas. Um wireframe web é uma ilustração semelhante ao layout de elementos fundamentais na interface.
->
-> **Orientações**:
->
-> - [Ferramentas de Wireframes](https://rockcontent.com/blog/wireframes/)
-> - [Figma](https://www.figma.com/)
-> - [Adobe XD](https://www.adobe.com/br/products/xd.html#scroll)
-> - [MarvelApp](https://marvelapp.com/developers/documentation/tutorials/)
+Descrição para a tela  Pontos de Coleta
+
+![Página_Pontos](images/Wireframe(1).jpg)
+
+Descrição para a tela  Calendário
+
+![Página_Calendario](images/Wireframe(2).jpg)
+
+Descrição para a tela  Educação Ambiental
+
+![Página_Educacao](images/Wireframe(3).jpg)
 
 ### User Flow
 
 **✳️✳️✳️ COLOQUE AQUI O DIAGRAMA DE FLUXO DE TELAS ✳️✳️✳️**
 
-![Exemplo de fluxo de telas](images/exemplo-userflow.png)
+![Fluxo de Telas](images/USER_FLOW.jpg)
 
-> ⚠️ **APAGUE ESSA PARTE ANTES DE ENTREGAR SEU TRABALHO**
->
-> Fluxo de usuário (User Flow) é uma técnica que permite ao desenvolvedor mapear todo fluxo de telas do site ou app. Essa técnica funciona para alinhar os caminhos e as possíveis ações que o usuário pode fazer junto com os membros de sua equipe.
->
-> **Orientações**:
->
-> - [User Flow: O Quê É e Como Fazer?](https://medium.com/7bits/fluxo-de-usu%C3%A1rio-user-flow-o-que-%C3%A9-como-fazer-79d965872534)
-> - [User Flow vs Site Maps](http://designr.com.br/sitemap-e-user-flow-quais-as-diferencas-e-quando-usar-cada-um/)
-> - [Top 25 User Flow Tools &amp; Templates for Smooth](https://www.mockplus.com/blog/post/user-flow-tools)
 
 ### Protótipo Interativo
 
 **✳️✳️✳️ COLOQUE AQUI UM IFRAME COM SEU PROTÓTIPO INTERATIVO ✳️✳️✳️**
 
-✅ [Protótipo Interativo (MarvelApp)](https://marvelapp.com/prototype/4hd6091?emb=1&iosapp=false&frameless=false)  ⚠️ EXEMPLO ⚠️
+[Protótipo Interativo (MarvelApp)](https://marvelapp.com/prototype/35d96g5g/screen/98674384)
 
-> ⚠️ **APAGUE ESSA PARTE ANTES DE ENTREGAR SEU TRABALHO**
->
-> Um protótipo interativo apresenta o projeto de interfaces e permite ao usuário navegar pelas funcionalidades como se estivesse lidando com o software pronto. Utilize as mesmas ferramentas de construção de wireframes para montagem do seu protótipo interativo. Inclua o link para o protótipo interativo do projeto.
+
 
 # Metodologia
 
@@ -210,15 +200,13 @@ Relação de ferramentas empregadas pelo grupo durante o projeto.
 
 | Ambiente                    | Plataforma | Link de acesso                                     |
 | --------------------------- | ---------- | -------------------------------------------------- |
-| Processo de Design Thinking | Miro       | https://miro.com/XXXXXXX ⚠️ EXEMPLO ⚠️        |
-| Repositório de código     | GitHub     | https://github.com/XXXXXXX ⚠️ EXEMPLO ⚠️      |
+| Processo de Design Thinking | Miro       | https://miro.com/welcomeonboard/Z0FtUzNXbGRzVCt3MEd5L2YzWmNRamFPeE1WUzhvVThvY3VXQWxwMDluemYwYVVyNGJCcGt4WFhJTWdrK2xyYzFjcjV4WS9FSFNjT1VOM1Rvc2VuYjBmSEltOUFGRlF5a1Zuay9uTnJQREgxSlcvQ2lQOElmL0JKY1BNbDhrVVlBd044SHFHaVlWYWk0d3NxeHNmeG9BPT0hdjE=?share_link_id=964897650617       |
+| Repositório de código     | GitHub     | https://github.com/ICEI-PUC-Minas-PMGES-TI/pmg-es-2026-1-ti1-0427100-g11-ausencia-de-coleta-seletiva      |
 | Hospedagem do site          | Render     | https://site.render.com/XXXXXXX ⚠️ EXEMPLO ⚠️ |
-| Protótipo Interativo       | MarvelApp  | https://marvelapp.com/XXXXXXX ⚠️ EXEMPLO ⚠️   |
+| Protótipo Interativo       | MarvelApp  |https://marvelapp.com/prototype/35d96g5g/screen/98674384  |
 |                             |            |                                                    |
 
-> ⚠️ **APAGUE ESSA PARTE ANTES DE ENTREGAR SEU TRABALHO**
->
-> Liste as ferramentas empregadas no desenvolvimento do projeto, justificando a escolha delas, sempre que possível. Inclua itens como: (1) Editor de código, (2) )ferramentas de comunicação, (3) )ferramentas de diagramação, (4) )plataformas de hospedagem, entre outras.
+
 
 ## Gerenciamento do Projeto
 
