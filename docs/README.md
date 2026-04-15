@@ -99,10 +99,28 @@ Detalhes sobre o espaço de problema, os objetivos do projeto, sua justificativa
 ![Persona 1](images/Persona1.jpg)
 ![Persona 2](images/Persona2.jpg)
 ![Persona 3](images/Persona3.jpg)
-> ⚠️ **APAGUE ESSA PARTE ANTES DE ENTREGAR SEU TRABALHO**
->
-> Relacione as personas identificadas no seu projeto e os respectivos mapas de empatia. Lembre-se que você deve ser enumerar e descrever precisamente e de forma personalizada todos os principais envolvidos com a solução almeja.
->
+
+1. Maria Clara — Cidadã (Usuária final)
+
+Objetivo: Descartar corretamente e com praticidade
+Dores: Falta de informação clara e tempo
+Ganhos: Facilidade, contribuição ambiental
+Uso da solução: App simples, comunicação clara
+
+2. João Silva — Catador (Operacional)
+
+Objetivo: Aumentar renda com coleta reciclável
+Dores: Renda instável, pouca valorização, falta de apoio
+Ganhos: Previsibilidade, reconhecimento, mais oportunidades
+Uso da solução: Ferramentas simples (rotas, pontos, pagamento)
+
+3. Gustavo Moura — Gestor Público (Estratégico)
+
+Objetivo: Reduzir custos e melhorar gestão de resíduos
+Dores: Falta de dados, ineficiência, pressão por resultados
+Ganhos: Eficiência, controle, transparência
+Uso da solução: Dashboards, métricas e planejamento
+
 > **Orientações**:
 >
 > - [Persona x Público-alvo](https://flammo.com.br/blog/persona-e-publico-alvo-qual-a-diferenca/)
