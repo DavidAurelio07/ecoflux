@@ -1,0 +1,74 @@
+{ 
+  "app": { 
+    "nome": "EcoFlux", 
+    "menu": [ 
+      { "label": "Início", "rota": "/" }, 
+      { "label": "Pontos de Coleta", "rota": "/pontos" }, 
+      { "label": "Calendário", "rota": "/calendario", "ativo": true }, 
+      { "label": "Coleta Educacional", "rota": "/educacional" } 
+    ] 
+  }, 
+  "pagina": { 
+    "titulo": "Calendário de Coleta", 
+    "bairroSelecionado": "Centro", 
+    "bairrosDisponiveis": [ 
+      "Centro", 
+      "Savassi", 
+      "Pampulha", 
+      "Buritis" 
+    ] 
+  }, 
+  "coletaSeletiva": { 
+    "Centro": [ 
+      { 
+        "dia": "Segunda-feira", 
+        "materiais": ["Papel", "Plástico"] 
+      }, 
+      { 
+        "dia": "Quarta-feira", 
+        "materiais": ["Vidro"] 
+      }, 
+      { 
+        "dia": "Sexta-feira", 
+        "materiais": ["Metal", "Eletrônico"] 
+      } 
+    ], 
+    "Savassi": [ 
+      { 
+        "dia": "Terça-feira", 
+        "materiais": ["Papel", "Plástico"] 
+      }, 
+      { 
+        "dia": "Quinta-feira", 
+        "materiais": ["Vidro"] 
+      } 
+    ], 
+    "Pampulha": [ 
+      { 
+        "dia": "Segunda-feira", 
+        "materiais": ["Metal"] 
+      }, 
+      { 
+        "dia": "Quarta-feira", 
+        "materiais": ["Plástico"] 
+      } 
+    ], 
+    "Buritis": [
+      { 
+        "dia": "Terça-feira", 
+        "materiais": ["Papel"] 
+      }, 
+      { 
+        "dia": "Sexta-feira", 
+        "materiais": ["Vidro", "Metal"] 
+      } 
+    ] 
+  }, 
+  "informacoesImportantes": [ 
+    "Separar os resíduos corretamente", 
+    "Colocar o lixo no horário adequado" 
+  ], 
+  "rodape": { 
+    "mensagem": "Ajude o meio ambiente! Faça a sua parte com a coleta seletiva"
+  } 
+}
