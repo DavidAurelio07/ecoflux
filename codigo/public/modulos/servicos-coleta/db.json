@@ -1,0 +1,17 @@
+{
+    "solicitacoesColeta": [
+    {
+      "id": 1,
+      "nomeSolicitante": "Maria Clara",
+      "telefone": "(31) 99999-1111",
+      "endereco": "Rua das Flores, 120",
+      "bairro": "Centro",
+      "cidade": "Belo Horizonte",
+      "tipoMaterial": "Plástico",
+      "quantidade": "3 sacos",
+      "dataSolicitada": "2026-05-10",
+      "descricao": "Materiais separados corretamente para coleta.",
+      "status": "Pendente"
+    }
+    ]
+}
