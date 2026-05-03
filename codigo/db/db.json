@@ -21,5 +21,173 @@
       "email": "rommel@gmail.com",
       "id": 3
     }
+  ],
+
+ "materiais": [
+    {
+      "id": 1,
+      "nome": "Papel"
+    },
+    {
+      "id": 2,
+      "nome": "Plástico"
+    },
+    {
+      "id": 3,
+      "nome": "Vidro"
+    },
+    {
+      "id": 4,
+      "nome": "Metal"
+    },
+    {
+      "id": 5,
+      "nome": "Eletrônico"
+    }
+  ],
+
+  "pontosColeta": [
+    {
+      "id": 1,
+      "nome": "Eco BH",
+      "endereco": "Rua A, 123",
+      "bairro": "Centro",
+      "cidade": "Belo Horizonte",
+      "materiaisIds": [2],
+      "descricao": "Coleta de plástico",
+      "ativo": true,
+      "usuarioId": 1,
+      "latitude": -19.936,
+      "longitude": -43.934,
+      "horario": "Seg-Sex: 8h-18h | Sáb: 8h-12h",
+      "tipo": "reciclagem",
+      "favorito": false,
+      "avaliacao": 4
+    },
+    {
+      "id": 2,
+      "nome": "Ponto de Coleta Pampulha",
+      "endereco": "Av. Otacílio Negrão de Lima, 5000 - Pampulha",
+      "bairro": "Pampulha",
+      "cidade": "Belo Horizonte",
+      "materiaisIds": [1, 3],
+      "descricao": "Ponto de coleta comum",
+      "ativo": true,
+      "usuarioId": 1,
+      "latitude": -19.865,
+      "longitude": -43.971,
+      "horario": "Seg-Dom: 6h-20h",
+      "tipo": "lixo_comum",
+      "favorito": false,
+      "avaliacao": 5
+    },
+    {
+      "id": 3,
+      "nome": "Centro de Reciclagem Centro",
+      "endereco": "Av. Afonso Pena, 1500 - Centro",
+      "bairro": "Centro",
+      "cidade": "Belo Horizonte",
+      "materiaisIds": [2, 4],
+      "descricao": "Centro de reciclagem urbano",
+      "ativo": true,
+      "usuarioId": 1,
+      "latitude": -19.919,
+      "longitude": -43.938,
+      "horario": "Seg-Sex: 7h-19h",
+      "tipo": "reciclagem",
+      "favorito": true,
+      "avaliacao": 4
+    },
+    {
+      "id": 4,
+      "nome": "Ecoponto Barreiro",
+      "endereco": "Av. Tito Fulgêncio, 800 - Barreiro",
+      "bairro": "Barreiro",
+      "cidade": "Belo Horizonte",
+      "materiaisIds": [1, 2, 3],
+      "descricao": "Ecoponto regional",
+      "ativo": true,
+      "usuarioId": 1,
+      "latitude": -20.017,
+      "longitude": -44.004,
+      "horario": "Seg-Sáb: 8h-17h",
+      "tipo": "reciclagem",
+      "favorito": false,
+      "avaliacao": 4
+    }
+  ],
+
+  "solicitacoesColeta": [
+    {
+      "id": 1,
+      "usuarioId": 2,
+      "nomeSolicitante": "Maria Clara",
+      "telefone": "(31) 99999-1111",
+      "endereco": "Rua das Flores, 120",
+      "bairro": "Centro",
+      "cidade": "Belo Horizonte",
+      "materialId": 2,
+      "quantidade": "3 sacos",
+      "dataSolicitada": "2026-05-10",
+      "descricao": "Materiais separados corretamente para coleta.",
+      "status": "Pendente"
+    }
+  ],
+
+  "calendariosColeta": [
+    {
+      "id": 1,
+      "regiao": "Centro",
+      "dia": "Segunda-feira",
+      "materiaisIds": [1, 2]
+    },
+    {
+      "id": 2,
+      "regiao": "Centro",
+      "dia": "Quarta-feira",
+      "materiaisIds": [3]
+    },
+    {
+      "id": 3,
+      "regiao": "Centro",
+      "dia": "Sexta-feira",
+      "materiaisIds": [4, 5]
+    },
+    {
+      "id": 4,
+      "regiao": "Savassi",
+      "dia": "Terça-feira",
+      "materiaisIds": [1, 2]
+    },
+    {
+      "id": 5,
+      "regiao": "Savassi",
+      "dia": "Quinta-feira",
+      "materiaisIds": [3]
+    },
+    {
+      "id": 6,
+      "regiao": "Pampulha",
+      "dia": "Segunda-feira",
+      "materiaisIds": [4]
+    },
+    {
+      "id": 7,
+      "regiao": "Pampulha",
+      "dia": "Quarta-feira",
+      "materiaisIds": [2]
+    },
+    {
+      "id": 8,
+      "regiao": "Buritis",
+      "dia": "Terça-feira",
+      "materiaisIds": [1]
+    },
+    {
+      "id": 9,
+      "regiao": "Buritis",
+      "dia": "Sexta-feira",
+      "materiaisIds": [3, 4]
+    }
   ]
 }
