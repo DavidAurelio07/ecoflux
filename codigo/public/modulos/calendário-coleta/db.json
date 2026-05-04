@@ -1,38 +1,17 @@
-{ 
-  "app": { 
-    "nome": "EcoFlux", 
-    "menu": [ 
-      { "label": "Início", "rota": "/" }, 
-      { "label": "Pontos de Coleta", "rota": "/pontos" }, 
-      { "label": "Calendário", "rota": "/calendario", "ativo": true }, 
-      { "label": "Coleta Educacional", "rota": "/educacional" } 
-    ] 
-  }, 
-  "pagina": { 
-    "titulo": "Calendário de Coleta", 
-    "bairroSelecionado": "Centro", 
-    "bairrosDisponiveis": [ 
-      "Centro", 
-      "Savassi", 
-      "Pampulha", 
-      "Buritis" 
-    ] 
-  }, 
-  
-  
+{
   "coletaSeletiva": [
     {
-      "regiao": "Geral",
+      "regiao": "Centro",
       "dia": "Segunda-feira",
       "materiais": ["Papel", "Plástico"]
     },
     {
-      "regiao": "Geral",
+      "regiao": "Centro",
       "dia": "Quarta-feira",
       "materiais": ["Vidro"]
     },
     {
-      "regiao": "Geral",
+      "regiao": "Centro",
       "dia": "Sexta-feira",
       "materiais": ["Metal", "Eletrônico"]
     },

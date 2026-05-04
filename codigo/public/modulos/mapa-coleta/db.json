@@ -1,14 +1,24 @@
 {
-"materials": [
+"materiais": [
     {
       "id": 1,
-      "nome": "Reciclável",
-      "cor": "verde"
+      "nome": "Papel"
     },
     {
       "id": 2,
-      "nome": "Lixo Comum",
-      "cor": "azul"
+      "nome": "Plástico"
+    },
+    {
+      "id": 3,
+      "nome": "Vidro"
+    },
+    {
+      "id": 4,
+      "nome": "Metal"
+    },
+    {
+      "id": 5,
+      "nome": "Eletrônico"
     }
   ],
 
@@ -48,17 +58,6 @@
       "lng": -44.004,
       "endereco": "Av. Tito Fulgêncio, 800 - Barreiro",
       "horario": "Seg-Sáb: 8h-17h"
-    }
-  ],
-
-  "solicitacoesColeta": [],
-
-  "calendariosColeta": [
-    {
-      "id": 1,
-      "cidade": "Belo Horizonte",
-      "estado": "MG",
-      "pais": "Brasil"
     }
   ]
 }  
