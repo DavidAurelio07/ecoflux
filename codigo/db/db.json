@@ -20,10 +20,16 @@
       "nome": "Rommel",
       "email": "rommel@gmail.com",
       "id": 3
+    },
+    {
+      "login": "",
+      "senha": "",
+      "nome": "",
+      "email": "",
+      "id": 4
     }
   ],
-
- "materiais": [
+  "materiais": [
     {
       "id": 1,
       "nome": "Papel"
@@ -45,7 +51,6 @@
       "nome": "Eletrônico"
     }
   ],
-
   "pontosColeta": [
     {
       "id": 1,
@@ -53,7 +58,9 @@
       "endereco": "Rua A, 123",
       "bairro": "Centro",
       "cidade": "Belo Horizonte",
-      "materiaisIds": [2],
+      "materiaisIds": [
+        2
+      ],
       "descricao": "Coleta de plástico",
       "ativo": true,
       "usuarioId": 1,
@@ -70,7 +77,10 @@
       "endereco": "Av. Otacílio Negrão de Lima, 5000 - Pampulha",
       "bairro": "Pampulha",
       "cidade": "Belo Horizonte",
-      "materiaisIds": [1, 3],
+      "materiaisIds": [
+        1,
+        3
+      ],
       "descricao": "Ponto de coleta comum",
       "ativo": true,
       "usuarioId": 1,
@@ -87,7 +97,10 @@
       "endereco": "Av. Afonso Pena, 1500 - Centro",
       "bairro": "Centro",
       "cidade": "Belo Horizonte",
-      "materiaisIds": [2, 4],
+      "materiaisIds": [
+        2,
+        4
+      ],
       "descricao": "Centro de reciclagem urbano",
       "ativo": true,
       "usuarioId": 1,
@@ -104,7 +117,11 @@
       "endereco": "Av. Tito Fulgêncio, 800 - Barreiro",
       "bairro": "Barreiro",
       "cidade": "Belo Horizonte",
-      "materiaisIds": [1, 2, 3],
+      "materiaisIds": [
+        1,
+        2,
+        3
+      ],
       "descricao": "Ecoponto regional",
       "ativo": true,
       "usuarioId": 1,
@@ -116,7 +133,6 @@
       "avaliacao": 4
     }
   ],
-
   "solicitacoesColeta": [
     {
       "id": 1,
@@ -133,61 +149,82 @@
       "status": "Pendente"
     }
   ],
-
   "calendariosColeta": [
     {
       "id": 1,
       "regiao": "Centro",
       "dia": "Segunda-feira",
-      "materiaisIds": [1, 2]
+      "materiaisIds": [
+        1,
+        2
+      ]
     },
     {
       "id": 2,
       "regiao": "Centro",
       "dia": "Quarta-feira",
-      "materiaisIds": [3]
+      "materiaisIds": [
+        3
+      ]
     },
     {
       "id": 3,
       "regiao": "Centro",
       "dia": "Sexta-feira",
-      "materiaisIds": [4, 5]
+      "materiaisIds": [
+        4,
+        5
+      ]
     },
     {
       "id": 4,
       "regiao": "Savassi",
       "dia": "Terça-feira",
-      "materiaisIds": [1, 2]
+      "materiaisIds": [
+        1,
+        2
+      ]
     },
     {
       "id": 5,
       "regiao": "Savassi",
       "dia": "Quinta-feira",
-      "materiaisIds": [3]
+      "materiaisIds": [
+        3
+      ]
     },
     {
       "id": 6,
       "regiao": "Pampulha",
       "dia": "Segunda-feira",
-      "materiaisIds": [4]
+      "materiaisIds": [
+        4
+      ]
     },
     {
       "id": 7,
       "regiao": "Pampulha",
       "dia": "Quarta-feira",
-      "materiaisIds": [2]
+      "materiaisIds": [
+        2
+      ]
     },
     {
       "id": 8,
       "regiao": "Buritis",
       "dia": "Terça-feira",
-      "materiaisIds": [1]
+      "materiaisIds": [
+        1
+      ]
     },
     {
       "id": 9,
       "regiao": "Buritis",
       "dia": "Sexta-feira",
-      "materiaisIds": [3, 4]
+      "materiaisIds": [
+        3,
+        4
+      ]
     }
   ]
 }
