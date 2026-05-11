@@ -1,11 +1,15 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Cadastro de Pontos de Coleta</title>
+    <link rel="stylesheet" href="/codigo/public/assets/css/styles.css">
+    
 </head>
-<body>
+<body class="pagina-pontos-coleta">
+    <header>
+        <h1 style="font-size: 30px; color:#FFFFFF; font-weight: bold;">ECOFLUX</h1>
         <nav>
             <a href="#">Início</a>
             <a href="#">Pontos de Coleta</a>
@@ -13,5 +17,53 @@
             <a href="#">Serviços</a>
             <a href="#">Educacional</a>
         </nav>
+    </header>
+        <section class="cadastro-pontos-coleta">
+        <div class="form-container">
+            <h2>Cadastro de Usuários</h2>
+            <form class="usuario-form">
+                <div class="input-group">
+                    <label for="nome">Nome Completo</label>
+                    <input type="text" id="nome" placeholder="Digite o nome completo">
+                </div>
+                <div class="input-group">
+                    <label for="email">E-mail</label>
+                    <input type="email" id="email" placeholder="Digite o e-mail">
+                </div>
+                <div class="input-group">
+                    <label for="senha">Senha</label>
+                    <input type="password" id="senha" placeholder="Digite a senha">
+                </div>
+                <div class="input-group">
+                    <label for="confirmarSenha">Confirmar Senha</label>
+                    <input type="password" id="confirmarSenha" placeholder="Confirme a senha">
+                </div>
+                <div class="input-group">
+                    <label for="tipo">Tipo de Usuário</label>
+
+                    <select id="tipo">
+                        <option>Morador</option>
+                        <option>Administrador</option>
+                        <option>Coletor</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label for="telefone">Telefone</label>
+                    <input type="text" id="telefone" placeholder="(00) 00000-0000">
+                </div>
+                <div class="input-group full-width">
+                    <label for="endereco">Endereço</label>
+                    <input type="text" id="endereco" placeholder="Digite o endereço completo">
+                </div>
+                <div class="botoes">
+                    <button class="btn salvar">Salvar</button>
+                    <button class="btn alterar">Alterar</button>
+                    <button class="btn excluir">Excluir</button>
+                    <button class="btn limpar">Limpar</button>
+                    <button class="btn pesquisar">Pesquisar</button>
+                </div>
+            </form>
+        </div>
+    </section>
 </body>
 </html>
