@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Calendário de Coleta</title>
-    <link rel="stylesheet" href="/codigo/public/assets/css/styles.css">
+    <link rel="stylesheet" href="../../assets/css/styles.css">
 </head>
 <body>
     <header>
@@ -18,16 +18,19 @@
         </nav>
     </header>
     <main>
-        
+        <link rel="stylesheet" href="">
         <h1>Calendário de Coleta</h1>
-        <p>Aqui você pode consultar o calendário de coleta de resíduos para sua região. Selecione sua cidade e bairro para ver as datas de coleta.</p>
+        <p>Aqui você pode consultar o calendário de coleta de resíduos para sua região</p>
+        <p>Selecione sua região para ver as datas de coleta.</p>
         
         <form class="calendario-form">
-            <label for="região">região:</label>
+            <label for="região">Região:</label>
             <select id="região" name="região">
                 <option value="">Selecione a região</option>
-                <option value="região1">Região A</option>
-                <option value="região2">Região B</option>
+                <option value="região1">Centro</option>
+                <option value="região2">Pampulha</option>
+                <option value="região3">Savassi</option>
+                <option value="região4">Buritis</option>
             </select>
 
             <button type="submit">Consultar Calendário</button>
@@ -36,7 +39,7 @@
         
         <div class="calendario-result">
             
-            <h2>Calendário de Coleta para Cidade 1 - Bairro A</h2>
+            <h2>Calendário de Coleta para Região - Bairro A</h2>
             <ul>
                 <li>Segunda-feira: Coleta de resíduos orgânicos</li>
                 <li>Quarta-feira: Coleta de recicláveis</li>
