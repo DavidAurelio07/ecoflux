@@ -90,8 +90,95 @@ h4 {
 main {
     padding: 20px;
 }
-/* PÁGINA DE SOLICITAÇÃO DE SERVIÇO
+/* PÁGINA DE SOLICITAÇÃO DE SERVIÇO */
 
+.container-servico{
+    width: 90%;
+    margin: 40px auto;
+}
+
+.container-servico h2{
+    font-size: 40px;
+    margin-bottom: 30px;
+    color:#166534;
+}
+
+.form-servico{
+    background-color: white;
+    padding: 35px;
+    border-radius: 20px;
+}
+
+.form-servico label,
+.form-servico legend{
+    font-size: 18px;
+    font-weight: bold;
+    margin-top:15px;
+    display: block;
+    color: #374151;
+}
+
+.form-servico input[type="text"],
+.form-servico input[type="date"],
+.form-servico textarea{
+    width: 100%;
+    padding: 14px;
+    margin-top:8px;
+    margin-bottom: 20px;
+    border: 1px solid #d1d5db;
+    border-radius: 10px;
+    font-size:  16px;
+}
+
+
+
+.form-servico input[type="checkbox"]{
+    display: flex;
+    flex-wrap: wrap;
+    gap:20px;
+    margin-top: 15px;
+    margin-bottom: 25px;
+}
+
+.form-servico input[type="checkbox"] label{
+    font-weight: normal;
+    margin-left: 5px;
+}
+
+.form-servico .botoes{
+    display: flex;
+    gap:15px;
+    margin-top: 25px;
+    flex-wrap: wrap;
+}
+
+.form-servico .btn{
+    border: none;
+    padding: 12px 24px;
+    border-radius: 10px;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.form-servico .btn:hover{
+    opacity: 0.9;
+}
+
+.form-servico .salvar,
+.form-servico .alterar,
+.form-servico .pesquisar{
+    background-color: #2f855a;
+}
+
+.form-servico .excluir{
+    background-color: #dc2626;
+}
+
+.form-servico .limpar{
+    background-color: #6b7280;
+}
 
 /* PÁGINA PONTOS DE COLETA */
 
