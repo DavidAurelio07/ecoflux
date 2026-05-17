@@ -5,6 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>mapa</title>
     <link rel="stylesheet" href="../../assets/css/styles.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+    
+
 </head>
 <body>
     <header>
@@ -16,5 +19,27 @@
             <a href="#">Educacional</a>
         </nav>
     </header>
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+    <script src="../../assets/js/mapa.js"></script>
 </body>
+<div class="eco-container">
+
+  <h1 class="eco-titulo">Pontos de Coleta - Belo Horizonte</h1>
+
+  <div class="eco-layout">
+
+    <!-- MAPA -->
+    <div id="eco-mapa"></div>
+
+    <!-- LISTA LATERAL -->
+    <div class="eco-sidebar">
+      <h2 class="eco-subtitulo">Locais</h2>
+
+      <div id="eco-lista"></div>
+
+    </div>
+
+  </div>
+
+
 </html>

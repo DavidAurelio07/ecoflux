@@ -446,3 +446,69 @@ table tr:hover{
         padding: 10px;
     }
 }
+
+
+/*  mapa coleta */ 
+
+.eco-container {
+  font-family: Arial, sans-serif;
+  padding: 20px;
+  background-color: #f4f4f4;
+}
+
+.eco-titulo {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+/* Layout lado a lado */
+.eco-layout {
+  display: flex;
+  gap: 20px;
+}
+
+/* Mapa */
+#eco-mapa {
+  flex: 2;
+  height: 500px;
+  border-radius: 10px;
+  border: 2px solid #ccc;
+}
+
+/* Sidebar */
+.eco-sidebar {
+  flex: 1;
+  background: white;
+  border-radius: 10px;
+  padding: 15px;
+  overflow-y: auto;
+  height: 500px;
+  border: 2px solid #ccc;
+}
+
+/* Título lateral */
+.eco-subtitulo {
+  margin-bottom: 10px;
+}
+
+/* Cada item */
+.eco-item {
+  padding: 10px;
+  border-bottom: 1px solid #ddd;
+  cursor: pointer;
+}
+
+.eco-item:hover {
+  background-color: #f0f0f0;
+}
+
+/* Nome */
+.eco-nome {
+  font-weight: bold;
+}
+
+/* Endereço */
+.eco-endereco {
+  font-size: 13px;
+  color: #555;
+}
