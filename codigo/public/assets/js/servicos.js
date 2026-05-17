@@ -1,4 +1,5 @@
 const api = "http://localhost:3000/solicitacoesColeta";
+let idEditando = null;
 const form = document.querySelector(".form-servico");
 
 form.addEventListener("submit", async (e) => {
@@ -38,13 +39,36 @@ form.addEventListener("submit", async (e) => {
         status: "Pendente"
     };
 
+    if(idEditando === null){
+
     await fetch(api, {
+
         method: "POST",
+
         headers: {
             "Content-Type": "application/json"
         },
+
         body: JSON.stringify(novaSolicitacao)
+
     });
+
+} else {
+
+    await fetch(`${api}/${idEditando}`, {
+
+        method: "PUT",
+
+        headers: {
+            "Content-Type": "application/json"
+        },
+
+        body: JSON.stringify(novaSolicitacao)
+
+    });
+
+    idEditando = null;
+}
 
     alert("Solicitação cadastrada com sucesso!");
     form.reset();
@@ -66,20 +90,81 @@ async function carregarSolicitacoes() {
 
         tabela.innerHTML += `
             <tr>
+                <td>${item.id}</td>
                 <td>${item.nomeSolicitante}</td>
                 <td>${item.bairro}</td>
 
                 <td>
-                    ${item.materiais 
+                    ${item.materiais
                         ? item.materiais.join(", ")
                         : "Não informado"}
                 </td>
 
                 <td>${item.status}</td>
+
+                <td>
+
+                    <button onclick="editarSolicitacao(${item.id})">
+                        Editar
+                    </button>
+
+                    <button onclick="excluirSolicitacao(${item.id})">
+                        Excluir
+                    </button>
+
+                </td>
+
             </tr>
         `;
 
     });
+
+}
+async function excluirSolicitacao(id) {
+
+    const confirmar = confirm("Deseja excluir esta solicitação?");
+
+    if(confirmar){
+
+        await fetch(`${api}/${id}`, {
+            method: "DELETE"
+        });
+
+        carregarSolicitacoes();
+    }
+}
+
+
+async function editarSolicitacao(id) {
+
+    const resposta = await fetch(`${api}/${id}`);
+
+    const item = await resposta.json();
+
+    idEditando = id;
+
+    document.getElementById("fnome").value = item.nomeSolicitante;
+    document.getElementById("ftelefone").value = item.telefone;
+    document.getElementById("fendereco").value = item.endereco;
+    document.getElementById("fbairro").value = item.bairro;
+    document.getElementById("fquantidade").value = item.quantidade;
+    document.getElementById("fdata").value = item.dataSolicitada;
+    document.getElementById("fdescricao").value = item.descricao;
+
+    document.getElementById("vidro").checked =
+        item.materiais.includes("Vidro");
+
+    document.getElementById("plastico").checked =
+        item.materiais.includes("Plástico");
+
+    document.getElementById("papel").checked =
+        item.materiais.includes("Papel");
+
+    document.getElementById("metal").checked =
+        item.materiais.includes("Metal");
+
+    document.getElementById("eletronico").checked =
+        item.materiais.includes("Eletrônico");
 
 }
 
