@@ -147,21 +147,6 @@
       "dataSolicitada": "2026-05-10",
       "descricao": "Materiais separados corretamente para coleta.",
       "status": "Pendente"
-    },
-    {
-      "nomeSolicitante": "Tiago ",
-      "telefone": "31 99355-9641",
-      "endereco": "Rua Teste 199",
-      "bairro": "Centro",
-      "quantidade": "2",
-      "dataSolicitada": "2026-05-20",
-      "descricao": "Teste de Serviço",
-      "materiais": [
-        "Plastico",
-        "Eletrônico"
-      ],
-      "status": "Pendente",
-      "id": 2
     }
   ],
   "calendariosColeta": [

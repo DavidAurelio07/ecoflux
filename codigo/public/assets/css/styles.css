@@ -1,5 +1,6 @@
 @import url("https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"); 
 @import url("https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css");
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Poppins:wght@600;700&display=swap');
 
 *{
     margin: 0;
@@ -208,100 +209,371 @@ main {
 
 /* PÁGINA PONTOS DE COLETA */
 
-.pagina-pontos-coleta{
-    background-color: #f3f3f3;
-    font-family: Arial, Helvetica, sans-serif;
+.pc-page {
+  --verde-escuro: #1a7a4a;
+  --verde:        #27ae60;
+  --verde-claro:  #d4edda;
+  --vermelho:     #e74c3c;
+  --cinza:        #555e6a;
+  --borda:        #b2dfcc;
+  --texto:        #1a3a2a;
+  --texto-medio:  #2d5a3d;
+  --texto-fraco:  #6b8f78;
+  --header-altura: 64px;
+ 
+  font-family: 'Nunito', sans-serif;
+  color: var(--texto);
+  box-sizing: border-box;
 }
-
-.pagina-pontos-coleta .cadastro-pontos-coleta{
-    padding: 30px;
+ 
+.pc-page * {
+  box-sizing: inherit;
 }
-
-.pagina-pontos-coleta .form-container{
-    background-color: white;
-    padding: 35px;
-    border-radius: 18px;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+ 
+.pc-main {
+  margin-top: var(--header-altura);
+  padding: 36px 24px 60px;
 }
-
-.pagina-pontos-coleta .form-container h2{
-    text-align: center;
-    margin-bottom: 35px;
-    color: #2d3748;
+ 
+.pc-card {
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 4px 24px rgba(30, 100, 60, 0.10);
+  border: 1.5px solid #e0ede6;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 38px 40px;
 }
-
-.pagina-pontos-coleta .ponto-form{
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 25px;
+ 
+.pc-titulo {
+  font-family: 'Poppins', sans-serif;
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--verde-escuro);
+  text-align: center;
+  margin: 0 0 8px;
 }
-
-.pagina-pontos-coleta .input-group{
-    display: flex;
-    flex-direction: column;
+ 
+.pc-linha {
+  border: none;
+  border-top: 1.5px solid var(--borda);
+  margin: 14px 0 28px;
 }
-
-.pagina-pontos-coleta .input-group label{
-    margin-bottom: 8px;
-    font-weight: 600;
-    color: #374151;
+ 
+.pc-linha-secao {
+  border: none;
+  border-top: 1.5px solid var(--borda);
+  margin: 30px 0 24px;
 }
-
-.pagina-pontos-coleta .input-group input,
-.pagina-pontos-coleta .input-group select{
-    height: 48px;
-    padding: 0 15px;
-    border: 1px solid #d1d5db;
-    border-radius: 10px;
-    font-size: 15px;
-    outline: none;
+ 
+.pc-form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px 32px;
 }
-
-.pagina-pontos-coleta .input-group input:focus,
-.pagina-pontos-coleta .input-group select:focus{
-    border-color: #1f7a4c;
+ 
+.pc-campo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
 }
-
-.pagina-pontos-coleta .full-width{
-    grid-column: 1 / 3;
+ 
+.pc-campo-largo {
+  grid-column: 1 / -1;
 }
-
-.pagina-pontos-coleta .botoes{
-    grid-column: 1 / 3;
-
-    display: flex;
-    justify-content: center;
-    gap: 15px;
-
-    margin-top: 10px;
+ 
+.pc-label {
+  font-weight: 700;
+  font-size: 13.5px;
+  color: var(--verde-escuro);
 }
-
-.pagina-pontos-coleta .btn{
-    border: none;
-    padding: 12px 24px;
-    border-radius: 10px;
-    color: white;
-    font-weight: bold;
-    cursor: pointer;
-    transition: 0.3s;
+ 
+.pc-input,
+.pc-textarea {
+  border: 1.5px solid var(--borda);
+  border-radius: 7px;
+  padding: 10px 13px;
+  font-family: 'Nunito', sans-serif;
+  font-size: 14.5px;
+  color: var(--texto);
+  background: #f7fbf8;
+  outline: none;
+  width: 100%;
+  transition: border-color 0.2s, box-shadow 0.2s;
 }
-
-.pagina-pontos-coleta .btn:hover{
-    opacity: 0.9;
+ 
+.pc-input:focus,
+.pc-textarea:focus {
+  border-color: var(--verde);
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(39, 174, 96, 0.13);
 }
-
-.pagina-pontos-coleta .salvar,
-.pagina-pontos-coleta .alterar,
-.pagina-pontos-coleta .pesquisar{
-    background-color: #2f855a;
+ 
+.pc-textarea {
+  resize: vertical;
+  min-height: 110px;
 }
-
-.pagina-pontos-coleta .excluir{
-    background-color: #dc2626;
+ 
+.pc-checkboxes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
 }
-
-.pagina-pontos-coleta .limpar{
-    background-color: #6b7280;
+ 
+.pc-checkbox-item {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  cursor: pointer;
+}
+ 
+.pc-checkbox-item input[type="checkbox"] {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--borda);
+  border-radius: 4px;
+  background: #f7fbf8;
+  cursor: pointer;
+  position: relative;
+  flex-shrink: 0;
+  transition: background 0.18s, border-color 0.18s;
+}
+ 
+.pc-checkbox-item input[type="checkbox"]:checked {
+  background: var(--verde);
+  border-color: var(--verde);
+}
+ 
+.pc-checkbox-item input[type="checkbox"]:checked::after {
+  content: '';
+  position: absolute;
+  left: 4px;
+  top: 1px;
+  width: 6px;
+  height: 10px;
+  border: 2px solid #fff;
+  border-top: none;
+  border-left: none;
+  transform: rotate(45deg);
+}
+ 
+.pc-checkbox-item span {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--texto-medio);
+}
+ 
+.pc-botoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 26px;
+}
+ 
+.pc-btn {
+  padding: 10px 22px;
+  border-radius: 8px;
+  border: none;
+  font-family: 'Nunito', sans-serif;
+  font-size: 14.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.18s, transform 0.12s;
+}
+ 
+.pc-btn:active {
+  transform: scale(0.97);
+}
+ 
+.pc-btn-salvar    { background: var(--verde-escuro); color: #fff; }
+.pc-btn-alterar   { background: var(--verde);        color: #fff; }
+.pc-btn-excluir   { background: var(--vermelho);     color: #fff; }
+.pc-btn-limpar    { background: var(--cinza);        color: #fff; }
+.pc-btn-pesquisar { background: var(--verde-escuro); color: #fff; }
+ 
+.pc-btn-salvar:hover,
+.pc-btn-pesquisar:hover { background: #145e38; }
+.pc-btn-alterar:hover   { background: #219150; }
+.pc-btn-excluir:hover   { background: #c0392b; }
+.pc-btn-limpar:hover    { background: #3d444d; }
+ 
+.pc-busca {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 20px;
+}
+ 
+.pc-titulo-lista {
+  font-family: 'Poppins', sans-serif;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--verde-escuro);
+  margin: 0 0 12px;
+}
+ 
+.pc-tabela-wrapper {
+  overflow-x: auto;
+  border-radius: 7px;
+  border: 1.5px solid var(--borda);
+}
+ 
+.pc-tabela {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: 'Nunito', sans-serif;
+  font-size: 14px;
+}
+ 
+.pc-tabela thead tr {
+  background: var(--verde-claro);
+}
+ 
+.pc-tabela thead th {
+  padding: 12px 16px;
+  text-align: left;
+  font-weight: 700;
+  color: var(--verde-escuro);
+  font-size: 13.5px;
+}
+ 
+.pc-tabela tbody tr {
+  border-top: 1px solid #e4f0e8;
+  transition: background 0.15s;
+}
+ 
+.pc-tabela tbody tr:hover        { background: #f0faf4; }
+.pc-tabela tbody tr.linha-selecionada { background: #d4edda; }
+ 
+.pc-tabela tbody td {
+  padding: 11px 16px;
+  color: var(--texto);
+  vertical-align: middle;
+}
+ 
+.pc-acoes {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+ 
+.pc-btn-icone {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 5px;
+  border-radius: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s;
+}
+ 
+.pc-btn-icone:hover    { background: rgba(0, 0, 0, 0.07); }
+.pc-btn-icone.editar   { color: var(--verde); }
+.pc-btn-icone.deletar  { color: var(--vermelho); }
+.pc-btn-icone.expandir { color: var(--texto-fraco); }
+ 
+.pc-linha-detalhes td {
+  background: #f7fbf8;
+  padding: 12px 22px;
+  font-size: 13.5px;
+  color: var(--texto-medio);
+  line-height: 1.7;
+}
+ 
+.pc-linha-detalhes strong {
+  color: var(--verde-escuro);
+}
+ 
+.pc-vazio {
+  text-align: center;
+  padding: 32px 0;
+  color: var(--texto-fraco);
+  font-size: 14.5px;
+  font-style: italic;
+}
+ 
+.pc-toasts {
+  position: fixed;
+  bottom: 28px;
+  right: 28px;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  pointer-events: none;
+}
+ 
+.pc-toast {
+  background: var(--verde-escuro);
+  color: #fff;
+  border-radius: 9px;
+  padding: 13px 22px;
+  font-family: 'Nunito', sans-serif;
+  font-size: 14.5px;
+  font-weight: 700;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.18);
+  opacity: 0;
+  transform: translateY(20px);
+  animation: pcEntrar 0.35s forwards, pcSair 0.35s 2.5s forwards;
+}
+ 
+.pc-toast.erro  { background: var(--vermelho); }
+.pc-toast.aviso { background: #e67e22; }
+ 
+@keyframes pcEntrar { to { opacity: 1; transform: translateY(0); } }
+@keyframes pcSair   { to { opacity: 0; transform: translateY(20px); } }
+ 
+.pc-modal-fundo {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.38);
+  z-index: 2000;
+  align-items: center;
+  justify-content: center;
+}
+ 
+.pc-modal-fundo.ativo { display: flex; }
+ 
+.pc-modal-caixa {
+  background: #fff;
+  border-radius: 14px;
+  padding: 32px 36px;
+  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.22);
+  max-width: 380px;
+  width: 90%;
+  text-align: center;
+}
+ 
+.pc-modal-caixa h3 {
+  font-family: 'Poppins', sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--texto);
+  margin: 0 0 10px;
+}
+ 
+.pc-modal-caixa p {
+  font-family: 'Nunito', sans-serif;
+  font-size: 14.5px;
+  color: var(--texto-fraco);
+  margin: 0 0 24px;
+}
+ 
+.pc-modal-botoes {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+}
+ 
+@media (max-width: 700px) {
+  .pc-card      { padding: 22px 14px; }
+  .pc-form-grid { grid-template-columns: 1fr; }
+  .pc-campo-largo { grid-column: 1; }
 }
 
 /* PÁGINA CALENDÁRIO DE COLETA */
@@ -397,7 +669,7 @@ main {
     color: #374151;
 }
 
-table{
+.table{
     width: 100%;
     border-collapse: collapse;
     margin-top: 30px;
@@ -407,7 +679,7 @@ table{
     box-shadow: 0 4px 10px rgba(0,0,0,0.08);
 }
 
-table th{
+.table th{
     background-color: #1f8f4d;
     color: white;
     padding: 16px;
@@ -415,14 +687,14 @@ table th{
     font-size: 17px;
 }
 
-table td{
+.table td{
     padding: 14px;
     border-bottom: 1px solid #e5e7eb;
     color: #374151;
     font-size: 16px;
 }
 
-table tr:hover{
+.table tr:hover{
     background-color: #f3f4f6;
 }
 

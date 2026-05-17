@@ -1,69 +1,135 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cadastro de Pontos de Coleta</title>
-    <link rel="stylesheet" href="../../assets/css/styles.css">
-    
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>EcoFlux – Pontos de Coleta</title>
+  <link rel="stylesheet" href="../../assets/css/styles.css"/>
 </head>
-<body class="pagina-pontos-coleta">
-    <header>
-        <h1 style="font-size: 30px; color:#FFFFFF; font-weight: bold;">ECOFLUX</h1>
-        <nav>
-            <a href="#">Início</a>
-            <a href="#">Pontos de Coleta</a>
-            <a href="#">Caléndario </a>
-            <a href="#">Serviços</a>
-            <a href="#">Educacional</a>
-        </nav>
-    </header>
-        <section class="cadastro-pontos-coleta">
-        <div class="form-container">
-            <h2>Cadastro de Usuários</h2>
-            <form class="usuario-form">
-                <div class="input-group">
-                    <label for="nome">Nome Completo</label>
-                    <input type="text" id="nome" placeholder="Digite o nome completo">
-                </div>
-                <div class="input-group">
-                    <label for="email">E-mail</label>
-                    <input type="email" id="email" placeholder="Digite o e-mail">
-                </div>
-                <div class="input-group">
-                    <label for="senha">Senha</label>
-                    <input type="password" id="senha" placeholder="Digite a senha">
-                </div>
-                <div class="input-group">
-                    <label for="confirmarSenha">Confirmar Senha</label>
-                    <input type="password" id="confirmarSenha" placeholder="Confirme a senha">
-                </div>
-                <div class="input-group">
-                    <label for="tipo">Tipo de Usuário</label>
-
-                    <select id="tipo">
-                        <option>Morador</option>
-                        <option>Administrador</option>
-                        <option>Coletor</option>
-                    </select>
-                </div>
-                <div class="input-group">
-                    <label for="telefone">Telefone</label>
-                    <input type="text" id="telefone" placeholder="(00) 00000-0000">
-                </div>
-                <div class="input-group full-width">
-                    <label for="endereco">Endereço</label>
-                    <input type="text" id="endereco" placeholder="Digite o endereço completo">
-                </div>
-                <div class="botoes">
-                    <button class="btn salvar">Salvar</button>
-                    <button class="btn alterar">Alterar</button>
-                    <button class="btn excluir">Excluir</button>
-                    <button class="btn limpar">Limpar</button>
-                    <button class="btn pesquisar">Pesquisar</button>
-                </div>
-            </form>
+<body>
+ 
+  <header>
+    <h1 style="font-size: 30px; color:#FFFFFF; font-weight: bold;">ECOFLUX</h1>
+    <nav>
+      <a href="#">Início</a>
+      <a href="#">Pontos de Coleta</a>
+      <a href="#">Caléndario </a>
+      <a href="#">Serviços</a>
+      <a href="#">Educacional</a>
+    </nav>
+  </header>
+ 
+  <div class="pc-page">
+    <div class="pc-main">
+      <div class="pc-card">
+ 
+        <h2 class="pc-titulo">Cadastro de Pontos de Coleta</h2>
+        <hr class="pc-linha"/>
+ 
+        <div class="pc-form-grid">
+ 
+          <div class="pc-campo">
+            <label class="pc-label" for="nome">Nome:</label>
+            <input class="pc-input" type="text" id="nome" placeholder="Nome do ponto de coleta"/>
+          </div>
+ 
+          <div class="pc-campo">
+            <label class="pc-label" for="endereco">Endereço:</label>
+            <input class="pc-input" type="text" id="endereco" placeholder="Rua, número"/>
+          </div>
+ 
+          <div class="pc-campo">
+            <label class="pc-label" for="bairro">Bairro:</label>
+            <input class="pc-input" type="text" id="bairro" placeholder="Bairro"/>
+          </div>
+ 
+          <div class="pc-campo">
+            <label class="pc-label" for="cidade">Cidade:</label>
+            <input class="pc-input" type="text" id="cidade" placeholder="Cidade"/>
+          </div>
+ 
+          <div class="pc-campo pc-campo-largo">
+            <label class="pc-label">Materiais:</label>
+            <div class="pc-checkboxes">
+              <label class="pc-checkbox-item">
+                <input type="checkbox" class="mat-check" value="Papel"/>
+                <span>Papel</span>
+              </label>
+              <label class="pc-checkbox-item">
+                <input type="checkbox" class="mat-check" value="Plástico"/>
+                <span>Plástico</span>
+              </label>
+              <label class="pc-checkbox-item">
+                <input type="checkbox" class="mat-check" value="Vidro"/>
+                <span>Vidro</span>
+              </label>
+              <label class="pc-checkbox-item">
+                <input type="checkbox" class="mat-check" value="Metal"/>
+                <span>Metal</span>
+              </label>
+              <label class="pc-checkbox-item">
+                <input type="checkbox" class="mat-check" value="Eletrônico"/>
+                <span>Eletrônico</span>
+              </label>
+            </div>
+          </div>
+ 
+          <div class="pc-campo pc-campo-largo">
+            <label class="pc-label" for="descricao">Descrição:</label>
+            <textarea class="pc-textarea" id="descricao" placeholder="Informações adicionais…"></textarea>
+          </div>
+ 
         </div>
-    </section>
+ 
+        <div class="pc-botoes">
+          <button class="pc-btn pc-btn-salvar"    onclick="salvar()">Salvar</button>
+          <button class="pc-btn pc-btn-alterar"   onclick="alterar()">Alterar</button>
+          <button class="pc-btn pc-btn-excluir"   onclick="abrirModal()">Excluir</button>
+          <button class="pc-btn pc-btn-limpar"    onclick="limpar()">Limpar</button>
+          <button class="pc-btn pc-btn-pesquisar" onclick="pesquisar()">Pesquisar</button>
+        </div>
+ 
+        <hr class="pc-linha-secao"/>
+ 
+        <div class="pc-busca">
+          <label class="pc-label" for="busca">Buscar:</label>
+          <input class="pc-input" type="text" id="busca" placeholder="Digite para filtrar…" oninput="filtrarTabela()"/>
+        </div>
+ 
+        <p class="pc-titulo-lista">Lista de Pontos:</p>
+        <div class="pc-tabela-wrapper">
+          <table class="pc-tabela">
+            <thead>
+              <tr>
+                <th>Nome</th>
+                <th>Bairro</th>
+                <th>Material</th>
+                <th>Ações</th>
+              </tr>
+            </thead>
+            <tbody id="corpo-tabela">
+            </tbody>
+          </table>
+        </div>
+ 
+      </div>
+    </div>
+ 
+    <div class="pc-toasts" id="area-toasts"></div>
+ 
+    <div class="pc-modal-fundo" id="modal">
+      <div class="pc-modal-caixa">
+        <h3>Confirmar Exclusão</h3>
+        <p>Deseja excluir o ponto <strong id="modal-nome-ponto"></strong>?<br>Esta ação não pode ser desfeita.</p>
+        <div class="pc-modal-botoes">
+          <button class="pc-btn pc-btn-limpar"  onclick="fecharModal()">Cancelar</button>
+          <button class="pc-btn pc-btn-excluir" onclick="confirmarExclusao()">Excluir</button>
+        </div>
+      </div>
+    </div>
+ 
+  </div>
+ 
+  <script src="../../assets/js/cadastro-pontos-coleta.js"></script>
 </body>
 </html>
