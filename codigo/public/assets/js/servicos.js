@@ -37,4 +37,38 @@ form.addEventListener("submit", async (e) => {
         materiais, 
         status: "Pendente"
     };
-})
+
+    await fetch(api, {
+        method = "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify(novaSolicitacao)
+    });
+
+    alert("Solicitação cadastrada com sucesso!");
+    form.reset();
+    carregarSolicitacoes();
+
+async function carregarSolicitacoes() {
+    const resposta = await fetch(api);
+    const dados = await resposta.json();
+    const tabela = document.getElementById("listaSolicitações");
+    
+    tabela.innerHTML = "";
+    dados.forEach(item => {
+
+        tabela.innerHTML += `
+            <tr>
+                <td>${item.nomeSolicitante}</td>
+                <td>${item.bairro}</td>
+                <td>${item.materiais.join(", ")}</td>
+                <td>${item.status}</td>
+            </tr>
+        `;
+    });
+}
+
+carregarSolicitacoes();
+
+});
