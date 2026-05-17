@@ -39,7 +39,7 @@ form.addEventListener("submit", async (e) => {
     };
 
     await fetch(api, {
-        method = "POST",
+        method: "POST",
         headers: {
             "Content-Type": "application/json"
         },
@@ -53,22 +53,34 @@ form.addEventListener("submit", async (e) => {
 });
 
 async function carregarSolicitacoes() {
+
     const resposta = await fetch(api);
+
     const dados = await resposta.json();
-    const tabela = document.getElementById("listaSolicitações");
-    
+
+    const tabela = document.getElementById("listaSolicitacoes");
+
     tabela.innerHTML = "";
+
     dados.forEach(item => {
 
         tabela.innerHTML += `
             <tr>
                 <td>${item.nomeSolicitante}</td>
                 <td>${item.bairro}</td>
-                <td>${item.materiais.join(", ")}</td>
+
+                <td>
+                    ${item.materiais 
+                        ? item.materiais.join(", ")
+                        : "Não informado"}
+                </td>
+
                 <td>${item.status}</td>
             </tr>
         `;
+
     });
+
 }
 
 carregarSolicitacoes();
