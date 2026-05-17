@@ -1,90 +1,124 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Calendário de Coleta</title>
+
     <link rel="stylesheet" href="../../assets/css/styles.css">
 </head>
+
 <body>
+
     <header>
-        
+        <h1 style="font-size: 30px; color: #FFFFFF; font-weight: bold;">
+            ECOFLUX
+        </h1>
+
         <nav>
             <a href="#">Início</a>
             <a href="#">Pontos de Coleta</a>
-            <a href="#">Caléndario </a>
+            <a href="#">Calendário</a>
             <a href="#">Serviços</a>
             <a href="#">Educacional</a>
         </nav>
     </header>
-    <main>
-        <link rel="stylesheet" href="">
+
+    <main class="container-calendario">
+
         <h1>Calendário de Coleta</h1>
-        <p>Aqui você pode consultar o calendário de coleta de resíduos para sua região</p>
-        <p>Selecione sua região para ver as datas de coleta.</p>
-        
+
+        <p>
+            Aqui você pode consultar o calendário de coleta de resíduos para sua região
+        </p>
+
+        <p>
+            Selecione sua região para ver as datas de coleta.
+        </p>
+
         <form class="calendario-form">
-            <label for="região">Região:</label>
-            <select id="região" name="região">
+
+            <label for="regiao">Região:</label>
+
+            <select id="regiao" name="regiao">
                 <option value="">Selecione a região</option>
-                <option value="região1">Centro</option>
-                <option value="região2">Pampulha</option>
-                <option value="região3">Savassi</option>
-                <option value="região4">Buritis</option>
+                <option value="regiao1">Centro</option>
+                <option value="regiao2">Pampulha</option>
+                <option value="regiao3">Savassi</option>
+                <option value="regiao4">Buritis</option>
             </select>
 
-            <button type="submit">Consultar Calendário</button>
+            <button type="submit">
+                Consultar Calendário
+            </button>
+
         </form>
 
-        
         <div class="calendario-result">
-            
-            <h2>Calendário de Coleta para Região - Bairro A</h2>
+
+            <h2>
+                Calendário de Coleta para Região - Bairro A
+            </h2>
+
             <ul>
                 <li>Segunda-feira: Coleta de resíduos orgânicos</li>
                 <li>Quarta-feira: Coleta de recicláveis</li>
                 <li>Sexta-feira: Coleta de resíduos perigosos</li>
             </ul>
+
         </div>
+
         <h1>Calendário de Coleta de Lixo</h1>
+
         <table>
+
             <thead>
                 <tr>
                     <th>Dia da Semana</th>
                     <th>Materiais</th>
                 </tr>
             </thead>
+
             <tbody>
                 <tr>
                     <td>Segunda-feira</td>
                     <td>Papel e Papelão</td>
                 </tr>
+
                 <tr>
                     <td>Terça-feira</td>
                     <td>Plástico</td>
                 </tr>
+
                 <tr>
                     <td>Quarta-feira</td>
                     <td>Vidro</td>
                 </tr>
+
                 <tr>
                     <td>Quinta-feira</td>
                     <td>Orgânicos</td>
                 </tr>
+
                 <tr>
                     <td>Sexta-feira</td>
                     <td>Resíduos Eletrônicos</td>
                 </tr>
+
                 <tr>
                     <td>Sábado</td>
                     <td>Metal</td>
                 </tr>
+
                 <tr>
                     <td>Domingo</td>
                     <td>Não há coleta</td>
                 </tr>
             </tbody>
+
         </table>
+
     </main>
+
 </body>
 </html>

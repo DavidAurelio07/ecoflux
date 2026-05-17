@@ -306,3 +306,143 @@ main {
 
 /* PÁGINA CALENDÁRIO DE COLETA */
 
+.container-calendario{
+    width: 90%;
+    margin: 0px auto;
+}
+
+.container-calendario h1{
+    font-size: 40px;
+    margin-bottom: 20px;
+    color: #166534;
+}
+
+.container-calendario h2{
+    font-size: 28px;
+    margin-top: 30px;
+    margin-bottom: 0px;
+    color: #15803d;
+}
+
+.container-calendario p{
+    font-size: 18px;
+    color: #4b5563;
+    margin-bottom: 10px;
+}
+
+.calendario-form{
+    background-color: white;
+    padding: 35px;
+    border-radius: 20px;
+    margin-top: 30px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+}
+
+.calendario-form label{
+    font-size: 18px;
+    font-weight: bold;
+    display: block;
+    margin-bottom: 10px;
+    color: #374151;
+}
+
+.calendario-form select{
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #d1d5db;
+    border-radius: 10px;
+    font-size: 16px;
+    margin-bottom: 20px;
+    outline: none;
+    transition: 0.3s;
+}
+
+.calendario-form select:focus{
+    border-color: #16a34a;
+    box-shadow: 0 0 5px rgba(22, 163, 74, 0.4);
+}
+
+.calendario-form button{
+    background-color: #2f855a;
+    color: white;
+    border: none;
+    padding: 14px 24px;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.calendario-form button:hover{
+    opacity: 0.9;
+}
+
+.calendario-result{
+    background-color: white;
+    padding: 30px;
+    border-radius: 20px;
+    margin-top: 35px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+}
+
+.calendario-result ul{
+    margin-top: 15px;
+    padding-left: 20px;
+}
+
+.calendario-result li{
+    margin-bottom: 10px;
+    font-size: 17px;
+    color: #374151;
+}
+
+table{
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 30px;
+    background-color: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+}
+
+table th{
+    background-color: #1f8f4d;
+    color: white;
+    padding: 16px;
+    text-align: left;
+    font-size: 17px;
+}
+
+table td{
+    padding: 14px;
+    border-bottom: 1px solid #e5e7eb;
+    color: #374151;
+    font-size: 16px;
+}
+
+table tr:hover{
+    background-color: #f3f4f6;
+}
+
+@media (max-width: 768px){
+
+    .container-calendario{
+        width: 95%;
+    }
+
+    .container-calendario h1{
+        font-size: 30px;
+    }
+
+    .calendario-form{
+        padding: 20px;
+    }
+
+    table th,
+    table td{
+        font-size: 14px;
+        padding: 10px;
+    }
+}
