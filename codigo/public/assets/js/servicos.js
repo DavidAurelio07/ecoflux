@@ -50,6 +50,8 @@ form.addEventListener("submit", async (e) => {
     form.reset();
     carregarSolicitacoes();
 
+});
+
 async function carregarSolicitacoes() {
     const resposta = await fetch(api);
     const dados = await resposta.json();
@@ -71,4 +73,3 @@ async function carregarSolicitacoes() {
 
 carregarSolicitacoes();
 
-});

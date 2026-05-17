@@ -51,20 +51,34 @@
 
                 <!-- Área de escolha do material -->
                 <legend>Escolha o tipo de material:</legend>
-                <input type="checkbox" id="vidro" value="vidro">
-                <label for="fmaterial">Vidro</label></br>
+                <div class="checkbox-group">
 
-                <input type="checkbox" id="plastico" value="plastico">
-                <label for="fmaterial">Plástico</label></br>
+                    <label>
+                        <input type="checkbox" id="vidro" value="vidro">
+                        Vidro
+                    </label>
 
-                <input type="checkbox" id="papel" value="papel">
-                <label for="fmaterial">Papel</label></br>
+                    <label>
+                        <input type="checkbox" id="plastico" value="plastico">
+                        Plástico
+                    </label>
 
-                <input type="checkbox" id="metal" value="metal">
-                <label for="fmaterial">Metal</label></br>
+                    <label>
+                        <input type="checkbox" id="papel" value="papel">
+                        Papel
+                    </label>
 
-                <input type="checkbox" id="eletronico" value="eletronico">
-                <label for="fmaterial">Eletrônico</label></br>
+                    <label>
+                        <input type="checkbox" id="metal" value="metal">
+                        Metal
+                    </label>
+
+                    <label>
+                        <input type="checkbox" id="eletronico" value="eletronico">
+                        Eletrônico
+                    </label>
+
+                </div>
 
                 <div class="botoes">
                     <button class="btn salvar">Salvar</button>
@@ -74,19 +88,23 @@
                     <button class="btn pesquisar">Pesquisar</button>
                 </div>
             </form>
-            <table>
-                <thead>
-                    <tr>
-                        <th>Nome</th>
-                        <th>Bairro</th>
-                        <th>Materiais</th>
-                        <th>Status</th>
-                    </tr>
-                </thead>
-                <tbody id="listaSolicitacoes"></tbody>
-            </table>
+
+            <section class="tabela-servicos">
+                <h3>Solicitações Cadastradas</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Nome</th>
+                            <th>Bairro</th>
+                            <th>Materiais</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="listaSolicitacoes"></tbody>
+                </table>
+            </section>
         </section>
-        
+
     </main>
 
     <script src="../../assets/js/servicos.js"></script>
