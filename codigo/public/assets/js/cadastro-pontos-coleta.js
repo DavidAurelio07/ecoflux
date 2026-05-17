@@ -1,3 +1,4 @@
+const api = "http://localhost:3000/pontosColeta"
 let pontos = [];
  
 let idSelecionado = null;
@@ -9,11 +10,11 @@ window.onload = async function () {
  
 async function carregarDados() {
   const dadosSalvos = localStorage.getItem("ecoflux_pontos");
- 
+
   if (dadosSalvos) {
     pontos = JSON.parse(dadosSalvos);
   } else {
-    const resposta = await fetch("pontos.json");
+    const resposta = await fetch(api);
     pontos = await resposta.json();
     salvarNoNavegador();
   }
