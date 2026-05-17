@@ -397,7 +397,7 @@ main {
     color: #374151;
 }
 
-table{
+.table{
     width: 100%;
     border-collapse: collapse;
     margin-top: 30px;
@@ -407,7 +407,7 @@ table{
     box-shadow: 0 4px 10px rgba(0,0,0,0.08);
 }
 
-table th{
+.table th{
     background-color: #1f8f4d;
     color: white;
     padding: 16px;
@@ -415,14 +415,14 @@ table th{
     font-size: 17px;
 }
 
-table td{
+.table td{
     padding: 14px;
     border-bottom: 1px solid #e5e7eb;
     color: #374151;
     font-size: 16px;
 }
 
-table tr:hover{
+.table tr:hover{
     background-color: #f3f4f6;
 }
 
