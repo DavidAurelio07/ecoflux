@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Cadastro de Empresas</title>
+</head>
+<body>
+<div class="page">
+  <div class="page-header">
+    <div class="breadcrumb">
+      <a href="#">Início</a>
+      <span>›</span>
+      <strong style="color:var(--gray-700)">Empresas</strong>
+    </div>
+    <h1 class="page-title">Cadastro de Empresas</h1>
+    <p class="page-subtitle">Cadastre e gerencie as empresas parceiras.</p>
+  </div>
+  <div class="card">
+    <div class="card-title">
+      <div class="icon">🏢</div>
+      Dados da Empresa
+    </div>
+    <div class="form-grid col-3" style="margin-bottom:20px">
+      <div class="field">
+        <label>Nome Fantasia <span class="req">*</span></label>
+        <input type="text" placeholder="Ex: Eco Reciclagem"/>
+      </div>
+      <div class="field">
+        <label>Razão Social <span class="req">*</span></label>
+        <input type="text" placeholder="Ex: Eco Reciclagem Ltda"/>
+      </div>
+      <div class="field">
+        <label>CNPJ <span class="req">*</span></label>
+        <input type="text" placeholder="00.000.000/0001-00"/>
+      </div>
+    </div>
+    <div class="form-grid col-3" style="margin-bottom:20px">
+      <div class="field">
+        <label>E-mail Empresarial <span class="req">*</span></label>
+        <input type="email" placeholder="contato@empresa.com.br"/>
+      </div>
+      <div class="field">
+        <label>Telefone Comercial <span class="req">*</span></label>
+        <input type="tel" placeholder="(00) 0000-0000"/>
+      </div>
+      <div class="field">
+        <label>Site</label>
+        <input type="url" placeholder="https://www.empresa.com.br"/>
+      </div>
+    </div>
+    <div class="form-grid col-1">
+      <div class="field">
+        <label>Descrição da Empresa <span class="req">*</span></label>
+        <textarea placeholder="Breve descrição sobre a empresa..."></textarea>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-title">
+      <div class="icon">📍</div>
+      Endereço
+    </div>
+    <div class="form-grid col-3" style="margin-bottom:20px">
+      <div class="field">
+        <label>CEP <span class="req">*</span></label>
+        <div class="cep-row">
+          <input type="text" placeholder="00000-000"/>
+          <button class="btn-cep" type="button">Buscar CEP</button>
+        </div>
+      </div>
+      <div class="field span-2">
+        <label>Rua <span class="req">*</span></label>
+        <input type="text" placeholder="Ex: Rua das Flores"/>
+      </div>
+    </div>
+    <div class="form-grid col-3" style="margin-bottom:20px">
+      <div class="field">
+        <label>Número <span class="req">*</span></label>
+        <input type="text" placeholder="123"/>
+      </div>
+      <div class="field">
+        <label>Bairro <span class="req">*</span></label>
+        <input type="text" placeholder="Ex: Centro"/>
+      </div>
+      <div class="field">
+        <label>Cidade <span class="req">*</span></label>
+        <input type="text" placeholder="Ex: São Paulo"/>
+      </div>
+    </div>
+    <div class="form-grid col-2">
+      <div class="field">
+        <label>Estado <span class="req">*</span></label>
+        <select>
+          <option value="" disabled selected>Selecione</option>
+          <option>SP</option><option>RJ</option><option>MG</option>
+          <option>RS</option><option>PR</option><option>SC</option>
+          <option>BA</option><option>GO</option><option>DF</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Complemento</label>
+        <input type="text" placeholder="Ex: Sala 101"/>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-title">
+      <div class="icon">⚙️</div>
+      Informações Operacionais
+    </div>
+    <div class="form-grid col-3" style="margin-bottom:20px">
+      <div class="field">
+        <label>Tipos de Resíduos Aceitos <span class="req">*</span></label>
+        <div class="multicheck-box">
+          <label class="check-label"><input type="checkbox"/> Papel e Papelão</label>
+          <label class="check-label"><input type="checkbox"/> Plástico</label>
+          <label class="check-label"><input type="checkbox"/> Metal</label>
+          <label class="check-label"><input type="checkbox"/> Vidro</label>
+          <label class="check-label"><input type="checkbox"/> Eletrônicos</label>
+          <label class="check-label"><input type="checkbox"/> Orgânicos</label>
+        </div>
+        <span class="hint">Selecione um ou mais tipos</span>
+      </div>
+      <div class="field">
+        <label>Horário de Funcionamento <span class="req">*</span></label>
+        <input type="text" placeholder="Ex: 08:00 - 18:00"/>
+      </div>
+      <div class="field">
+        <label>Coleta Agendada?</label>
+        <select>
+          <option value="" disabled selected>Selecione</option>
+          <option>Sim</option>
+          <option>Não</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-grid col-3">
+      <div class="field">
+        <label>Atende</label>
+        <div class="check-group">
+          <label class="check-label">
+            <input type="checkbox"/> Pessoas Físicas
+          </label>
+          <label class="check-label">
+            <input type="checkbox"/> Empresas
+          </label>
+        </div>
+      </div>
+      <div class="field">
+        <label>Raio de Atendimento <span class="req">*</span></label>
+        <div class="input-unit">
+          <input type="number" placeholder="Ex: 20"/>
+          <span class="unit-tag">km</span>
+        </div>
+      </div>
+      <div class="field">
+        <label>Possui Certificação Ambiental? <span class="req">*</span></label>
+        <select>
+          <option value="" disabled selected>Selecione</option>
+          <option>Sim</option>
+          <option>Não</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-actions">
+      <span class="req-note">* Campos obrigatórios</span>
+      <div class="btn-actions">
+        <button class="btn btn-ghost" type="button">↺ Limpar</button>
+        <button class="btn btn-primary" type="button">💾 Salvar Empresa</button>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="table-header">
+      <div class="table-title-block">
+        <div class="card-title">
+          <div class="icon">📋</div>
+          Empresas Cadastradas
+        </div>
+        <p class="table-subtitle">Lista de todas as empresas cadastradas no sistema.</p>
+      </div>
+      <div class="table-tools">
+        <div class="search-box">
+          <span class="search-icon">🔍</span>
+          <input type="text" placeholder="Buscar empresa..."/>
+        </div>
+        <button class="btn-filter" type="button">▾ Filtros</button>
+      </div>
+    </div>
+ 
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Nome Fantasia</th>
+          <th>CNPJ</th>
+          <th>Cidade/UF</th>
+          <th>Status</th>
+          <th>Ações</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="id-badge">EMP001</span></td>
+          <td><strong>Eco Reciclagem</strong></td>
+          <td>12.345.678/0001-90</td>
+          <td>São Paulo / SP</td>
+          <td><span class="status-pill status-active">Ativa</span></td>
+          <td><div class="row-actions">
+            <button class="action-btn" title="Visualizar">👁</button>
+            <button class="action-btn" title="Editar">✏️</button>
+            <button class="action-btn del" title="Excluir">🗑</button>
+          </div></td>
+        </tr>
+        <tr>
+          <td><span class="id-badge">EMP002</span></td>
+          <td><strong>Verde Soluções Ambientais</strong></td>
+          <td>23.456.789/0001-01</td>
+          <td>Campinas / SP</td>
+          <td><span class="status-pill status-active">Ativa</span></td>
+          <td><div class="row-actions">
+            <button class="action-btn" title="Visualizar">👁</button>
+            <button class="action-btn" title="Editar">✏️</button>
+            <button class="action-btn del" title="Excluir">🗑</button>
+          </div></td>
+        </tr>
+        <tr>
+          <td><span class="id-badge">EMP003</span></td>
+          <td><strong>Recicla Mais</strong></td>
+          <td>34.567.890/0001-12</td>
+          <td>Santos / SP</td>
+          <td><span class="status-pill status-pending">Pendente</span></td>
+          <td><div class="row-actions">
+            <button class="action-btn" title="Visualizar">👁</button>
+            <button class="action-btn" title="Editar">✏️</button>
+            <button class="action-btn del" title="Excluir">🗑</button>
+          </div></td>
+        </tr>
+      </tbody>
+    </table>
+ 
+    <div class="pagination">
+      <span class="pag-info">Mostrando 1 a 3 de 3 empresas</span>
+      <div class="pag-pages">
+        <button class="pag-btn arrow">‹</button>
+        <button class="pag-btn active">1</button>
+        <button class="pag-btn arrow">›</button>
+      </div>
+    </div>
+  </div>
+ 
+  <footer>© 2026 EcoFlux · Todos os direitos reservados.</footer>
+</div>
+</body>
+</html>
