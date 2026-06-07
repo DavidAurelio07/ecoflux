@@ -233,5 +233,94 @@
         4
       ]
     }
+  ],
+  "empresas": [
+    {
+      "id": "EMP001",
+      "nomeFantasia": "Eco Reciclagem",
+      "razaoSocial": "Eco Reciclagem Ltda",
+      "cnpj": "12.345.678/0001-90",
+      "email": "contato@ecoreciclagem.com.br",
+      "telefone": "(11) 3456-7890",
+      "site": "https://www.ecoreciclagem.com.br",
+      "descricao": "Empresa especializada em coleta e reciclagem de resíduos sólidos urbanos.",
+      "cep": "01310-100",
+      "rua": "Avenida Paulista",
+      "numero": "1000",
+      "bairro": "Bela Vista",
+      "cidade": "São Paulo",
+      "estado": "SP",
+      "complemento": "Sala 42",
+      "tiposResiduos": [
+        "Papel e Papelão",
+        "Plástico",
+        "Metal"
+      ],
+      "horario": "08:00 - 18:00",
+      "coletaAgendada": "Sim",
+      "atendePessoasFisicas": true,
+      "atendeEmpresas": true,
+      "raioAtendimento": 20,
+      "certificacaoAmbiental": "Sim",
+      "status": "ativa"
+    },
+    {
+      "id": "EMP002",
+      "nomeFantasia": "Verde Soluções Ambientais",
+      "razaoSocial": "Verde Soluções Ambientais S/A",
+      "cnpj": "23.456.789/0001-01",
+      "email": "contato@verdesolucoes.com.br",
+      "telefone": "(19) 3300-1122",
+      "site": "https://www.verdesolucoes.com.br",
+      "descricao": "Gestão integrada de resíduos para indústrias e condomínios.",
+      "cep": "13010-050",
+      "rua": "Rua General Osório",
+      "numero": "250",
+      "bairro": "Centro",
+      "cidade": "Campinas",
+      "estado": "SP",
+      "complemento": "",
+      "tiposResiduos": [
+        "Metal",
+        "Vidro",
+        "Eletrônicos"
+      ],
+      "horario": "07:00 - 17:00",
+      "coletaAgendada": "Sim",
+      "atendePessoasFisicas": false,
+      "atendeEmpresas": true,
+      "raioAtendimento": 50,
+      "certificacaoAmbiental": "Sim",
+      "status": "ativa"
+    },
+    {
+      "id": "EMP003",
+      "nomeFantasia": "Recicla Mais",
+      "razaoSocial": "Recicla Mais ME",
+      "cnpj": "34.567.890/0001-12",
+      "email": "contato@reciclamais.com.br",
+      "telefone": "(13) 2200-9988",
+      "site": "",
+      "descricao": "Coleta seletiva porta a porta para residências e pequenos comércios.",
+      "cep": "11010-001",
+      "rua": "Rua XV de Novembro",
+      "numero": "80",
+      "bairro": "Centro",
+      "cidade": "Santos",
+      "estado": "SP",
+      "complemento": "",
+      "tiposResiduos": [
+        "Papel e Papelão",
+        "Plástico",
+        "Orgânicos"
+      ],
+      "horario": "09:00 - 17:00",
+      "coletaAgendada": "Não",
+      "atendePessoasFisicas": true,
+      "atendeEmpresas": false,
+      "raioAtendimento": 15,
+      "certificacaoAmbiental": "Não",
+      "status": "pendente"
+    }
   ]
 }

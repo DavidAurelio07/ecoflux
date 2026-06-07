@@ -36,38 +36,38 @@
 
       <div class="emp-grid emp-col-3" style="margin-bottom:20px">
         <div class="emp-field">
-          <label>Nome Fantasia <span class="req">*</span></label>
-          <input type="text" placeholder="Ex: Eco Reciclagem"/>
+          <label for="emp-nomeFantasia">Nome Fantasia <span class="req">*</span></label>
+          <input id="emp-nomeFantasia" type="text" placeholder="Ex: Eco Reciclagem"/>
         </div>
         <div class="emp-field">
-          <label>Razão Social <span class="req">*</span></label>
-          <input type="text" placeholder="Ex: Eco Reciclagem Ltda"/>
+          <label for="emp-razaoSocial">Razão Social <span class="req">*</span></label>
+          <input id="emp-razaoSocial" type="text" placeholder="Ex: Eco Reciclagem Ltda"/>
         </div>
         <div class="emp-field">
-          <label>CNPJ <span class="req">*</span></label>
-          <input type="text" placeholder="00.000.000/0001-00"/>
+          <label for="emp-cnpj">CNPJ <span class="req">*</span></label>
+          <input id="emp-cnpj" type="text" placeholder="00.000.000/0001-00"/>
         </div>
       </div>
 
       <div class="emp-grid emp-col-3" style="margin-bottom:20px">
         <div class="emp-field">
-          <label>E-mail Empresarial <span class="req">*</span></label>
-          <input type="email" placeholder="contato@empresa.com.br"/>
+          <label for="emp-email">E-mail Empresarial <span class="req">*</span></label>
+          <input id="emp-email" type="email" placeholder="contato@empresa.com.br"/>
         </div>
         <div class="emp-field">
-          <label>Telefone Comercial <span class="req">*</span></label>
-          <input type="tel" placeholder="(00) 0000-0000"/>
+          <label for="emp-telefone">Telefone Comercial <span class="req">*</span></label>
+          <input id="emp-telefone" type="tel" placeholder="(00) 0000-0000"/>
         </div>
         <div class="emp-field">
-          <label>Site</label>
-          <input type="url" placeholder="https://www.empresa.com.br"/>
+          <label for="emp-site">Site</label>
+          <input id="emp-site" type="url" placeholder="https://www.empresa.com.br"/>
         </div>
       </div>
 
       <div class="emp-grid emp-col-1">
         <div class="emp-field">
-          <label>Descrição da Empresa <span class="req">*</span></label>
-          <textarea placeholder="Breve descrição sobre a empresa..."></textarea>
+          <label for="emp-descricao">Descrição da Empresa <span class="req">*</span></label>
+          <textarea id="emp-descricao" placeholder="Breve descrição sobre a empresa..."></textarea>
         </div>
       </div>
     </div>
@@ -80,46 +80,50 @@
 
       <div class="emp-grid emp-col-3" style="margin-bottom:20px">
         <div class="emp-field">
-          <label>CEP <span class="req">*</span></label>
+          <label for="emp-cep">CEP <span class="req">*</span></label>
           <div class="emp-cep-row">
-            <input type="text" placeholder="00000-000"/>
-            <button class="emp-btn-cep" type="button">Buscar CEP</button>
+            <input id="emp-cep" type="text" placeholder="00000-000"/>
+            <button id="btn-buscar-cep" class="emp-btn-cep" type="button">Buscar CEP</button>
           </div>
         </div>
         <div class="emp-field emp-span-2">
-          <label>Rua <span class="req">*</span></label>
-          <input type="text" placeholder="Ex: Rua das Flores"/>
+          <label for="emp-rua">Rua <span class="req">*</span></label>
+          <input id="emp-rua" type="text" placeholder="Ex: Rua das Flores"/>
         </div>
       </div>
 
       <div class="emp-grid emp-col-3" style="margin-bottom:20px">
         <div class="emp-field">
-          <label>Número <span class="req">*</span></label>
-          <input type="text" placeholder="123"/>
+          <label for="emp-numero">Número <span class="req">*</span></label>
+          <input id="emp-numero" type="text" placeholder="123"/>
         </div>
         <div class="emp-field">
-          <label>Bairro <span class="req">*</span></label>
-          <input type="text" placeholder="Ex: Centro"/>
+          <label for="emp-bairro">Bairro <span class="req">*</span></label>
+          <input id="emp-bairro" type="text" placeholder="Ex: Centro"/>
         </div>
         <div class="emp-field">
-          <label>Cidade <span class="req">*</span></label>
-          <input type="text" placeholder="Ex: São Paulo"/>
+          <label for="emp-cidade">Cidade <span class="req">*</span></label>
+          <input id="emp-cidade" type="text" placeholder="Ex: São Paulo"/>
         </div>
       </div>
 
       <div class="emp-grid emp-col-2">
         <div class="emp-field">
-          <label>Estado <span class="req">*</span></label>
-          <select>
+          <label for="emp-estado">Estado <span class="req">*</span></label>
+          <select id="emp-estado">
             <option value="" disabled selected>Selecione</option>
-            <option>SP</option><option>RJ</option><option>MG</option>
-            <option>RS</option><option>PR</option><option>SC</option>
-            <option>BA</option><option>GO</option><option>DF</option>
+            <option>AC</option><option>AL</option><option>AP</option><option>AM</option>
+            <option>BA</option><option>CE</option><option>DF</option><option>ES</option>
+            <option>GO</option><option>MA</option><option>MT</option><option>MS</option>
+            <option>MG</option><option>PA</option><option>PB</option><option>PR</option>
+            <option>PE</option><option>PI</option><option>RJ</option><option>RN</option>
+            <option>RS</option><option>RO</option><option>RR</option><option>SC</option>
+            <option>SP</option><option>SE</option><option>TO</option>
           </select>
         </div>
         <div class="emp-field">
-          <label>Complemento</label>
-          <input type="text" placeholder="Ex: Sala 101"/>
+          <label for="emp-complemento">Complemento</label>
+          <input id="emp-complemento" type="text" placeholder="Ex: Sala 101"/>
         </div>
       </div>
     </div>
@@ -134,22 +138,22 @@
         <div class="emp-field">
           <label>Tipos de Resíduos Aceitos <span class="req">*</span></label>
           <div class="emp-multicheck-box">
-            <label class="emp-check-label"><input type="checkbox"/> Papel e Papelão</label>
-            <label class="emp-check-label"><input type="checkbox"/> Plástico</label>
-            <label class="emp-check-label"><input type="checkbox"/> Metal</label>
-            <label class="emp-check-label"><input type="checkbox"/> Vidro</label>
-            <label class="emp-check-label"><input type="checkbox"/> Eletrônicos</label>
-            <label class="emp-check-label"><input type="checkbox"/> Orgânicos</label>
+            <label class="emp-check-label"><input type="checkbox" value="Papel e Papelão"/> Papel e Papelão</label>
+            <label class="emp-check-label"><input type="checkbox" value="Plástico"/> Plástico</label>
+            <label class="emp-check-label"><input type="checkbox" value="Metal"/> Metal</label>
+            <label class="emp-check-label"><input type="checkbox" value="Vidro"/> Vidro</label>
+            <label class="emp-check-label"><input type="checkbox" value="Eletrônicos"/> Eletrônicos</label>
+            <label class="emp-check-label"><input type="checkbox" value="Orgânicos"/> Orgânicos</label>
           </div>
           <span class="emp-hint">Selecione um ou mais tipos</span>
         </div>
         <div class="emp-field">
-          <label>Horário de Funcionamento <span class="req">*</span></label>
-          <input type="text" placeholder="Ex: 08:00 - 18:00"/>
+          <label for="emp-horario">Horário de Funcionamento <span class="req">*</span></label>
+          <input id="emp-horario" type="text" placeholder="Ex: 08:00 - 18:00"/>
         </div>
         <div class="emp-field">
-          <label>Coleta Agendada?</label>
-          <select>
+          <label for="emp-coletaAgendada">Coleta Agendada?</label>
+          <select id="emp-coletaAgendada">
             <option value="" disabled selected>Selecione</option>
             <option>Sim</option>
             <option>Não</option>
@@ -162,23 +166,23 @@
           <label>Atende</label>
           <div class="emp-check-group">
             <label class="emp-check-label">
-              <input type="checkbox"/> Pessoas Físicas
+              <input id="emp-atendePF" type="checkbox"/> Pessoas Físicas
             </label>
             <label class="emp-check-label">
-              <input type="checkbox"/> Empresas
+              <input id="emp-atendeEmp" type="checkbox"/> Empresas
             </label>
           </div>
         </div>
         <div class="emp-field">
-          <label>Raio de Atendimento <span class="req">*</span></label>
+          <label for="emp-raio">Raio de Atendimento <span class="req">*</span></label>
           <div class="emp-input-unit">
-            <input type="number" placeholder="Ex: 20"/>
+            <input id="emp-raio" type="number" placeholder="Ex: 20"/>
             <span class="emp-unit-tag">km</span>
           </div>
         </div>
         <div class="emp-field">
-          <label>Possui Certificação Ambiental? <span class="req">*</span></label>
-          <select>
+          <label for="emp-certificacao">Possui Certificação Ambiental? <span class="req">*</span></label>
+          <select id="emp-certificacao">
             <option value="" disabled selected>Selecione</option>
             <option>Sim</option>
             <option>Não</option>
@@ -189,8 +193,8 @@
       <div class="emp-form-actions">
         <span class="emp-req-note">* Campos obrigatórios</span>
         <div class="emp-btn-actions">
-          <button class="emp-btn emp-btn-ghost" type="button">↺ Limpar</button>
-          <button class="emp-btn emp-btn-primary" type="button">💾 Salvar Empresa</button>
+          <button id="btn-limpar" class="emp-btn emp-btn-ghost" type="button">↺ Limpar</button>
+          <button id="btn-salvar" class="emp-btn emp-btn-primary" type="button">💾 Salvar Empresa</button>
         </div>
       </div>
     </div>
@@ -207,9 +211,8 @@
         <div class="emp-table-tools">
           <div class="emp-search-box">
             <span class="emp-search-icon">🔍</span>
-            <input type="text" placeholder="Buscar empresa..."/>
+            <input id="emp-busca" type="text" placeholder="Buscar empresa..."/>
           </div>
-          <button class="emp-btn-filter" type="button">▾ Filtros</button>
         </div>
       </div>
 
@@ -224,53 +227,16 @@
             <th>Ações</th>
           </tr>
         </thead>
-        <tbody>
+        <tbody id="emp-tbody">
           <tr>
-            <td><span class="emp-id-badge">EMP001</span></td>
-            <td><strong>Eco Reciclagem</strong></td>
-            <td>12.345.678/0001-90</td>
-            <td>São Paulo / SP</td>
-            <td><span class="emp-status-pill emp-status-active">Ativa</span></td>
-            <td><div class="emp-row-actions">
-              <button class="emp-action-btn" title="Visualizar">👁</button>
-              <button class="emp-action-btn" title="Editar">✏️</button>
-              <button class="emp-action-btn del" title="Excluir">🗑</button>
-            </div></td>
-          </tr>
-          <tr>
-            <td><span class="emp-id-badge">EMP002</span></td>
-            <td><strong>Verde Soluções Ambientais</strong></td>
-            <td>23.456.789/0001-01</td>
-            <td>Campinas / SP</td>
-            <td><span class="emp-status-pill emp-status-active">Ativa</span></td>
-            <td><div class="emp-row-actions">
-              <button class="emp-action-btn" title="Visualizar">👁</button>
-              <button class="emp-action-btn" title="Editar">✏️</button>
-              <button class="emp-action-btn del" title="Excluir">🗑</button>
-            </div></td>
-          </tr>
-          <tr>
-            <td><span class="emp-id-badge">EMP003</span></td>
-            <td><strong>Recicla Mais</strong></td>
-            <td>34.567.890/0001-12</td>
-            <td>Santos / SP</td>
-            <td><span class="emp-status-pill emp-status-pending">Pendente</span></td>
-            <td><div class="emp-row-actions">
-              <button class="emp-action-btn" title="Visualizar">👁</button>
-              <button class="emp-action-btn" title="Editar">✏️</button>
-              <button class="emp-action-btn del" title="Excluir">🗑</button>
-            </div></td>
+            <td colspan="6" style="text-align:center;padding:24px;color:#6b7f72;">Carregando...</td>
           </tr>
         </tbody>
       </table>
 
       <div class="emp-pagination">
-        <span class="emp-pag-info">Mostrando 1 a 3 de 3 empresas</span>
-        <div class="emp-pag-pages">
-          <button class="emp-pag-btn">‹</button>
-          <button class="emp-pag-btn active">1</button>
-          <button class="emp-pag-btn">›</button>
-        </div>
+        <span id="emp-pag-info" class="emp-pag-info"></span>
+        <div id="emp-pag-pages" class="emp-pag-pages"></div>
       </div>
     </div>
 
@@ -278,5 +244,7 @@
 
   </div>
 </div>
+
+<script src="../../assets/js/cadastro_empresas.js"></script>
 </body>
 </html>
