@@ -1562,3 +1562,78 @@ main {
   border-color: #e03131 !important;
   box-shadow: 0 0 0 3px rgba(224,49,49,.12) !important;
 }
+
+/* pagina detalhe pontos de coleta */
+
+body{
+    margin:0;
+    font-family:Arial, Helvetica, sans-serif;
+    background:#f5f7f8;
+}
+
+.eco-header{
+    background:#198754;
+    color:white;
+    padding:20px;
+}
+
+.eco-header h1{
+    margin:0;
+}
+
+.eco-container{
+    max-width:1000px;
+    margin:30px auto;
+    padding:0 20px;
+}
+
+.eco-voltar{
+    text-decoration:none;
+    color:#198754;
+    font-weight:bold;
+}
+
+.eco-card{
+    margin-top:20px;
+    background:white;
+    border-radius:12px;
+    padding:30px;
+    box-shadow:0 3px 12px rgba(0,0,0,.1);
+}
+
+.eco-topo{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+}
+
+.eco-topo h2{
+    color:#198754;
+    margin:0;
+}
+
+.eco-tag{
+    background:#d1fae5;
+    color:#166534;
+    padding:8px 15px;
+    border-radius:20px;
+    font-weight:bold;
+}
+
+.eco-info{
+    margin-top:25px;
+    padding:15px;
+    background:#f8f9fa;
+    border-left:5px solid #198754;
+    border-radius:5px;
+}
+
+.eco-info h3{
+    margin-top:0;
+    color:#198754;
+}
+
+.eco-info ul{
+    padding-left:20px;
+}
