@@ -93,46 +93,59 @@ main {
 }
 /* PÁGINA DE SOLICITAÇÃO DE SERVIÇO */
 
-.container-servico{
+.container-servico {
     width: 90%;
+    max-width: 1400px;
     margin: 40px auto;
 }
 
-.container-servico h2{
+
+
+.container-servico h2 {
     font-size: 40px;
     margin-bottom: 30px;
-    color:#166534;
+    color: #166534;
 }
 
-.form-servico{
+
+.form-servico {
     background-color: white;
     padding: 35px;
     border-radius: 20px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
 }
 
 .form-servico label,
-.form-servico legend{
+.form-servico legend {
     font-size: 18px;
     font-weight: bold;
-    margin-top:15px;
+    margin-top: 15px;
     display: block;
     color: #374151;
 }
 
 .form-servico input[type="text"],
 .form-servico input[type="date"],
-.form-servico textarea{
+.form-servico textarea {
     width: 100%;
     padding: 14px;
-    margin-top:8px;
+    margin-top: 8px;
     margin-bottom: 20px;
     border: 1px solid #d1d5db;
     border-radius: 10px;
-    font-size:  16px;
+    font-size: 16px;
+    transition: 0.3s;
+}
+
+.form-servico input:focus,
+.form-servico textarea:focus {
+    outline: none;
+    border-color: #1f8f4d;
+    box-shadow: 0 0 5px rgba(31, 143, 77, 0.3);
 }
 
 
-.checkbox-group{
+.checkbox-group {
     display: flex;
     flex-wrap: wrap;
     gap: 20px;
@@ -140,20 +153,21 @@ main {
     margin-bottom: 25px;
 }
 
-.checkbox-group label{
+.checkbox-group label {
     font-weight: normal;
     margin-left: 5px;
 }
 
 
-.form-servico .botoes{
+
+.form-servico .botoes {
     display: flex;
-    gap:15px;
+    gap: 15px;
     margin-top: 25px;
     flex-wrap: wrap;
 }
 
-.form-servico .btn{
+.form-servico .btn {
     border: none;
     padding: 12px 24px;
     border-radius: 10px;
@@ -161,50 +175,268 @@ main {
     font-weight: bold;
     cursor: pointer;
     transition: 0.3s;
+    font-size: 15px;
 }
 
-.form-servico .btn:hover{
-    opacity: 0.9;
+.form-servico .btn:hover {
+    transform: translateY(-2px);
+    opacity: 0.95;
 }
+
+
+/* CORES DOS BOTÕES */
 
 .form-servico .salvar,
 .form-servico .alterar,
-.form-servico .pesquisar{
+.form-servico .pesquisar {
     background-color: #2f855a;
 }
 
-.form-servico .excluir{
+.form-servico .excluir {
     background-color: #dc2626;
 }
 
-.form-servico .limpar{
+.form-servico .limpar {
     background-color: #6b7280;
 }
+
 
 .tabela-servicos {
     margin-top: 40px;
 }
 
-.tabela-servicos table{
+.tabela-servicos h3 {
+    margin-bottom: 15px;
+    color: #166534;
+    font-size: 28px;
+}
+
+.tabela-servicos table {
     width: 100%;
     border-collapse: collapse;
     background-color: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
 }
 
 .tabela-servicos th {
     background-color: #1f8f4d;
     color: white;
-    padding: 14px;
+    padding: 16px;
     text-align: left;
+    font-size: 16px;
 }
 
 .tabela-servicos td {
-    padding: 12px;
-    border-bottom: 1px solid #ddd;
+    padding: 14px;
+    border-bottom: 1px solid #e5e7eb;
+    font-size: 15px;
 }
 
 .tabela-servicos tr:hover {
-    background-color: #f5f5f5;
+    background-color: #f3f4f6;
+}
+
+
+
+.acoes button {
+    border: none;
+    padding: 8px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+    margin-right: 5px;
+    transition: 0.3s;
+}
+
+.acoes button:hover {
+    opacity: 0.9;
+}
+
+.btn-editar {
+    background-color: #2563eb;
+}
+
+.btn-excluir {
+    background-color: #dc2626;
+}
+
+.btn-aceitar {
+    background-color: #16a34a;
+}
+
+.status-Disponível {
+    color: #ca8a04;
+    font-weight: bold;
+}
+
+.status-Em-andamento {
+    color: #2563eb;
+    font-weight: bold;
+}
+
+.status-Concluído {
+    color: #16a34a;
+    font-weight: bold;
+}
+
+
+#pesquisa {
+    width: 100%;
+    padding: 14px;
+    border-radius: 10px;
+    border: 1px solid #d1d5db;
+    margin-bottom: 25px;
+    font-size: 16px;
+}
+
+.modal{
+
+    position: fixed;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 100%;
+
+    background: rgba(0,0,0,0.5);
+
+    display: none;
+
+    justify-content: center;
+    align-items: center;
+
+    z-index: 999;
+}
+
+.modal-conteudo{
+
+    width: 90%;
+    max-width: 850px;
+
+    background: white;
+
+    border-radius: 20px;
+
+    overflow: hidden;
+
+    animation: abrirModal 0.3s ease;
+}
+
+@keyframes abrirModal{
+
+    from{
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+
+    to{
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+.modal-topo{
+
+    background: #166534;
+
+    color: white;
+
+    padding: 20px 25px;
+
+    display: flex;
+
+    justify-content: space-between;
+    align-items: center;
+}
+
+.modal-topo h2{
+
+    font-size: 28px;
+}
+
+.btn-fechar{
+
+    background: transparent;
+
+    border: none;
+
+    color: white;
+
+    font-size: 24px;
+
+    cursor: pointer;
+}
+
+.modal-info{
+
+    padding: 30px;
+
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 20px;
+}
+
+.info-box{
+
+    background: #f3f4f6;
+
+    padding: 18px;
+
+    border-radius: 12px;
+}
+
+.info-box span{
+
+    font-size: 14px;
+
+    font-weight: bold;
+
+    color: #166534;
+
+    display: block;
+
+    margin-bottom: 8px;
+}
+
+.info-box p{
+
+    font-size: 16px;
+
+    color: #374151;
+}
+
+.largura-total{
+
+    grid-column: span 2;
+}
+
+
+@media (max-width: 768px) {
+
+    .container-servico h2 {
+        font-size: 30px;
+    }
+
+    .form-servico .botoes {
+        flex-direction: column;
+    }
+
+    .form-servico .btn {
+        width: 100%;
+    }
+
+    .tabela-servicos {
+        overflow-x: auto;
+    }
+
 }
 
 /* PÁGINA PONTOS DE COLETA */

@@ -1,11 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Soliticação de Serviços</title>
+    <title>Solicitação de Serviços</title>
     <link rel="stylesheet" href="../../assets/css/styles.css">
-    
 </head>
 <body>
     <header>
@@ -13,97 +12,89 @@
         <nav>
             <a href="#">Início</a>
             <a href="#">Pontos de Coleta</a>
-            <a href="#">Caléndario </a>
+            <a href="#">Calendário</a>
             <a href="#">Serviços</a>
             <a href="#">Educacional</a>
         </nav>
     </header>
+
     <main class="container-servico">
-        <h2>Solicitar Coleta de Recicláveis</h2>
+
+        <section class="titulo-pagina">
+            <h2>Solicitar Coleta de Recicláveis</h2>
+            <p>
+                Cadastre uma solicitação de coleta para materiais recicláveis
+                e acompanhe o atendimento das empresas parceiras.
+            </p>
+        </section>
+
         <section class="solicitacao-forms">
+
+            <!-- FORMULÁRIO -->
             <form class="form-servico">
+                <h3>Dados da Solicitação</h3>
 
-                <!-- Formulário do Cliente-->
-                <label for="fnome">Nome Completo:</label></br>
-                <input type="text" id="fnome" name="fnome"></br>
-                
-                <label for="ftelefone">Telefone:</label></br>
-                <input type="text" id="ftelefone" name="ftelefone"></br>
-
-                <label for="fendereco">Endereço</label></br>
-                <input type="text" id="fendereco" name="fendereco"></br>
-
-                <label for="fbairro">Bairro:</label><br>
-                <input type="text" id="fbairro" name="fbairro"><br>
-
-
-                <!--Descrição do Pedido-->
-
-                 <label for="fquantidade">Quantidade:</label><br>
-                <input type="text" id="fquantidade" name="fquantidade"><br>
-
-                <label for="fdata">Data desejada:</label><br>
-                <input type="date" id="fdata" name="fdata"><br>
-
-                <label for="fdescricao">Descrição:</label><br>
-                <textarea id="fdescricao" name="fdescricao" rows="4"></textarea><br>
-
-
-                <!-- Área de escolha do material -->
-                <legend>Escolha o tipo de material:</legend>
-                <div class="checkbox-group">
-
-                    <label>
-                        <input type="checkbox" id="vidro" value="vidro">
-                        Vidro
-                    </label>
-
-                    <label>
-                        <input type="checkbox" id="plastico" value="plastico">
-                        Plástico
-                    </label>
-
-                    <label>
-                        <input type="checkbox" id="papel" value="papel">
-                        Papel
-                    </label>
-
-                    <label>
-                        <input type="checkbox" id="metal" value="metal">
-                        Metal
-                    </label>
-
-                    <label>
-                        <input type="checkbox" id="eletronico" value="eletronico">
-                        Eletrônico
-                    </label>
-
+                <div class="grupo-form">
+                    <label for="fnome">Nome Completo</label>
+                    <input type="text" id="fnome" required>
                 </div>
 
+                <div class="grupo-form">
+                    <label for="ftelefone">Telefone</label>
+                    <input type="text" id="ftelefone" required>
+                </div>
+
+                <div class="grupo-form">
+                    <label for="fendereco">Endereço</label>
+                    <input type="text" id="fendereco" required>
+                </div>
+
+                <div class="grupo-form">
+                    <label for="fbairro">Bairro</label>
+                    <input type="text" id="fbairro" required>
+                </div>
+
+                <div class="grupo-form">
+                    <label for="fquantidade">Quantidade</label>
+                    <input type="text" id="fquantidade">
+                </div>
+
+                <div class="grupo-form">
+                    <label for="fdata">Data desejada</label>
+                    <input type="date" id="fdata">
+                </div>
+
+                <div class="grupo-form">
+                    <label for="fdescricao">Descrição</label>
+                    <textarea id="fdescricao" rows="4" placeholder="Descreva os materiais..."></textarea>
+                </div>
+
+                <fieldset class="materiais-box">
+                    <legend>Tipos de materiais</legend>
+                    <div class="checkbox-group">
+                        <label><input type="checkbox" id="vidro"> Vidro</label>
+                        <label><input type="checkbox" id="plastico"> Plástico</label>
+                        <label><input type="checkbox" id="papel"> Papel</label>
+                        <label><input type="checkbox" id="metal"> Metal</label>
+                        <label><input type="checkbox" id="eletronico"> Eletrônico</label>
+                    </div>
+                </fieldset>
+
                 <div class="botoes">
-                    <button type="submit" class="btn salvar">
-                        Salvar
-                    </button>
-                    <button type="button" class="btn alterar">
-                        Alterar
-                    </button>
-
-                    <button type="button" class="btn excluir">
-                        Excluir
-                    </button>
-
-                    <button type="reset" class="btn limpar">
-                        Limpar
-                    </button>
-
-                    <button type="button" class="btn pesquisar">
-                        Pesquisar
-                    </button>
+                    <button type="submit" class="btn salvar">Salvar</button>
+                    <button type="reset" class="btn limpar">Limpar</button>
                 </div>
             </form>
 
+            <!-- TABELA -->
             <section class="tabela-servicos">
-                <h3>Solicitações Cadastradas</h3>
+                <div class="topo-tabela">
+                    <h3>Solicitações Cadastradas</h3>
+                    <input type="text" id="pesquisa" placeholder="Pesquisar solicitações...">
+                </div>
+
+                <p class="dica-tabela">💡 Clique em qualquer linha para ver os detalhes completos</p>
+
                 <table>
                     <thead>
                         <tr>
@@ -112,17 +103,92 @@
                             <th>Bairro</th>
                             <th>Materiais</th>
                             <th>Status</th>
+                            <th>Empresa</th>
                             <th>Ações</th>
                         </tr>
                     </thead>
                     <tbody id="listaSolicitacoes"></tbody>
                 </table>
             </section>
-        </section>
 
+        </section>
     </main>
 
-    <script src="../../assets/js/servicos.js"></script>
 
+    <div id="modalDetalhes" class="modal">
+
+        <div class="modal-conteudo">
+
+            <div class="modal-topo">
+
+                <h2>
+                    Detalhes da Solicitação
+                </h2>
+
+                <button onclick="fecharModal()" class="btn-fechar">
+                    ✖
+                </button>
+
+            </div>
+
+            <div class="modal-info">
+
+                <div class="info-box">
+                    <span>Cliente</span>
+                    <p id="detalheNome"></p>
+                </div>
+
+                <div class="info-box">
+                    <span>Telefone</span>
+                    <p id="detalheTelefone"></p>
+                </div>
+
+                <div class="info-box">
+                    <span>Endereço</span>
+                    <p id="detalheEndereco"></p>
+                </div>
+
+                <div class="info-box">
+                    <span>Bairro</span>
+                    <p id="detalheBairro"></p>
+                </div>
+
+                <div class="info-box">
+                    <span>Quantidade</span>
+                    <p id="detalheQuantidade"></p>
+                </div>
+
+                <div class="info-box">
+                    <span>Data</span>
+                    <p id="detalheData"></p>
+                </div>
+
+                <div class="info-box largura-total">
+                    <span>Materiais</span>
+                    <p id="detalheMateriais"></p>
+                </div>
+
+                <div class="info-box largura-total">
+                    <span>Descrição</span>
+                    <p id="detalheDescricao"></p>
+                </div>
+
+                <div class="info-box">
+                    <span>Status</span>
+                    <p id="detalheStatus"></p>
+                </div>
+
+                <div class="info-box">
+                    <span>Empresa</span>
+                    <p id="detalheEmpresa"></p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <script src="../../assets/js/servicos.js"></script>
 </body>
 </html>
