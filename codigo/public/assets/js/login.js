@@ -12,7 +12,7 @@
 
 // Página inicial de Login
 const LOGIN_URL = "/modulos/login/login.html";
-let RETURN_URL = "/modulos/login/index.html";
+let RETURN_URL = "/modulos/index.html";
 const API_URL = '/usuarios';
 
 // Objeto para o banco de dados de usuários baseado em JSON
@@ -82,6 +82,7 @@ function loginUser (login, senha) {
             usuarioCorrente.login = usuario.login;
             usuarioCorrente.email = usuario.email;
             usuarioCorrente.nome = usuario.nome;
+            usuarioCorrente.tipo = usuario.tipo || 'cliente';
 
             // Salva os dados do usuário corrente no Session Storage, mas antes converte para string
             sessionStorage.setItem ('usuarioCorrente', JSON.stringify (usuarioCorrente));
@@ -95,16 +96,29 @@ function loginUser (login, senha) {
     return false;
 }
 
+function loginJaExiste (login) {
+    for (var i = 0; i < db_usuarios.length; i++) {
+        if (db_usuarios[i].login === login) {
+            return true;
+        }
+    }
+    return false;
+}
+
+function displayMessage (mensagem) {
+    console.log(mensagem);
+}
+
 // Apaga os dados do usuário corrente no sessionStorage
 function logoutUser () {
     sessionStorage.removeItem ('usuarioCorrente');
     window.location = LOGIN_URL;
 }
 
-function addUser (nome, login, senha, email) {
+function addUser (nome, login, senha, email, tipo) {
 
     // Cria um objeto de usuario para o novo usuario 
-    let usuario = { "login": login, "senha": senha, "nome": nome, "email": email };
+    let usuario = { "login": login, "senha": senha, "nome": nome, "email": email, "tipo": tipo || 'cliente' };
 
     // Envia dados do novo usuário para ser inserido no JSON Server
     fetch(API_URL, {
@@ -117,7 +131,7 @@ function addUser (nome, login, senha, email) {
         .then(response => response.json())
         .then(data => {
             // Adiciona o novo usuário na variável db_usuarios em memória
-            db_usuarios.push (usuario);
+            db_usuarios.push (data);
             displayMessage("Usuário inserido com sucesso");
         })
         .catch(error => {

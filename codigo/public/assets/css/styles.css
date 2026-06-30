@@ -1691,3 +1691,250 @@ body{
 .eco-info ul{
     padding-left:20px;
 }
+
+/* PÁGINA DE LOGIN */
+
+.login-page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #166534, #27AE60 60%, #1f8f4d);
+    padding: 30px 15px;
+}
+
+.login-wrapper {
+    width: 100%;
+    max-width: 420px;
+}
+
+.login-marca {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.login-marca h1 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 34px;
+    color: #ffffff;
+    letter-spacing: 2px;
+    font-weight: 700;
+}
+
+.login-marca p {
+    color: #d9f2e3;
+    font-family: 'Nunito', sans-serif;
+    font-size: 15px;
+}
+
+.login-card {
+    background-color: #ffffff;
+    border-radius: 20px;
+    padding: 35px 32px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
+}
+
+.login-card h2 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 22px;
+    color: #166534;
+    margin-bottom: 22px;
+    text-align: center;
+    border-bottom: none;
+}
+
+.login-form .grupo-form {
+    margin-bottom: 18px;
+}
+
+.login-form label {
+    display: block;
+    font-size: 14px;
+    font-weight: bold;
+    color: #374151;
+    margin-bottom: 6px;
+    font-family: 'Nunito', sans-serif;
+}
+
+.login-form input[type="text"],
+.login-form input[type="email"],
+.login-form input[type="password"] {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #d1d5db;
+    border-radius: 10px;
+    font-size: 15px;
+    transition: 0.3s;
+    font-family: 'Nunito', sans-serif;
+}
+
+.login-form input:focus {
+    outline: none;
+    border-color: #1f8f4d;
+    box-shadow: 0 0 5px rgba(31, 143, 77, 0.3);
+}
+
+.login-form .erro-msg {
+    color: #dc2626;
+    font-size: 14px;
+    margin-bottom: 14px;
+    display: none;
+    font-family: 'Nunito', sans-serif;
+}
+
+.login-form .erro-msg.ativo {
+    display: block;
+}
+
+.login-btn-entrar {
+    width: 100%;
+    border: none;
+    background-color: #1f8f4d;
+    color: #ffffff;
+    font-weight: bold;
+    font-size: 16px;
+    padding: 13px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.3s;
+    font-family: 'Nunito', sans-serif;
+}
+
+.login-btn-entrar:hover {
+    background-color: #166534;
+    transform: translateY(-2px);
+}
+
+.login-rodape {
+    text-align: center;
+    margin-top: 18px;
+    font-size: 14px;
+    color: #6b7280;
+    font-family: 'Nunito', sans-serif;
+}
+
+.login-rodape a {
+    color: #1f8f4d;
+    font-weight: bold;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.login-rodape a:hover {
+    text-decoration: underline;
+}
+
+.login-tipo-usuario {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.login-tipo-usuario input[type="radio"] {
+    display: none;
+}
+
+.login-tipo-usuario label {
+    flex: 1;
+    text-align: center;
+    padding: 10px 6px;
+    border: 2px solid #d1d5db;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: bold;
+    color: #6b7280;
+    transition: 0.25s;
+    font-family: 'Nunito', sans-serif;
+}
+
+.login-tipo-usuario input[type="radio"]:checked + label {
+    border-color: #1f8f4d;
+    background-color: #e7f6ec;
+    color: #166534;
+}
+
+.login-modal-fundo {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.55);
+    align-items: center;
+    justify-content: center;
+    z-index: 50;
+    padding: 20px;
+}
+
+.login-modal-fundo.aberto {
+    display: flex;
+}
+
+.login-modal {
+    background: #ffffff;
+    border-radius: 20px;
+    padding: 30px 28px;
+    max-width: 440px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+}
+
+.login-modal-topo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 18px;
+}
+
+.login-modal-topo h2 {
+    margin: 0;
+    text-align: left;
+}
+
+.login-modal-fechar {
+    border: none;
+    background: none;
+    font-size: 22px;
+    cursor: pointer;
+    color: #6b7280;
+    line-height: 1;
+}
+
+.login-modal-botoes {
+    display: flex;
+    gap: 12px;
+    margin-top: 8px;
+}
+
+.login-modal-botoes .login-btn-entrar {
+    background-color: #1f8f4d;
+}
+
+.login-modal-botoes .btn-cancelar {
+    width: 100%;
+    border: 1px solid #d1d5db;
+    background-color: #ffffff;
+    color: #374151;
+    font-weight: bold;
+    font-size: 16px;
+    padding: 13px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.3s;
+    font-family: 'Nunito', sans-serif;
+}
+
+.login-modal-botoes .btn-cancelar:hover {
+    background-color: #f3f4f6;
+}
+
+@media (max-width: 480px) {
+    .login-card,
+    .login-modal {
+        padding: 26px 20px;
+    }
+    .login-tipo-usuario {
+        flex-direction: column;
+    }
+}

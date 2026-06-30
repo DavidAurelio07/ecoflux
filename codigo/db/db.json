@@ -5,34 +5,39 @@
       "login": "admin",
       "senha": "123",
       "nome": "Administrador do Sistema",
-      "email": "admin@abc.com"
+      "email": "admin@abc.com",
+      "tipo": "administrador"
     },
     {
       "id": 2,
       "login": "user",
       "senha": "123",
       "nome": "Usuario Comum",
-      "email": "user@abc.com"
+      "email": "user@abc.com",
+      "tipo": "cliente"
     },
     {
       "login": "rommel",
       "senha": "123",
       "nome": "Rommel",
       "email": "rommel@gmail.com",
+      "tipo": "cliente",
       "id": 3
     },
     {
-      "login": "",
-      "senha": "",
-      "nome": "",
-      "email": "",
+      "login": "ecoreciclagem",
+      "senha": "123",
+      "nome": "Eco Reciclagem",
+      "email": "contato@ecoreciclagem.com.br",
+      "tipo": "empresa",
       "id": 4
     },
     {
-      "login": "",
-      "senha": "",
-      "nome": "",
-      "email": "",
+      "login": "verdesolucoes",
+      "senha": "123",
+      "nome": "Verde Soluções Ambientais",
+      "email": "contato@verdesolucoes.com.br",
+      "tipo": "empresa",
       "id": 5
     }
   ],

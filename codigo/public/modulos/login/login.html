@@ -1,154 +1,183 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Desenvolvimento de Interfaces Web | Login de Usuário</title>
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
-    integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
-    integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
-    crossorigin="anonymous"></script>
+  <title>ECOFLUX | Login</title>
+  <link rel="stylesheet" href="../../assets/css/styles.css">
 </head>
 
-<body class="">
-  <div id="login">
-    <div class="container">
-      <div id="login-row" class="row justify-content-center align-items-center bg-secondary m-5 p-5">
-        <div id="login-column" class="col-md-6">
-          <div id="login-box" class="col-md-12">
-            <form id="login-form" class="form" method="post" onsubmit="loginUser (this)">
-              <h3 class="text-center text-light">Identificação de Usuário</h3>
-              <div class="form-group">
-                <label for="username" class="text-info text-light">Login</label><br>
-                <input type="text" name="username" id="username" class="form-control">
-              </div>
-              <div class="form-group">
-                <label for="password" class="text-info text-light">Senha</label><br>
-                <input type="password" name="password" id="password" class="form-control">
-              </div>
-              <div class="form-group text-center mt-3">
-                <button type="button" class="btn btn-primary text-light" data-toggle="modal" data-target="#loginModal">Registrar</button>
-                <input type="submit" name="submit" class="btn btn-primary text-light" value="Login"> 
-              </div>
-            </form>
-          </div>
-        </div>
+<body>
+
+  <div class="login-page">
+    <div class="login-wrapper">
+
+      <div class="login-marca">
+        <h1>ECOFLUX</h1>
+        <p>Reciclagem e coleta seletiva mais simples para todos</p>
       </div>
+
+      <div class="login-card">
+        <h2>Acessar minha conta</h2>
+
+        <form id="form-login" class="login-form" autocomplete="off">
+
+          <div id="erroLogin" class="erro-msg">Login ou senha incorretos.</div>
+
+          <div class="grupo-form">
+            <label for="login-usuario">Login</label>
+            <input type="text" id="login-usuario" name="login-usuario" required>
+          </div>
+
+          <div class="grupo-form">
+            <label for="login-senha">Senha</label>
+            <input type="password" id="login-senha" name="login-senha" required>
+          </div>
+
+          <button type="submit" class="login-btn-entrar">Entrar</button>
+        </form>
+
+        <p class="login-rodape">
+          Ainda não tem conta? <a id="abrirCadastro">Cadastre-se</a>
+        </p>
+      </div>
+
     </div>
   </div>
 
-  <!-- Modal -->
-  <div class="modal fade" id="loginModal" tabindex="-1" role="dialog" aria-labelledby="loginModalLabel"
-    aria-hidden="true">
-    <div class="modal-dialog" role="document">
-      <div class="modal-content">
-        <div class="modal-header">
-          <h5 class="modal-title" id="loginModalLabel">Login App</h5>
-          <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-            <span aria-hidden="true">&times;</span>
-          </button>
-        </div>
-        <div class="modal-body">
-          <div id="login-box" class="col-md-12">
-            <form id="login-form" class="form" method="post" onsubmit="loginUser (this)">
-              <h3 class="text-center text-info">Novo usuário</h3>
-              <div class="form-group">
-                <label for="login" class="text-info">Usuário</label><br>
-                <input type="text" name="txt_login" id="txt_login" class="form-control">
-              </div>
-              <div class="form-group">
-                <label for="nome" class="text-info">Nome completo</label><br>
-                <input type="text" name="txt_nome" id="txt_nome" class="form-control">
-              </div>
-              <div class="form-group">
-                <label for="email" class="text-info">email</label><br>
-                <input type="text" name="txt_email" id="txt_email" class="form-control">
-              </div>
-              <div class="form-group">
-                <label for="senha" class="text-info">Senha</label><br>
-                <input type="password" name="txt_senha" id="txt_senha" class="form-control">
-              </div>
-              <div class="form-group">
-                <label for="senha2" class="text-info">Confirmação de Senha</label><br>
-                <input type="password" name="txt_senha2" id="txt_senha2" class="form-control">
-              </div>
-            </form>
+  <div id="modalCadastro" class="login-modal-fundo">
+    <div class="login-modal">
+
+      <div class="login-modal-topo">
+        <h2>Criar minha conta</h2>
+        <button type="button" id="fecharCadastro" class="login-modal-fechar">&times;</button>
+      </div>
+
+      <form id="form-cadastro" class="login-form" autocomplete="off">
+
+        <div id="erroCadastro" class="erro-msg">Verifique os dados informados.</div>
+
+        <div class="grupo-form">
+          <label>Eu sou:</label>
+          <div class="login-tipo-usuario">
+            <input type="radio" id="tipo-cliente" name="tipo-usuario" value="cliente" checked>
+            <label for="tipo-cliente">Cliente</label>
+
+            <input type="radio" id="tipo-empresa" name="tipo-usuario" value="empresa">
+            <label for="tipo-empresa">Empresa</label>
           </div>
         </div>
-        <div class="modal-footer">
-          <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancelar</button>
-          <button type="button" id="btn_salvar" class="btn btn-info">Salvar</button>
+
+        <div class="grupo-form">
+          <label for="cad-nome" id="label-cad-nome">Nome completo</label>
+          <input type="text" id="cad-nome" required>
         </div>
-      </div>
+
+        <div class="grupo-form">
+          <label for="cad-login">Login</label>
+          <input type="text" id="cad-login" required>
+        </div>
+
+        <div class="grupo-form">
+          <label for="cad-email">E-mail</label>
+          <input type="email" id="cad-email" required>
+        </div>
+
+        <div class="grupo-form">
+          <label for="cad-senha">Senha</label>
+          <input type="password" id="cad-senha" required>
+        </div>
+
+        <div class="grupo-form">
+          <label for="cad-senha2">Confirmação de senha</label>
+          <input type="password" id="cad-senha2" required>
+        </div>
+
+        <div class="login-modal-botoes">
+          <button type="button" id="cancelarCadastro" class="btn-cancelar">Cancelar</button>
+          <button type="submit" class="login-btn-entrar">Cadastrar</button>
+        </div>
+      </form>
+
     </div>
   </div>
 
   <script src="../../assets/js/login.js"></script>
   <script>
 
-    // Declara uma função para processar o formulário de login
-    function processaFormLogin(event) {
-      // Cancela a submissão do formulário para tratar sem fazer refresh da tela
+    const formLogin = document.getElementById('form-login');
+    const erroLogin = document.getElementById('erroLogin');
+
+    const modalCadastro = document.getElementById('modalCadastro');
+    const formCadastro = document.getElementById('form-cadastro');
+    const erroCadastro = document.getElementById('erroCadastro');
+    const labelNome = document.getElementById('label-cad-nome');
+
+    formLogin.addEventListener('submit', function (event) {
       event.preventDefault();
+      erroLogin.classList.remove('ativo');
 
-      // Obtem os dados de login e senha a partir do formulário de login
-      var username = document.getElementById('username').value;
-      var password = document.getElementById('password').value;
+      const login = document.getElementById('login-usuario').value.trim();
+      const senha = document.getElementById('login-senha').value;
 
-      // Valida login e se estiver ok, redireciona para tela inicial da aplicação
-      resultadoLogin = loginUser(username, password);
-      if (resultadoLogin) {
+      const sucesso = loginUser(login, senha);
+      if (sucesso) {
         window.location.href = RETURN_URL;
+      } else {
+        erroLogin.classList.add('ativo');
       }
-      else { // Se login falhou, avisa ao usuário
-        alert('Usuário ou senha incorretos');
-      }
-    }
+    });
 
-    function salvaLogin(event) {
-      // Cancela a submissão do formulário para tratar sem fazer refresh da tela
+    document.getElementById('abrirCadastro').addEventListener('click', function () {
+      modalCadastro.classList.add('aberto');
+    });
+
+    function fecharModalCadastro() {
+      modalCadastro.classList.remove('aberto');
+      formCadastro.reset();
+      erroCadastro.classList.remove('ativo');
+    }
+    document.getElementById('fecharCadastro').addEventListener('click', fecharModalCadastro);
+    document.getElementById('cancelarCadastro').addEventListener('click', fecharModalCadastro);
+
+    document.querySelectorAll('input[name="tipo-usuario"]').forEach(function (radio) {
+      radio.addEventListener('change', function () {
+        labelNome.textContent = (this.value === 'empresa') ? 'Nome da empresa' : 'Nome completo';
+      });
+    });
+
+    formCadastro.addEventListener('submit', function (event) {
       event.preventDefault();
+      erroCadastro.classList.remove('ativo');
 
-      // Obtem os dados do formulário
-      let login = document.getElementById('txt_login').value;
-      let nome = document.getElementById('txt_nome').value;
-      let email = document.getElementById('txt_email').value;
-      let senha = document.getElementById('txt_senha').value;
-      let senha2 = document.getElementById('txt_senha2').value;
-      if (senha != senha2) {
-        alert('As senhas informadas não conferem.');
-        return
+      const tipo = document.querySelector('input[name="tipo-usuario"]:checked').value;
+      const nome = document.getElementById('cad-nome').value.trim();
+      const login = document.getElementById('cad-login').value.trim();
+      const email = document.getElementById('cad-email').value.trim();
+      const senha = document.getElementById('cad-senha').value;
+      const senha2 = document.getElementById('cad-senha2').value;
+
+      if (senha !== senha2) {
+        erroCadastro.textContent = 'As senhas informadas não conferem.';
+        erroCadastro.classList.add('ativo');
+        return;
       }
 
-      // Adiciona o usuário no banco de dados
-      addUser(nome, login, senha, email);
-      alert('Usuário salvo com sucesso. Proceda com o login para ');
+      if (loginJaExiste(login)) {
+        erroCadastro.textContent = 'Já existe um usuário com esse login.';
+        erroCadastro.classList.add('ativo');
+        return;
+      }
 
-      // Oculta a div modal do login
-      //document.getElementById ('loginModal').style.display = 'none';
-      $('#loginModal').modal('hide');
-    }
+      addUser(nome, login, senha, email, tipo);
 
-    // Associa a funçao processaFormLogin  formulário adicionado um manipulador do evento submit
-    document.getElementById('login-form').addEventListener('submit', processaFormLogin);
+      alert('Cadastro realizado com sucesso! Agora faça login para continuar.');
+      fecharModalCadastro();
+    });
 
-
-    // Associar salvamento ao botao
-    document.getElementById('btn_salvar').addEventListener('click', salvaLogin);        
   </script>
 
-  <script src="https://code.jquery.com/jquery-3.2.1.slim.min.js"
-    integrity="sha384-KJ3o2DKtIkvYIK3UENzmM7KCkRr/rE9/Qpg6aAZGJwFDMVNA/GpGFF93hXpG5KkN"
-    crossorigin="anonymous"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.9/umd/popper.min.js"
-    integrity="sha384-ApNbgh9B+Y1QKtv3Rn7W3mgPxhU9K/ScQsAP7hUibX39j7fakFPskvXusvfa0b4Q"
-    crossorigin="anonymous"></script>
-  <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js"
-    integrity="sha384-JZR6Spejh4U02d8jOt6vLEHfe/JQGiRRSQQxSfFWpi1MquVdAyjUar5+76PVCmYl"
-    crossorigin="anonymous"></script>
 </body>
 
 </html>
