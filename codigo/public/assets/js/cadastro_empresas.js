@@ -1,4 +1,4 @@
-const API_URL = 'http://localhost:3000/empresas';
+const EMPRESAS_API_URL = 'http://localhost:3000/empresas';
 
 const inputNomeFantasia    = document.getElementById('emp-nomeFantasia');
 const inputRazaoSocial     = document.getElementById('emp-razaoSocial');
@@ -61,9 +61,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
 async function carregarEmpresas() {
   try {
-    const res = await fetch(API_URL);
+    const res = await fetch(EMPRESAS_API_URL);
     if (!res.ok) throw new Error();
-    empresas = await res.json();
+    const todasEmpresas = await res.json();
+
+    empresas = (usuarioCorrente.tipo === 'administrador')
+      ? todasEmpresas
+      : todasEmpresas.filter(e => e.usuarioId === usuarioCorrente.id);
+
     empresasFiltradas = [...empresas];
     paginaAtual = 1;
     renderizarTabela();
@@ -77,22 +82,23 @@ async function salvarEmpresa() {
   if (!validarFormulario()) return;
 
   const dados = coletarFormulario();
+  const empresaOriginal = empresas.find(e => e.id === idEditando);
 
   try {
     if (idEditando) {
-      const res = await fetch(`${API_URL}/${idEditando}`, {
+      const res = await fetch(`${EMPRESAS_API_URL}/${idEditando}`, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ id: idEditando, ...dados })
+        body: JSON.stringify({ id: idEditando, usuarioId: empresaOriginal?.usuarioId, ...dados })
       });
       if (!res.ok) throw new Error();
       mostrarToast('Empresa atualizada com sucesso!');
     } else {
       const novoId = gerarId();
-      const res = await fetch(API_URL, {
+      const res = await fetch(EMPRESAS_API_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ id: novoId, status: 'ativa', ...dados })
+        body: JSON.stringify({ id: novoId, status: 'ativa', usuarioId: usuarioCorrente.id, ...dados })
       });
       if (!res.ok) throw new Error();
       mostrarToast('Empresa cadastrada com sucesso!');
@@ -108,7 +114,7 @@ async function salvarEmpresa() {
 async function excluirEmpresa(id) {
   if (!confirm('Deseja realmente excluir esta empresa?')) return;
   try {
-    const res = await fetch(`${API_URL}/${id}`, { method: 'DELETE' });
+    const res = await fetch(`${EMPRESAS_API_URL}/${id}`, { method: 'DELETE' });
     if (!res.ok) throw new Error();
     mostrarToast('Empresa excluída.');
     if (idEditando === id) limparFormulario();

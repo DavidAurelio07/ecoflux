@@ -11,7 +11,11 @@ async function carregarDados() {
   try {
     const resposta = await fetch(api);
     if (!resposta.ok) throw new Error();
-    pontos = await resposta.json();
+    const todosPontos = await resposta.json();
+
+    pontos = (usuarioCorrente.tipo === 'administrador')
+      ? todosPontos
+      : todosPontos.filter(p => p.usuarioId === usuarioCorrente.id);
   } catch {
     mostrarMensagem("Não foi possível conectar ao servidor. Verifique se o json-server está rodando.", "erro");
     pontos = [];
@@ -75,7 +79,7 @@ async function salvar() {
     const resposta = await fetch(api, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(dados)
+      body: JSON.stringify({ ...dados, usuarioId: usuarioCorrente.id })
     });
     if (!resposta.ok) throw new Error();
     mostrarMensagem("Ponto cadastrado com sucesso!");
@@ -96,11 +100,13 @@ async function alterar() {
   const dados = lerFormulario();
   if (!formularioValido(dados)) return;
 
+  const pontoOriginal = pontos.find(p => p.id === idSelecionado);
+
   try {
     const resposta = await fetch(`${api}/${idSelecionado}`, {
       method: "PUT",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ id: idSelecionado, ...dados })
+      body: JSON.stringify({ id: idSelecionado, usuarioId: pontoOriginal?.usuarioId, ...dados })
     });
     if (!resposta.ok) throw new Error();
     mostrarMensagem("Ponto alterado com sucesso!");

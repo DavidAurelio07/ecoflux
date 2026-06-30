@@ -40,6 +40,10 @@ function initLoginApp () {
         // REGISTRA LISTENER PARA O EVENTO DE CARREGAMENTO DA PÁGINA PARA ATUALIZAR INFORMAÇÕES DO USUÁRIO
         document.addEventListener('DOMContentLoaded', function () {
             showUserInfo ('userInfo');
+            montarMenuPorTipo ();
+            if (typeof PAGINA_PERMISSAO !== 'undefined') {
+                protegerPagina (PAGINA_PERMISSAO);
+            }
         });
     }
     else {
@@ -145,6 +149,24 @@ function showUserInfo (element) {
     if (elemUser) {
         elemUser.innerHTML = `${usuarioCorrente.nome} (${usuarioCorrente.login}) 
                     <a onclick="logoutUser()">❌</a>`;
+    }
+}
+
+function protegerPagina (tiposPermitidos) {
+    if (!tiposPermitidos.includes(usuarioCorrente.tipo)) {
+        alert('Você não tem permissão para acessar esta página.');
+        window.location.href = '/modulos/index.html';
+    }
+}
+
+function montarMenuPorTipo () {
+    let nav = document.querySelector('nav');
+    if (!nav || !usuarioCorrente.tipo) return;
+
+    if (usuarioCorrente.tipo === 'empresa' || usuarioCorrente.tipo === 'administrador') {
+        nav.insertAdjacentHTML('beforeend', `
+            <a href="/modulos/cadastro-pontos-de-coleta/">Cadastrar Ponto</a>
+            <a href="/modulos/cadastro-empresas/">Cadastrar Empresa</a>`);
     }
 }
 

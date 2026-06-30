@@ -1,7 +1,7 @@
 {
   "usuarios": [
     {
-      "id": 1,
+      "id": "1",
       "login": "admin",
       "senha": "123",
       "nome": "Administrador do Sistema",
@@ -9,7 +9,7 @@
       "tipo": "administrador"
     },
     {
-      "id": 2,
+      "id": "2",
       "login": "user",
       "senha": "123",
       "nome": "Usuario Comum",
@@ -22,7 +22,7 @@
       "nome": "Rommel",
       "email": "rommel@gmail.com",
       "tipo": "cliente",
-      "id": 3
+      "id": "3"
     },
     {
       "login": "ecoreciclagem",
@@ -30,7 +30,7 @@
       "nome": "Eco Reciclagem",
       "email": "contato@ecoreciclagem.com.br",
       "tipo": "empresa",
-      "id": 4
+      "id": "4"
     },
     {
       "login": "verdesolucoes",
@@ -38,34 +38,34 @@
       "nome": "Verde Soluções Ambientais",
       "email": "contato@verdesolucoes.com.br",
       "tipo": "empresa",
-      "id": 5
+      "id": "5"
     }
   ],
   "materiais": [
     {
-      "id": 1,
+      "id": "1",
       "nome": "Papel"
     },
     {
-      "id": 2,
+      "id": "2",
       "nome": "Plástico"
     },
     {
-      "id": 3,
+      "id": "3",
       "nome": "Vidro"
     },
     {
-      "id": 4,
+      "id": "4",
       "nome": "Metal"
     },
     {
-      "id": 5,
+      "id": "5",
       "nome": "Eletrônico"
     }
   ],
   "pontosColeta": [
     {
-      "id": 1,
+      "id": "1",
       "nome": "Eco BH",
       "endereco": "Rua A, 123",
       "bairro": "Centro",
@@ -84,7 +84,7 @@
       "avaliacao": 4
     },
     {
-      "id": 2,
+      "id": "2",
       "nome": "Ponto de Coleta Pampulha",
       "endereco": "Av. Otacílio Negrão de Lima, 5000 - Pampulha",
       "bairro": "Pampulha",
@@ -104,7 +104,7 @@
       "avaliacao": 5
     },
     {
-      "id": 3,
+      "id": "3",
       "nome": "Centro de Reciclagem Centro",
       "endereco": "Av. Afonso Pena, 1500 - Centro",
       "bairro": "Centro",
@@ -124,7 +124,7 @@
       "avaliacao": 4
     },
     {
-      "id": 4,
+      "id": "4",
       "nome": "Ecoponto Barreiro",
       "endereco": "Av. Tito Fulgêncio, 800 - Barreiro",
       "bairro": "Barreiro",
@@ -143,11 +143,23 @@
       "tipo": "reciclagem",
       "favorito": false,
       "avaliacao": 4
+    },
+    {
+      "nome": "asd",
+      "endereco": "asd",
+      "bairro": "das",
+      "cidade": "das",
+      "descricao": "dsa",
+      "materiais": [
+        "Plástico"
+      ],
+      "usuarioId": "4",
+      "id": "GrJP6otvzm4"
     }
   ],
   "solicitacoesColeta": [
     {
-      "id": 1,
+      "id": "1",
       "usuarioId": 2,
       "empresaId": null,
       "nomeSolicitante": "Maria Clara",
@@ -166,7 +178,7 @@
       "empresa": "Eco Reciclagem"
     },
     {
-      "id": 2,
+      "id": "2",
       "usuarioId": 1,
       "empresaId": "EMP001",
       "nomeSolicitante": "Carlos Eduardo",
@@ -181,11 +193,11 @@
       "quantidade": "5 caixas",
       "dataSolicitada": "2026-05-12",
       "descricao": "Materiais armazenados na garagem.",
-      "status": "Disponível",
-      "empresa": "Nenhuma"
+      "status": "Em andamento",
+      "empresa": "Eco Reciclagem"
     },
     {
-      "id": 3,
+      "id": "3",
       "usuarioId": 3,
       "empresaId": "EMP002",
       "nomeSolicitante": "Fernanda Lima",
@@ -216,12 +228,12 @@
       ],
       "status": "Em andamento",
       "empresa": "Verde Soluções Ambientais",
-      "id": 4
+      "id": "4"
     }
   ],
   "calendariosColeta": [
     {
-      "id": 1,
+      "id": "1",
       "regiao": "Centro",
       "dia": "Segunda-feira",
       "materiaisIds": [
@@ -230,7 +242,7 @@
       ]
     },
     {
-      "id": 2,
+      "id": "2",
       "regiao": "Centro",
       "dia": "Quarta-feira",
       "materiaisIds": [
@@ -238,7 +250,7 @@
       ]
     },
     {
-      "id": 3,
+      "id": "3",
       "regiao": "Centro",
       "dia": "Sexta-feira",
       "materiaisIds": [
@@ -247,7 +259,7 @@
       ]
     },
     {
-      "id": 4,
+      "id": "4",
       "regiao": "Savassi",
       "dia": "Terça-feira",
       "materiaisIds": [
@@ -256,7 +268,7 @@
       ]
     },
     {
-      "id": 5,
+      "id": "5",
       "regiao": "Savassi",
       "dia": "Quinta-feira",
       "materiaisIds": [
@@ -264,7 +276,7 @@
       ]
     },
     {
-      "id": 6,
+      "id": "6",
       "regiao": "Pampulha",
       "dia": "Segunda-feira",
       "materiaisIds": [
@@ -272,7 +284,7 @@
       ]
     },
     {
-      "id": 7,
+      "id": "7",
       "regiao": "Pampulha",
       "dia": "Quarta-feira",
       "materiaisIds": [
@@ -280,7 +292,7 @@
       ]
     },
     {
-      "id": 8,
+      "id": "8",
       "regiao": "Buritis",
       "dia": "Terça-feira",
       "materiaisIds": [
@@ -288,7 +300,7 @@
       ]
     },
     {
-      "id": 9,
+      "id": "9",
       "regiao": "Buritis",
       "dia": "Sexta-feira",
       "materiaisIds": [
@@ -300,6 +312,7 @@
   "empresas": [
     {
       "id": "EMP001",
+      "usuarioId": 4,
       "nomeFantasia": "Eco Reciclagem",
       "razaoSocial": "Eco Reciclagem Ltda",
       "cnpj": "12.345.678/0001-90",
@@ -329,6 +342,7 @@
     },
     {
       "id": "EMP002",
+      "usuarioId": 5,
       "nomeFantasia": "Verde Soluções Ambientais",
       "razaoSocial": "Verde Soluções Ambientais S/A",
       "cnpj": "23.456.789/0001-01",
@@ -385,5 +399,6 @@
       "certificacaoAmbiental": "Não",
       "status": "pendente"
     }
-  ]
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
 }
