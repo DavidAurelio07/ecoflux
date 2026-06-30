@@ -42,22 +42,21 @@ h3 {
     color: #093070;
     border-bottom: 1px solid #c1c1c1;
 }
+
+h3, h2, .home-card h3, .home-section-titulo h2, .banner-home-conteudo h2 {
+    font-family: 'Poppins', 'Nunito', sans-serif;
+}
+
 h4 {
     color: #ff7645;
 }
 
 /*Página HOME do site*/
 .banner-home{
-    height: 500px;
-    background:
-        linear-gradient(
-            rgba(0,0,0,0.45),
-            rgba(0,0,0,0.45)
-        ),
-        url("../img/banner-reciclagem.jpg");
-
-    background-size: cover;
-    background-position: center;
+    height: 520px;
+    position: relative;
+    overflow: hidden;
+    background: #1f5f3f;
 
     display: flex;
     justify-content: center;
@@ -65,43 +64,215 @@ h4 {
     text-align: center;
 }
 
+.banner-home::before,
+.banner-home::after{
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    opacity: 0.25;
+}
+
+.banner-home::before{
+    width: 420px;
+    height: 420px;
+    background: #2f8f5e;
+    top: -160px;
+    left: -120px;
+    border-radius: 42% 58% 65% 35% / 45% 40% 60% 55%;
+}
+
+.banner-home::after{
+    width: 320px;
+    height: 320px;
+    background: #163e29;
+    bottom: -140px;
+    right: -90px;
+    border-radius: 60% 40% 35% 65% / 55% 60% 40% 45%;
+}
+
 .banner-home-conteudo{
+    position: relative;
+    z-index: 2;
     width: 70%;
     color: white;
 }
 
 .banner-home-conteudo h2{
-    font-size: 70px;
+    font-size: 64px;
     margin-bottom: 20px;
-    letter-spacing: 4px;
+    letter-spacing: 1px;
 }
 
 .banner-home-conteudo p{
-    font-size: 22px;
+    font-size: 20px;
     line-height: 1.7;
     margin-bottom: 35px;
 }
 
 .btn-banner-home{
-    background-color: #22c55e;
-    color: white;
+    background-color: #ffffff;
+    color: #1f5f3f;
     padding: 15px 35px;
-    border-radius: 10px;
+    border-radius: 50px 12px 50px 12px;
     text-decoration: none;
     font-size: 18px;
     font-weight: bold;
     transition: 0.3s;
+    display: inline-block;
 }
 
-.btn-banner-.banner-home{
-    background-color: #15803d;
+.btn-banner-home:hover{
+    background-color: #eafaf0;
+    transform: translateY(-2px);
 }
 
+/* SEÇÕES GERAIS DA HOME E DO SOBRE NÓS */
 
+.home-section{
+    width: 90%;
+    max-width: 1200px;
+    margin: 60px auto;
+}
 
+.home-section-titulo{
+    text-align: center;
+    margin-bottom: 40px;
+}
 
-.banner img {
+.home-section-titulo h2{
+    font-size: 34px;
+    color: #166534;
+    margin-bottom: 10px;
+}
+
+.home-section-titulo p{
+    color: #4b5563;
+    font-size: 17px;
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+.home-cards{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 28px;
+}
+
+.home-card{
+    background: white;
+    border-radius: 28px 12px 28px 12px;
+    padding: 32px 25px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    text-decoration: none;
+    color: inherit;
+    transition: 0.25s;
+    display: block;
+}
+
+.home-card:nth-child(even){
+    border-radius: 12px 28px 12px 28px;
+    transform: rotate(-0.6deg);
+}
+
+.home-card:nth-child(odd){
+    transform: rotate(0.6deg);
+}
+
+.home-card:hover{
+    transform: translateY(-5px) rotate(0deg);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+}
+
+.home-card-icone{
+    width: 46px;
+    height: 46px;
+    margin: 0 auto 16px;
+    color: #1f8f4d;
+}
+
+.home-card-icone svg{
     width: 100%;
+    height: 100%;
+}
+
+.home-card h3{
+    border-bottom: none;
+    font-size: 19px;
+    color: #166534;
+    margin-bottom: 8px;
+}
+
+.home-card p{
+    font-size: 14px;
+    color: #4b5563;
+}
+
+.home-destaque{
+    background: white;
+    border-radius: 16px;
+    padding: 35px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    border-left: 6px solid #22c55e;
+}
+
+.home-destaque h3{
+    color: #166534;
+    border-bottom: none;
+    margin-bottom: 12px;
+}
+
+.home-destaque p{
+    color: #374151;
+    line-height: 1.7;
+}
+
+.time-grid{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+}
+
+.time-card{
+    background: white;
+    border-radius: 24px 8px 24px 8px;
+    padding: 25px 20px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+}
+
+.time-card-avatar{
+    width: 64px;
+    height: 64px;
+    border-radius: 60% 40% 55% 45% / 50% 55% 45% 50%;
+    background: #dcfce7;
+    color: #166534;
+    font-weight: bold;
+    font-size: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 15px;
+}
+
+.time-card h4{
+    color: #1f2937;
+    font-size: 16px;
+    margin-bottom: 4px;
+}
+
+.time-card p{
+    font-size: 13px;
+    color: #6b7280;
+}
+
+footer.eco-footer{
+    background-color: #166534;
+    color: #d1fae5;
+    text-align: center;
+    padding: 25px 15px;
+    font-size: 14px;
+    margin-top: 60px;
 }
 
 .barra-info {

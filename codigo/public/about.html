@@ -1,30 +1,74 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>EcoFlux - Sobre nós</title>
     <link rel="stylesheet" href="./assets/css/styles.css">
     <script src="./assets/js/login.js"></script>
 </head>
 <body>
     <header>
-        <div class="banner"><img src="./assets/images/banner_ti.png" alt=""></div>
-        <div class="barra-info">
-            <nav class="menu">
-                <ul>
-                    <li><a href="index.html">Home</a></li>
-                    <li><a href="about.html">Sobre nós</a></li>
-                </ul>
-            </nav>
-            <div class="dados-usuario">
-                <span id="userInfo"></span>
-            </div>
-        </div>
+        <h1 style="font-size: 30px; color:#FFFFFF; font-weight: bold;">ECOFLUX</h1>
+        <nav>
+        <a href="index.html">Início</a>
+        <a href="./modulos/detalhe-pontos-de-coleta/index.html">Pontos de Coleta</a>
+        <a href="./modulos/calendario-coleta/index.html">Calendário</a>
+        <a href="./modulos/servicos-coleta/index.html">Serviços</a>
+        <a href="about.html">Sobre</a>
+      </nav>
     </header>
+
     <main>
-        <h1>Sobre nós</h1>
-        <p>Página com informações sobre o site.</p>
+        <section class="home-section">
+            <div class="home-section-titulo">
+                <h2>Sobre o EcoFlux</h2>
+                <p>Um projeto acadêmico com um objetivo bem real: facilitar a reciclagem no dia a dia.</p>
+            </div>
+            <div class="home-destaque">
+                <h3>Nosso objetivo</h3>
+                <p>
+                    Desenvolver um software capaz de ajudar a reduzir o descarte incorreto de lixo
+                    e melhorar a prática da reciclagem nas cidades, tornando esse processo mais
+                    simples e acessível para a população. Buscamos facilitar o acesso à informação
+                    sobre como separar corretamente os resíduos, melhorar a conexão entre população
+                    e serviços de coleta seletiva, e dar mais visibilidade ao trabalho dos catadores.
+                </p>
+            </div>
+        </section>
+
+        <section class="home-section">
+            <div class="home-section-titulo">
+                <h2>Quem está por trás do projeto</h2>
+                
+            </div>
+            <div class="time-grid">
+                <div class="time-card">
+                    <div class="time-card-avatar">TB</div>
+                    <h4>Tiago Belico de Oliveira e Silva</h4>
+                    <p>Integrante da equipe</p>
+                </div>
+                <div class="time-card">
+                    <div class="time-card-avatar">SM</div>
+                    <h4>Saul de Castro Macedo</h4>
+                    <p>Integrante da equipe</p>
+                </div>
+                <div class="time-card">
+                    <div class="time-card-avatar">DP</div>
+                    <h4>David Aurélio Pedrosa</h4>
+                    <p>Integrante da equipe</p>
+                </div>
+                <div class="time-card">
+                    <div class="time-card-avatar">DT</div>
+                    <h4>Daniel Eiji Serra Tsuruga</h4>
+                    <p>Integrante da equipe</p>
+                </div>
+            </div>
+        </section>
     </main>
+
+    <footer class="eco-footer">
+        <p>EcoFlux &copy; 2026</p>
+    </footer>
 </body>
 </html>
