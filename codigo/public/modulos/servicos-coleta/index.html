@@ -11,7 +11,7 @@
     <header>
         <h1 style="font-size: 30px; color:#FFFFFF; font-weight: bold;">ECOFLUX</h1>
         <nav>
-            <a href="../index.html">Início</a>
+            <a href="../../index.html">Início</a>
             <a href="../mapa-coleta/index.html">Pontos de Coleta</a>
             <a href="../calendario-coleta/index.html">Calendário</a>
             <a href="../servicos-coleta/index.html">Serviços</a> 
@@ -30,9 +30,8 @@
             </p>
         </section>
 
+        <!-- FORMULÁRIO (visível apenas para cliente/administrador) -->
         <section id="secao-form" class="solicitacao-forms">
-
-            <!-- FORMULÁRIO -->
             <form class="form-servico">
                 <h3>Dados da Solicitação</h3>
 
@@ -87,12 +86,40 @@
                     <button type="reset" class="btn limpar">Limpar</button>
                 </div>
             </form>
+        </section>
 
-            <!-- TABELA -->
+        <!-- LISTA DO CLIENTE / ADMINISTRADOR (uma lista só) -->
+        <section id="secao-tabela-cliente" class="tabela-servicos">
+            <div class="topo-tabela">
+                <h3 id="tituloListaPrincipal">Solicitações Cadastradas</h3>
+                <input type="text" id="pesquisa" class="input-pesquisa" placeholder="Pesquisar solicitações...">
+            </div>
+
+            <p class="dica-tabela">💡 Clique em qualquer linha para ver os detalhes completos</p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nome</th>
+                        <th>Bairro</th>
+                        <th>Materiais</th>
+                        <th>Status</th>
+                        <th>Empresa</th>
+                        <th>Ações</th>
+                    </tr>
+                </thead>
+                <tbody id="listaSolicitacoes"></tbody>
+            </table>
+        </section>
+
+        <!-- LISTAS DA EMPRESA: chamados disponíveis + serviços já aceitos -->
+        <section id="secao-tabela-empresa">
+
             <section class="tabela-servicos">
                 <div class="topo-tabela">
-                    <h3>Solicitações Cadastradas</h3>
-                    <input type="text" id="pesquisa" placeholder="Pesquisar solicitações...">
+                    <h3>Chamados Disponíveis</h3>
+                    <input type="text" id="pesquisaEmpresa" class="input-pesquisa" placeholder="Pesquisar chamados...">
                 </div>
 
                 <p class="dica-tabela">💡 Clique em qualquer linha para ver os detalhes completos</p>
@@ -109,7 +136,30 @@
                             <th>Ações</th>
                         </tr>
                     </thead>
-                    <tbody id="listaSolicitacoes"></tbody>
+                    <tbody id="listaDisponiveis"></tbody>
+                </table>
+            </section>
+
+            <section class="tabela-servicos">
+                <div class="topo-tabela">
+                    <h3>Serviços Já Aceitos pela Empresa</h3>
+                </div>
+
+                <p class="dica-tabela">💡 Clique em qualquer linha para ver os detalhes completos</p>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Nome</th>
+                            <th>Bairro</th>
+                            <th>Materiais</th>
+                            <th>Status</th>
+                            <th>Empresa</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody id="listaAceitos"></tbody>
                 </table>
             </section>
 

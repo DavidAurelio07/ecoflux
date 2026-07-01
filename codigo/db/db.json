@@ -206,8 +206,42 @@
         "Eletrônico"
       ],
       "status": "Em andamento",
-      "empresa": "Verde Soluções Ambientais",
+      "empresa": "Administrador do Sistema",
       "id": "4"
+    },
+    {
+      "usuarioId": "2",
+      "nomeSolicitante": "daniel",
+      "telefone": "31997054476",
+      "endereco": "rua Y, 194",
+      "bairro": "castelo",
+      "quantidade": "5 caixas",
+      "dataSolicitada": "2026-07-30",
+      "descricao": "",
+      "materiais": [
+        "Vidro",
+        "Plástico"
+      ],
+      "status": "Em andamento",
+      "empresa": "Verde Soluções Ambientais",
+      "id": "I5-Mum8pssI"
+    },
+    {
+      "usuarioId": "2",
+      "nomeSolicitante": "beatriz",
+      "telefone": "31999999999",
+      "endereco": "Rua P, 307",
+      "bairro": "Ouro Preto",
+      "quantidade": "lixo organico",
+      "dataSolicitada": "2026-07-17",
+      "descricao": "",
+      "materiais": [
+        "Papel",
+        "Metal"
+      ],
+      "status": "Disponível",
+      "empresa": "Nenhuma",
+      "id": "a2Wn14fvDXE"
     }
   ],
   "calendariosColeta": [
