@@ -63,6 +63,14 @@
       "email": "reciclagemeco@gmail.com",
       "tipo": "empresa",
       "id": "dXbQIGQ4Kfw"
+    },
+    {
+      "login": "tiago_belico",
+      "senha": "123",
+      "nome": "Tiago Belico",
+      "email": "tiagobelico@gmail.com",
+      "tipo": "cliente",
+      "id": "DpH13IE"
     }
   ],
   "materiais": [
@@ -513,6 +521,22 @@
       ],
       "status": "Em andamento",
       "empresa": "Verde Soluções Ambientais"
+    },
+    {
+      "usuarioId": "DpH13IE",
+      "nomeSolicitante": "Tiago Belico",
+      "telefone": "31 99355-9641",
+      "endereco": " Rua  Bangu",
+      "bairro": "215",
+      "quantidade": "50",
+      "dataSolicitada": "2026-07-25",
+      "descricao": "Peças  de carro usado e peças de moto",
+      "materiais": [
+        "Metal"
+      ],
+      "status": "Disponível",
+      "empresa": "Nenhuma",
+      "id": "ZgfX8il"
     }
   ],
   "calendariosColeta": [

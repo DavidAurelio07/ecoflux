@@ -1,4 +1,4 @@
-const API_PONTOS = "http://localhost:3000/pontosColeta";
+const API_PONTOS = "/pontosColeta";
 
 // Criar mapa (centro inicial: Belo Horizonte, ajusta automaticamente
 // depois que os pontos reais forem carregados)

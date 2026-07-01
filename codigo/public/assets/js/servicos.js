@@ -1,4 +1,4 @@
-const api = "http://localhost:3000/solicitacoesColeta";
+const api = "/solicitacoesColeta";
 
 let idEditando = null;
 let termoPesquisaAtual = "";

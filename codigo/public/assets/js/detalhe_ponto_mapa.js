@@ -1,4 +1,4 @@
-const API_PONTOS = "http://localhost:3000/pontosColeta";
+const API_PONTOS = "/pontosColeta";
 
 async function carregarDetalhe() {
     const params = new URLSearchParams(window.location.search);
