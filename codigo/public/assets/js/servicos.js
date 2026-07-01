@@ -1,53 +1,33 @@
 const api = "http://localhost:3000/solicitacoesColeta";
 
 let idEditando = null;
-let termoPesquisaAtual = "";
 
 const form = document.querySelector(".form-servico");
 
 document.addEventListener("DOMContentLoaded", () => {
 
-    const modalDetalhes = document.getElementById("modalDetalhes");
-    if (modalDetalhes) {
-        modalDetalhes.addEventListener("click", (e) => {
+    document
+        .getElementById("modalDetalhes")
+        .addEventListener("click", (e) => {
             if (e.target === e.currentTarget) fecharModal();
         });
+
+    const tipo = usuarioCorrente.tipo;
+
+    const secaoForm    = document.getElementById("secao-form");
+    const secaoCliente = document.getElementById("secao-tabela-cliente");
+    const secaoEmpresa = document.getElementById("secao-tabela-empresa");
+
+    if (tipo === "empresa") {
+        if (secaoForm)    secaoForm.style.display    = "none";
+        if (secaoCliente) secaoCliente.style.display = "none";
+        if (secaoEmpresa) secaoEmpresa.style.display = "";
+    } else {
+        if (secaoForm)    secaoForm.style.display    = "";
+        if (secaoCliente) secaoCliente.style.display = "";
+        if (secaoEmpresa) secaoEmpresa.style.display = "none";
     }
 
-    const ehEmpresa = usuarioCorrente.tipo === "empresa";
-    const ehClienteOuAdmin = usuarioCorrente.tipo === "cliente" || usuarioCorrente.tipo === "administrador";
-
-    // FORMULÁRIO DE SOLICITAÇÃO: só cliente/administrador podem ver e criar
-    const secaoForm = document.getElementById("secao-form");
-    if (secaoForm) secaoForm.style.display = ehClienteOuAdmin ? "" : "none";
-
-    // LISTA ÚNICA (cliente vê só as suas, administrador vê todas)
-    const secaoTabelaCliente = document.getElementById("secao-tabela-cliente");
-    if (secaoTabelaCliente) secaoTabelaCliente.style.display = ehEmpresa ? "none" : "";
-
-    // DUAS LISTAS DA EMPRESA (disponíveis para aceitar + já aceitos por ela)
-    const secaoTabelaEmpresa = document.getElementById("secao-tabela-empresa");
-    if (secaoTabelaEmpresa) secaoTabelaEmpresa.style.display = ehEmpresa ? "" : "none";
-
-    // Pesquisa da lista do cliente/administrador
-    const pesquisa = document.getElementById("pesquisa");
-    if (pesquisa) {
-        pesquisa.addEventListener("keyup", (e) => {
-            termoPesquisaAtual = e.target.value;
-            carregarSolicitacoes();
-        });
-    }
-
-    // Pesquisa das listas da empresa
-    const pesquisaEmpresa = document.getElementById("pesquisaEmpresa");
-    if (pesquisaEmpresa) {
-        pesquisaEmpresa.addEventListener("keyup", (e) => {
-            termoPesquisaAtual = e.target.value;
-            carregarSolicitacoes();
-        });
-    }
-
-    carregarSolicitacoes();
 });
 
 function podeCriarSolicitacao() {
@@ -63,38 +43,24 @@ function podeAceitarCancelar() {
     return usuarioCorrente.tipo === "empresa" || usuarioCorrente.tipo === "administrador";
 }
 
-// Quem pode finalizar um serviço "Em andamento": o cliente que solicitou,
-// a empresa que aceitou, ou o administrador.
-function podeFinalizar(item) {
-    if (item.status !== "Em andamento") return false;
-    if (usuarioCorrente.tipo === "administrador") return true;
-    if (usuarioCorrente.tipo === "empresa") return item.empresa === usuarioCorrente.nome;
-    if (usuarioCorrente.tipo === "cliente") return String(item.usuarioId) === String(usuarioCorrente.id);
-    return false;
-}
-
 function gerarLinha(item) {
 
-    const botoes = [];
-
-    if (podeEditarExcluir(item)) {
-        botoes.push(`<button class="btn-editar" onclick="editarSolicitacao('${item.id}')">Editar</button>`);
-        botoes.push(`<button class="btn-excluir" onclick="excluirSolicitacao('${item.id}')">Excluir</button>`);
-    }
-
-    if (podeAceitarCancelar()) {
-        if (item.status === "Disponível") {
-            botoes.push(`<button class="btn-aceitar" onclick="aceitarServico('${item.id}')">Aceitar</button>`);
-        } else if (item.status === "Em andamento") {
-            botoes.push(`<button class="btn-cancelar" onclick="cancelarServico('${item.id}')">Cancelar</button>`);
-        }
-    }
-
-    if (podeFinalizar(item)) {
-        botoes.push(`<button class="btn-finalizar" onclick="finalizarServico('${item.id}')">Finalizar Serviço</button>`);
-    }
-
-    const botoesAcao = botoes.join("");
+    const botoesAcao = `
+        ${podeEditarExcluir(item) ? `
+            <button class="btn-editar" onclick="editarSolicitacao('${item.id}')">Editar</button>
+            <button class="btn-excluir" onclick="excluirSolicitacao('${item.id}')">Excluir</button>
+        ` : ""}
+        ${podeAceitarCancelar() ? (() => {
+            if (item.status === "Disponível")
+                return `<button class="btn-aceitar" onclick="aceitarServico('${item.id}')">Aceitar</button>`;
+            if (item.status === "Em andamento")
+                return `
+                    <button class="btn-concluir" onclick="concluirServico('${item.id}')">Concluir</button>
+                    <button class="btn-cancelar" onclick="cancelarServico('${item.id}')">Cancelar</button>
+                `;
+            return '';
+        })() : ""}
+    `;
 
     return `
         <tr class="linha-clicavel" onclick="verDetalhes('${item.id}')">
@@ -107,17 +73,6 @@ function gerarLinha(item) {
             <td class="acoes" onclick="event.stopPropagation()">${botoesAcao}</td>
         </tr>
     `;
-}
-
-// Renderiza uma lista de solicitações dentro de um <tbody>, mostrando uma
-// mensagem amigável quando não houver nenhum item.
-function renderizarTabela(idTbody, lista, mensagemVazio) {
-    const tbody = document.getElementById(idTbody);
-    if (!tbody) return;
-
-    tbody.innerHTML = lista.length
-        ? lista.map(gerarLinha).join("")
-        : `<tr><td colspan="7" class="linha-vazia">${mensagemVazio}</td></tr>`;
 }
 
 async function verDetalhes(id) {
@@ -187,46 +142,34 @@ if (form) {
     });
 }
 
-// Carrega e distribui as solicitações de acordo com o tipo de usuário logado:
-// - cliente: só as solicitações que ele mesmo abriu
-// - administrador: todas as solicitações, em uma lista só
-// - empresa: duas listas -> chamados disponíveis (ninguém aceitou ainda)
-//   e serviços que essa empresa já aceitou
 async function carregarSolicitacoes() {
 
     const resposta = await fetch(api);
     const todos    = await resposta.json();
 
-    const termo = termoPesquisaAtual.toLowerCase();
-    const bateComPesquisa = item =>
-        !termo ||
-        item.nomeSolicitante.toLowerCase().includes(termo) ||
-        item.bairro.toLowerCase().includes(termo);
-
     if (usuarioCorrente.tipo === "empresa") {
 
-        const disponiveis = todos.filter(item =>
-            item.status === "Disponível" && bateComPesquisa(item)
-        );
+        const listaDisp  = document.getElementById("listaDisponiveis");
+        const listaAceit = document.getElementById("listaAceitos");
 
-        const aceitos = todos.filter(item =>
-            (item.status === "Em andamento" || item.status === "Concluído") &&
-            item.empresa === usuarioCorrente.nome &&
-            bateComPesquisa(item)
-        );
+        listaDisp.innerHTML  = "";
+        listaAceit.innerHTML = "";
 
-        renderizarTabela("listaDisponiveis", disponiveis, "Nenhum chamado disponível no momento.");
-        renderizarTabela("listaAceitos", aceitos, "Sua empresa ainda não aceitou nenhum serviço.");
+        todos.filter(i => i.status === "Disponível")
+             .forEach(i => { listaDisp.innerHTML += gerarLinha(i); });
+
+        todos.filter(i => i.empresa === usuarioCorrente.nome)
+             .forEach(i => { listaAceit.innerHTML += gerarLinha(i); });
 
     } else {
 
-        let dados = (usuarioCorrente.tipo === "administrador")
+        const dados  = usuarioCorrente.tipo === "administrador"
             ? todos
-            : todos.filter(item => String(item.usuarioId) === String(usuarioCorrente.id));
+            : todos.filter(i => String(i.usuarioId) === String(usuarioCorrente.id));
 
-        dados = dados.filter(bateComPesquisa);
-
-        renderizarTabela("listaSolicitacoes", dados, "Nenhuma solicitação encontrada.");
+        const tabela = document.getElementById("listaSolicitacoes");
+        tabela.innerHTML = "";
+        dados.forEach(i => { tabela.innerHTML += gerarLinha(i); });
     }
 }
 
@@ -271,9 +214,6 @@ async function editarSolicitacao(id) {
     document.getElementById("eletronico").checked = item.materiais.includes("Eletrônico");
 }
 
-// Empresa aceita um chamado: ele sai da lista de "Disponíveis" e passa
-// automaticamente para a lista de "Já Aceitos" (e o cliente já vê o nome
-// da empresa na próxima vez que a lista dele for carregada).
 async function aceitarServico(id) {
     if (!podeAceitarCancelar()) {
         alert("Apenas empresas podem aceitar solicitações.");
@@ -282,12 +222,6 @@ async function aceitarServico(id) {
 
     const resposta = await fetch(`${api}/${id}`);
     const item     = await resposta.json();
-
-    if (item.status === "Em andamento") {
-        alert("Este chamado já foi aceito por outra empresa.");
-        carregarSolicitacoes();
-        return;
-    }
 
     item.status  = "Em andamento";
     item.empresa = usuarioCorrente.nome;
@@ -301,8 +235,26 @@ async function aceitarServico(id) {
     carregarSolicitacoes();
 }
 
-// Cancela a aceitação: o serviço volta a ficar "Disponível" e some da
-// lista de "Já Aceitos" da empresa, voltando a aparecer para todas.
+async function concluirServico(id) {
+    if (!podeAceitarCancelar()) {
+        alert("Você não tem permissão para concluir esta solicitação.");
+        return;
+    }
+
+    const resposta = await fetch(`${api}/${id}`);
+    const item = await resposta.json();
+
+    item.status = "Concluído";
+
+    await fetch(`${api}/${id}`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(item)
+    });
+
+    carregarSolicitacoes();
+}
+
 async function cancelarServico(id) {
     if (!podeAceitarCancelar()) {
         alert("Você não tem permissão para cancelar esta solicitação.");
@@ -324,29 +276,20 @@ async function cancelarServico(id) {
     carregarSolicitacoes();
 }
 
-// Marca o serviço como "Concluído". Disponível para o cliente que pediu,
-// para a empresa que aceitou, ou para o administrador.
-async function finalizarServico(id) {
-    const resposta = await fetch(`${api}/${id}`);
-    const item     = await resposta.json();
+document.getElementById("pesquisa").addEventListener("keyup", async (e) => {
+    const valor = e.target.value.toLowerCase();
+    const resposta = await fetch(api);
+    const dados    = await resposta.json();
 
-    if (!podeFinalizar(item)) {
-        alert("Você não tem permissão para finalizar este serviço.");
-        return;
-    }
+    const filtrados = dados.filter(item =>
+        item.nomeSolicitante.toLowerCase().includes(valor) ||
+        item.bairro.toLowerCase().includes(valor)
+    );
 
-    if (!confirm("Confirma que este serviço foi concluído?")) return;
-
-    item.status = "Concluído";
-
-    await fetch(`${api}/${id}`, {
-        method: "PUT",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(item)
-    });
-
-    carregarSolicitacoes();
-}
+    const tabela = document.getElementById("listaSolicitacoes");
+    tabela.innerHTML = "";
+    filtrados.forEach(item => { tabela.innerHTML += gerarLinha(item); });
+});
 
 function abrirModal(item) {
     document.getElementById("modalDetalhes").style.display = "flex";
@@ -365,3 +308,5 @@ function abrirModal(item) {
 function fecharModal() {
     document.getElementById("modalDetalhes").style.display = "none";
 }
+
+carregarSolicitacoes();

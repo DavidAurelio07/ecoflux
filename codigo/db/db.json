@@ -39,6 +39,22 @@
       "email": "contato@verdesolucoes.com.br",
       "tipo": "empresa",
       "id": "5"
+    },
+    {
+      "login": "moutim123",
+      "senha": "123",
+      "nome": "João Moutim",
+      "email": "moutim@gmail.com",
+      "tipo": "cliente",
+      "id": "ds60e_s"
+    },
+    {
+      "login": "ecotrash1",
+      "senha": "123",
+      "nome": "ecotrash",
+      "email": "ecotrash@gmail.com",
+      "tipo": "empresa",
+      "id": "I_iLne7"
     }
   ],
   "materiais": [
@@ -156,6 +172,21 @@
       ],
       "usuarioId": "4",
       "id": "Lyt-UTr7CSY"
+    },
+    {
+      "nome": "CREMACS COLETIVO",
+      "endereco": "Rua Stella Navarro de Miranda, 111",
+      "bairro": "Planalto",
+      "cidade": "Belo Horizonte",
+      "descricao": "Organização de proteção ambiental",
+      "materiais": [
+        "Papel",
+        "Plástico",
+        "Vidro",
+        "Metal"
+      ],
+      "usuarioId": "I_iLne7",
+      "id": "Nt19oYX"
     }
   ],
   "solicitacoesColeta": [
@@ -242,7 +273,194 @@
       "status": "Disponível",
       "empresa": "Nenhuma",
       "id": "a2Wn14fvDXE"
-    }
+    },
+    {
+      "usuarioId": "ds60e_s",
+      "nomeSolicitante": "João Moutim",
+      "telefone": "31 99355-9641",
+      "endereco": "Rua Chicago 372",
+      "bairro": "Sion",
+      "quantidade": "10",
+      "dataSolicitada": "2026-08-06",
+      "descricao": "Cadernos de Escola e Latinhas",
+      "materiais": [
+        "Papel",
+        "Metal"
+      ],
+      "status": "Concluído",
+      "empresa": "ecotrash",
+      "id": "fyBk_gp"
+    },
+
+  {
+    "id": "a7K92mP",
+    "usuarioId": "2",
+    "nomeSolicitante": "Fernanda Oliveira Costa",
+    "telefone": "(31) 99234-5678",
+    "endereco": "Rua Pernambuco, 342",
+    "bairro": "Savassi",
+    "quantidade": "5 sacolas grandes",
+    "dataSolicitada": "2026-07-05",
+    "descricao": "Garrafas PET, embalagens de shampoo e potes de iogurte separados e limpos.",
+    "materiais": ["Plástico"],
+    "status": "Disponível",
+    "empresa": "Nenhuma"
+  },
+  {
+    "id": "X9dLm21",
+    "usuarioId": "3",
+    "nomeSolicitante": "Carlos Eduardo Mendes",
+    "telefone": "(31) 98876-1234",
+    "endereco": "Av. Afonso Pena, 1900",
+    "bairro": "Centro",
+    "quantidade": "4 caixas de papelão",
+    "dataSolicitada": "2026-07-06",
+    "descricao": "Mudança de escritório. Sobrou muito papelão de embalagens de equipamentos novos.",
+    "materiais": ["Papel"],
+    "status": "Disponível",
+    "empresa": "Nenhuma"
+  },
+  {
+    "id": "Q8nT5rA",
+    "usuarioId": "0AmLUex",
+    "nomeSolicitante": "Mariana Souza Lima",
+    "telefone": "(31) 97654-9900",
+    "endereco": "Rua Gonçalves Dias, 88",
+    "bairro": "Funcionários",
+    "quantidade": "2 monitores e 1 impressora",
+    "dataSolicitada": "2026-07-08",
+    "descricao": "Equipamentos do home office que pararam de funcionar. Impressora HP e dois monitores LG antigos.",
+    "materiais": ["Eletrônico"],
+    "status": "Disponível",
+    "empresa": "Nenhuma"
+  },
+  {
+    "id": "bP73wKd",
+    "usuarioId": "2",
+    "nomeSolicitante": "Ricardo Alves Pereira",
+    "telefone": "(31) 99512-3344",
+    "endereco": "Rua Grão Pará, 550",
+    "bairro": "Santa Efigênia",
+    "quantidade": "1 geladeira e 1 fogão",
+    "dataSolicitada": "2026-07-10",
+    "descricao": "Reforma da cozinha. Geladeira Brastemp 370L e fogão 4 bocas para descarte consciente.",
+    "materiais": ["Metal", "Eletrônico"],
+    "status": "Disponível",
+    "empresa": "Nenhuma"
+  },
+  {
+    "id": "M2xH9qE",
+    "usuarioId": "3",
+    "nomeSolicitante": "Juliana Ferreira Santos",
+    "telefone": "(31) 98011-7788",
+    "endereco": "Rua Curitiba, 2100",
+    "bairro": "Lourdes",
+    "quantidade": "12 garrafas",
+    "dataSolicitada": "2026-07-12",
+    "descricao": "Garrafas de vinho e de azeite acumuladas durante meses. Todas lavadas e separadas.",
+    "materiais": ["Vidro"],
+    "status": "Disponível",
+    "empresa": "Nenhuma"
+  },
+  {
+    "id": "T6rN4zY",
+    "usuarioId": "0AmLUex",
+    "nomeSolicitante": "Bruno Henrique Teixeira",
+    "telefone": "(31) 97322-6655",
+    "endereco": "Av. Antônio Carlos, 6627",
+    "bairro": "Pampulha",
+    "quantidade": "3 sacos de latinha",
+    "dataSolicitada": "2026-07-14",
+    "descricao": "Latinhas de alumínio do bar do meu pai. Separamos por 3 meses, deu bastante coisa.",
+    "materiais": ["Metal"],
+    "status": "Disponível",
+    "empresa": "Nenhuma"
+  },
+  {
+    "id": "L8vC1sF",
+    "usuarioId": "2",
+    "nomeSolicitante": "Aline Rodrigues Campos",
+    "telefone": "(31) 99788-4422",
+    "endereco": "Rua Itambé, 230",
+    "bairro": "Funcionários",
+    "quantidade": "2 caixas",
+    "dataSolicitada": "2026-07-15",
+    "descricao": "Documentos de empresa encerrada, prontos para reciclagem. Nada sigiloso, já conferido.",
+    "materiais": ["Papel"],
+    "status": "Disponível",
+    "empresa": "Nenhuma"
+  },
+  {
+    "id": "R5kD7pJ",
+    "usuarioId": "3",
+    "nomeSolicitante": "Diego Martins Barbosa",
+    "telefone": "(31) 98633-0011",
+    "endereco": "Rua Serra, 400",
+    "bairro": "Savassi",
+    "quantidade": "1 micro-ondas e 2 ventiladores",
+    "dataSolicitada": "2026-07-17",
+    "descricao": "Micro-ondas queimado e dois ventiladores com defeito elétrico. Não têm mais conserto.",
+    "materiais": ["Eletrônico", "Metal"],
+    "status": "Disponível",
+    "empresa": "Nenhuma"
+  },
+  {
+    "id": "H3mQ8xW",
+    "usuarioId": "0AmLUex",
+    "nomeSolicitante": "Patrícia Duarte Neves",
+    "telefone": "(31) 97199-8877",
+    "endereco": "Rua Padre Eustáquio, 710",
+    "bairro": "Padre Eustáquio",
+    "quantidade": "6 garrafões e 20 potes",
+    "dataSolicitada": "2026-07-18",
+    "descricao": "Garrafões de água mineral e potes plásticos de margarina e sorvete. Todos higienizados.",
+    "materiais": ["Plástico", "Vidro"],
+    "status": "Disponível",
+    "empresa": "Nenhuma"
+  },
+  {
+    "id": "N9bT2eK",
+    "usuarioId": "2",
+    "nomeSolicitante": "Thiago Carvalho Ramos",
+    "telefone": "(31) 99345-6622",
+    "endereco": "Rua dos Otoni, 180",
+    "bairro": "Santa Efigênia",
+    "quantidade": "1 notebook e acessórios",
+    "dataSolicitada": "2026-07-20",
+    "descricao": "Notebook Dell com tela quebrada, carregadores velhos, mouse e teclado sem uso.",
+    "materiais": ["Eletrônico"],
+    "status": "Disponível",
+    "empresa": "Nenhuma"
+  },
+  {
+    "id": "P4yL6uM",
+    "usuarioId": "3",
+    "nomeSolicitante": "Camila Nascimento Freitas",
+    "telefone": "(31) 98544-3311",
+    "endereco": "Av. Raja Gabaglia, 1500",
+    "bairro": "Gutierrez",
+    "quantidade": "8 sacolas",
+    "dataSolicitada": "2026-07-22",
+    "descricao": "Material de reciclagem da academia onde trabalho. Garrafas plásticas dos alunos acumuladas na semana.",
+    "materiais": ["Plástico"],
+    "status": "Disponível",
+    "empresa": "Nenhuma"
+  },
+  {
+    "id": "C7qR1nZ",
+    "usuarioId": "0AmLUex",
+    "nomeSolicitante": "Lucas Vieira Andrade",
+    "telefone": "(31) 97088-5544",
+    "endereco": "Rua Piauí, 900",
+    "bairro": "Funcionários",
+    "quantidade": "1 armário de aço",
+    "dataSolicitada": "2026-07-24",
+    "descricao": "Armário de escritório de aço, bem pesado. Precisaria de equipe com veículo adequado.",
+    "materiais": ["Metal"],
+    "status": "Disponível",
+    "empresa": "Nenhuma"
+  }
+
   ],
   "calendariosColeta": [
     {
