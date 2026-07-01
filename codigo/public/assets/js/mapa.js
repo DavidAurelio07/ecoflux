@@ -1,45 +1,7 @@
-const dados = {
-  pontosColeta: [
-    {
-      id: 1,
-      nome: "Ecoponto Savassi",
-      tipo: "reciclagem",
-      lat: -19.936,
-      lng: -43.934,
-      endereco: "Rua Pernambuco, 1000 - Savassi",
-      horario: "Seg-Sex: 8h-18h | Sáb: 8h-12h"
-    },
-    {
-      id: 2,
-      nome: "Ponto de Coleta Pampulha",
-      tipo: "lixo_comum",
-      lat: -19.865,
-      lng: -43.971,
-      endereco: "Av. Otacílio Negrão de Lima, 5000 - Pampulha",
-      horario: "Seg-Dom: 6h-20h"
-    },
-    {
-      id: 3,
-      nome: "Centro de Reciclagem Centro",
-      tipo: "reciclagem",
-      lat: -19.919,
-      lng: -43.938,
-      endereco: "Av. Afonso Pena, 1500 - Centro",
-      horario: "Seg-Sex: 7h-19h"
-    },
-    {
-      id: 4,
-      nome: "Ecoponto Barreiro",
-      tipo: "reciclagem",
-      lat: -20.017,
-      lng: -44.004,
-      endereco: "Av. Tito Fulgêncio, 800 - Barreiro",
-      horario: "Seg-Sáb: 8h-17h"
-    }
-  ]
-};
+const API_PONTOS = "http://localhost:3000/pontosColeta";
 
-// Criar mapa
+// Criar mapa (centro inicial: Belo Horizonte, ajusta automaticamente
+// depois que os pontos reais forem carregados)
 const mapa = L.map('eco-mapa').setView([-19.92, -43.94], 12);
 
 L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(mapa);
@@ -50,34 +12,77 @@ const lista = document.getElementById("eco-lista");
 // Guardar marcadores
 const marcadores = {};
 
-// Criar pontos + lista
-dados.pontosColeta.forEach(ponto => {
+// Busca os pontos de coleta cadastrados (via cadastro-pontos-de-coleta)
+// e plota cada um que já tem latitude/longitude no mapa e na lista lateral.
+async function carregarPontos() {
+    try {
+        const resposta = await fetch(API_PONTOS);
+        if (!resposta.ok) throw new Error();
 
-  // marcador
-  const marcador = L.marker([ponto.lat, ponto.lng]).addTo(mapa);
+        const todosPontos = await resposta.json();
 
-  marcador.bindPopup(`
-    <strong>${ponto.nome}</strong><br>
-    ${ponto.endereco}<br>
-    ${ponto.horario}
-  `);
+        const pontosComCoordenadas = todosPontos.filter(p =>
+            typeof p.latitude === "number" && typeof p.longitude === "number"
+        );
 
-  marcadores[ponto.id] = marcador;
+        if (lista) lista.innerHTML = "";
 
-  // item da lista
-  const item = document.createElement("div");
-  item.className = "eco-item";
+        if (pontosComCoordenadas.length === 0) {
+            if (lista) {
+                lista.innerHTML = '<p class="eco-lista-vazia">Nenhum ponto de coleta cadastrado ainda.</p>';
+            }
+            return;
+        }
 
-  item.innerHTML = `
-    <div class="eco-nome">${ponto.nome}</div>
-    <div class="eco-endereco">${ponto.endereco}</div>
-  `;
+        pontosComCoordenadas.forEach(ponto => plotarPonto(ponto));
 
-  // clicar na lista → ir no mapa
-  item.addEventListener("click", () => {
-    mapa.setView([ponto.lat, ponto.lng], 15);
-    marcador.openPopup();
-  });
+        // Ajusta o zoom/centro do mapa pra enquadrar todos os pontos carregados
+        const bounds = L.latLngBounds(
+            pontosComCoordenadas.map(p => [p.latitude, p.longitude])
+        );
+        mapa.fitBounds(bounds, { padding: [40, 40], maxZoom: 15 });
 
-  lista.appendChild(item);
-});
+    } catch (erro) {
+        console.error("Erro ao carregar pontos de coleta:", erro);
+        if (lista) {
+            lista.innerHTML = '<p class="eco-lista-vazia">Não foi possível carregar os pontos de coleta. Verifique se o servidor está rodando.</p>';
+        }
+    }
+}
+
+function plotarPonto(ponto) {
+
+    const enderecoCompleto = [ponto.endereco, ponto.bairro].filter(Boolean).join(" - ");
+
+    // marcador
+    const marcador = L.marker([ponto.latitude, ponto.longitude]).addTo(mapa);
+
+    marcador.bindPopup(`
+        <strong>${ponto.nome}</strong><br>
+        ${enderecoCompleto}<br>
+        ${(ponto.materiais || []).join(", ")}
+    `);
+
+    marcadores[ponto.id] = marcador;
+
+    if (!lista) return;
+
+    // item da lista
+    const item = document.createElement("div");
+    item.className = "eco-item";
+
+    item.innerHTML = `
+        <div class="eco-nome">${ponto.nome}</div>
+        <div class="eco-endereco">${enderecoCompleto}</div>
+    `;
+
+    // clicar na lista → ir no mapa
+    item.addEventListener("click", () => {
+        mapa.setView([ponto.latitude, ponto.longitude], 16);
+        marcador.openPopup();
+    });
+
+    lista.appendChild(item);
+}
+
+carregarPontos();

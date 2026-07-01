@@ -36,18 +36,45 @@
           </div>
  
           <div class="pc-campo">
-            <label class="pc-label" for="endereco">Endereço:</label>
-            <input class="pc-input" type="text" id="endereco" placeholder="Rua, número"/>
+            <label class="pc-label" for="cep">CEP:</label>
+            <div class="pc-cep-row">
+              <input class="pc-input" type="text" id="cep" placeholder="00000-000"/>
+              <button type="button" class="pc-btn-cep" id="btn-buscar-cep-ponto">Buscar CEP</button>
+            </div>
           </div>
- 
+
+          <div class="pc-campo">
+            <label class="pc-label" for="rua">Rua:</label>
+            <input class="pc-input" type="text" id="rua" placeholder="Nome da rua"/>
+          </div>
+
+          <div class="pc-campo">
+            <label class="pc-label" for="numero">Número:</label>
+            <input class="pc-input" type="text" id="numero" placeholder="Número"/>
+          </div>
+
           <div class="pc-campo">
             <label class="pc-label" for="bairro">Bairro:</label>
             <input class="pc-input" type="text" id="bairro" placeholder="Bairro"/>
           </div>
- 
+
           <div class="pc-campo">
             <label class="pc-label" for="cidade">Cidade:</label>
             <input class="pc-input" type="text" id="cidade" placeholder="Cidade"/>
+          </div>
+
+          <div class="pc-campo">
+            <label class="pc-label" for="estado">Estado:</label>
+            <select class="pc-input" id="estado">
+              <option value="" disabled selected>UF</option>
+              <option>AC</option><option>AL</option><option>AP</option><option>AM</option>
+              <option>BA</option><option>CE</option><option>DF</option><option>ES</option>
+              <option>GO</option><option>MA</option><option>MT</option><option>MS</option>
+              <option>MG</option><option>PA</option><option>PB</option><option>PR</option>
+              <option>PE</option><option>PI</option><option>RJ</option><option>RN</option>
+              <option>RS</option><option>RO</option><option>RR</option><option>SC</option>
+              <option>SP</option><option>SE</option><option>TO</option>
+            </select>
           </div>
  
           <div class="pc-campo pc-campo-largo">

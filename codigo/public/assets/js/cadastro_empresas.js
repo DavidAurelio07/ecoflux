@@ -31,6 +31,7 @@ const paginacaoContainer   = document.getElementById('emp-pag-pages');
 
 let empresas         = [];
 let empresasFiltradas = [];
+let todasEmpresasGlobais = []; // lista SEM filtro por usuário, usada só para gerar IDs únicos
 let idEditando       = null;
 const POR_PAGINA     = 5;
 let paginaAtual      = 1;
@@ -64,6 +65,8 @@ async function carregarEmpresas() {
     const res = await fetch(EMPRESAS_API_URL);
     if (!res.ok) throw new Error();
     const todasEmpresas = await res.json();
+
+    todasEmpresasGlobais = todasEmpresas;
 
     empresas = (usuarioCorrente.tipo === 'administrador')
       ? todasEmpresas
@@ -372,7 +375,7 @@ function visualizarEmpresa(id) {
 }
 
 function gerarId() {
-  const nums = empresas.map(e => parseInt((e.id || '').replace('EMP', '')) || 0);
+  const nums = todasEmpresasGlobais.map(e => parseInt((e.id || '').replace('EMP', '')) || 0);
   const max  = nums.length ? Math.max(...nums) : 0;
   return 'EMP' + String(max + 1).padStart(3, '0');
 }

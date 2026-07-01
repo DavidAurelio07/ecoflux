@@ -821,6 +821,37 @@ main {
   width: 100%;
   transition: border-color 0.2s, box-shadow 0.2s;
 }
+
+.pc-cep-row {
+  display: flex;
+  gap: 8px;
+}
+
+.pc-cep-row .pc-input {
+  flex: 1;
+}
+
+.pc-btn-cep {
+  border: none;
+  border-radius: 7px;
+  padding: 0 16px;
+  background: var(--verde-escuro);
+  color: white;
+  font-weight: 700;
+  font-size: 13.5px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: 0.2s;
+}
+
+.pc-btn-cep:hover {
+  opacity: 0.9;
+}
+
+.pc-btn-cep:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
  
 .pc-input:focus,
 .pc-textarea:focus {
@@ -1312,6 +1343,13 @@ main {
 .eco-endereco {
   font-size: 13px;
   color: #555;
+}
+
+.eco-lista-vazia {
+  padding: 14px 10px;
+  color: #6b7280;
+  font-size: 14px;
+  font-style: italic;
 }
 
 /* CADASTRO DE EMPRESAS */

@@ -5,7 +5,85 @@ let idSelecionado = null;
 window.onload = async function () {
   await carregarDados();
   atualizarTabela();
+
+  const cepInput = document.getElementById("cep");
+  if (cepInput) {
+    cepInput.addEventListener("input", () => {
+      let v = cepInput.value.replace(/\D/g, "").slice(0, 8);
+      if (v.length > 5) v = v.slice(0, 5) + "-" + v.slice(5);
+      cepInput.value = v;
+    });
+  }
+
+  const btnCep = document.getElementById("btn-buscar-cep-ponto");
+  if (btnCep) btnCep.addEventListener("click", buscarCepPonto);
 };
+
+// Busca o CEP no ViaCEP e preenche Rua/Bairro/Cidade/Estado automaticamente
+async function buscarCepPonto() {
+  const cepInput = document.getElementById("cep");
+  const cep = cepInput.value.replace(/\D/g, "");
+
+  if (cep.length !== 8) {
+    mostrarMensagem("Digite um CEP válido com 8 dígitos.", "erro");
+    return;
+  }
+
+  const btn = document.getElementById("btn-buscar-cep-ponto");
+  const textoOriginal = btn.textContent;
+  btn.textContent = "...";
+  btn.disabled = true;
+
+  try {
+    const resposta = await fetch(`https://viacep.com.br/ws/${cep}/json/`);
+    const dados = await resposta.json();
+    if (dados.erro) throw new Error();
+
+    document.getElementById("rua").value    = dados.logradouro || "";
+    document.getElementById("bairro").value = dados.bairro     || "";
+    document.getElementById("cidade").value = dados.localidade || "";
+    document.getElementById("estado").value = dados.uf         || "";
+    document.getElementById("numero").focus();
+
+    mostrarMensagem("CEP encontrado!");
+  } catch {
+    mostrarMensagem("CEP não encontrado.", "erro");
+  } finally {
+    btn.textContent = textoOriginal;
+    btn.disabled = false;
+  }
+}
+
+// Converte o endereço real em latitude/longitude para o ponto poder
+// ser exibido no mapa. Tenta o endereço completo primeiro e vai
+// "afrouxando" a busca (sem número, depois só cidade) até achar algo.
+async function geocodificarEndereco(dados) {
+  const tentativas = [
+    `${dados.rua}, ${dados.numero}, ${dados.bairro}, ${dados.cidade}, ${dados.estado}, Brasil`,
+    `${dados.rua}, ${dados.bairro}, ${dados.cidade}, ${dados.estado}, Brasil`,
+    `${dados.cidade}, ${dados.estado}, Brasil`
+  ];
+
+  for (const enderecoTentativa of tentativas) {
+    try {
+      const url = `https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=br&q=${encodeURIComponent(enderecoTentativa)}`;
+      const resposta = await fetch(url);
+      if (!resposta.ok) continue;
+
+      const resultados = await resposta.json();
+      if (resultados.length > 0) {
+        return {
+          latitude:  parseFloat(resultados[0].lat),
+          longitude: parseFloat(resultados[0].lon)
+        };
+      }
+    } catch {
+      // tenta a próxima variação, mais genérica, do endereço
+    }
+  }
+
+  return null;
+}
 
 async function carregarDados() {
   try {
@@ -23,11 +101,18 @@ async function carregarDados() {
 }
 
 function lerFormulario() {
+  const rua    = document.getElementById("rua").value.trim();
+  const numero = document.getElementById("numero").value.trim();
+
   return {
     nome:      document.getElementById("nome").value.trim(),
-    endereco:  document.getElementById("endereco").value.trim(),
+    cep:       document.getElementById("cep").value.trim(),
+    rua,
+    numero,
+    endereco:  numero ? `${rua}, ${numero}` : rua,
     bairro:    document.getElementById("bairro").value.trim(),
     cidade:    document.getElementById("cidade").value.trim(),
+    estado:    document.getElementById("estado").value,
     descricao: document.getElementById("descricao").value.trim(),
     materiais: lerCheckboxes()
   };
@@ -41,9 +126,12 @@ function lerCheckboxes() {
 
 function preencherFormulario(ponto) {
   document.getElementById("nome").value      = ponto.nome      || "";
-  document.getElementById("endereco").value  = ponto.endereco  || "";
+  document.getElementById("cep").value       = ponto.cep       || "";
+  document.getElementById("rua").value       = ponto.rua       || "";
+  document.getElementById("numero").value    = ponto.numero    || "";
   document.getElementById("bairro").value    = ponto.bairro    || "";
   document.getElementById("cidade").value    = ponto.cidade    || "";
+  document.getElementById("estado").value    = ponto.estado    || "";
   document.getElementById("descricao").value = ponto.descricao || "";
 
   document.querySelectorAll(".mat-check").forEach(cb => {
@@ -53,9 +141,12 @@ function preencherFormulario(ponto) {
 
 function limpar() {
   document.getElementById("nome").value      = "";
-  document.getElementById("endereco").value  = "";
+  document.getElementById("cep").value       = "";
+  document.getElementById("rua").value       = "";
+  document.getElementById("numero").value    = "";
   document.getElementById("bairro").value    = "";
   document.getElementById("cidade").value    = "";
+  document.getElementById("estado").value    = "";
   document.getElementById("descricao").value = "";
   document.querySelectorAll(".mat-check").forEach(cb => cb.checked = false);
   idSelecionado = null;
@@ -64,9 +155,11 @@ function limpar() {
 
 function formularioValido(dados) {
   if (!dados.nome)                  { mostrarMensagem("Preencha o campo Nome.", "erro");           return false; }
-  if (!dados.endereco)              { mostrarMensagem("Preencha o Endereço.", "erro");             return false; }
+  if (!dados.rua)                   { mostrarMensagem("Preencha a Rua (ou busque pelo CEP).", "erro"); return false; }
+  if (!dados.numero)                { mostrarMensagem("Preencha o Número.", "erro");               return false; }
   if (!dados.bairro)                { mostrarMensagem("Preencha o Bairro.", "erro");               return false; }
   if (!dados.cidade)                { mostrarMensagem("Preencha a Cidade.", "erro");               return false; }
+  if (!dados.estado)                { mostrarMensagem("Selecione o Estado.", "erro");               return false; }
   if (dados.materiais.length === 0) { mostrarMensagem("Selecione ao menos um material.", "erro");  return false; }
   return true;
 }
@@ -75,14 +168,28 @@ async function salvar() {
   const dados = lerFormulario();
   if (!formularioValido(dados)) return;
 
+  mostrarMensagem("Localizando o endereço no mapa...", "aviso");
+  const coordenadas = await geocodificarEndereco(dados);
+
+  if (!coordenadas) {
+    mostrarMensagem("Não conseguimos localizar esse endereço no mapa. Confira o CEP/rua/cidade e tente de novo.", "erro");
+    return;
+  }
+
   try {
     const resposta = await fetch(api, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ ...dados, usuarioId: usuarioCorrente.id })
+      body: JSON.stringify({
+        ...dados,
+        usuarioId: usuarioCorrente.id,
+        latitude:  coordenadas.latitude,
+        longitude: coordenadas.longitude,
+        ativo: true
+      })
     });
     if (!resposta.ok) throw new Error();
-    mostrarMensagem("Ponto cadastrado com sucesso!");
+    mostrarMensagem("Ponto cadastrado com sucesso! Ele já aparece no mapa de coleta.");
     await carregarDados();
     atualizarTabela();
     limpar();
@@ -102,11 +209,26 @@ async function alterar() {
 
   const pontoOriginal = pontos.find(p => p.id === idSelecionado);
 
+  mostrarMensagem("Localizando o endereço no mapa...", "aviso");
+  const coordenadas = await geocodificarEndereco(dados);
+
+  if (!coordenadas) {
+    mostrarMensagem("Não conseguimos localizar esse endereço no mapa. Confira o CEP/rua/cidade e tente de novo.", "erro");
+    return;
+  }
+
   try {
     const resposta = await fetch(`${api}/${idSelecionado}`, {
       method: "PUT",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ id: idSelecionado, usuarioId: pontoOriginal?.usuarioId, ...dados })
+      body: JSON.stringify({
+        id: idSelecionado,
+        usuarioId: pontoOriginal?.usuarioId,
+        ...dados,
+        latitude:  coordenadas.latitude,
+        longitude: coordenadas.longitude,
+        ativo: pontoOriginal?.ativo ?? true
+      })
     });
     if (!resposta.ok) throw new Error();
     mostrarMensagem("Ponto alterado com sucesso!");
