@@ -10,6 +10,9 @@
 
 body{
     background-color: #F5F5F5;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
 }
 
 header{
@@ -315,6 +318,7 @@ footer.eco-footer{
 
 main {
     padding: 20px;
+    flex: 1;
 }
 /* PÁGINA DE SOLICITAÇÃO DE SERVIÇO */
 
