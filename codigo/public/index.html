@@ -12,11 +12,12 @@
       <h1 style="font-size: 30px; color:#FFFFFF; font-weight: bold;">ECOFLUX</h1>
       <nav>
         <a href="index.html">Início</a>
-        <a href="./modulos/detalhe-pontos-de-coleta/index.html">Pontos de Coleta</a>
+        <a href="./modulos/mapa-coleta/index.html">Pontos de Coleta</a>
         <a href="./modulos/calendario-coleta/index.html">Calendário</a>
         <a href="./modulos/servicos-coleta/index.html">Serviços</a>
         <a href="about.html">Sobre nós</a>
       </nav>
+      <div id="userInfo"></div>
     </header>
 
     <main>
@@ -58,7 +59,7 @@
           <p>Ferramentas pensadas para facilitar a coleta seletiva na sua região.</p>
         </div>
         <div class="home-cards">
-          <a href="./modulos/detalhe-pontos-de-coleta/" class="home-card">
+          <a href="./modulos/mapa-coleta/" class="home-card">
             <div class="home-card-icone">
               <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M24 4C16 4 10 10.5 10 18c0 11 14 26 14 26s14-15 14-26C38 10.5 32 4 24 4Z"/>
@@ -93,7 +94,7 @@
             <h3>Solicitação de Serviços</h3>
             <p>Solicite a coleta de resíduos diretamente pelo site.</p>
           </a>
-          <a href="./modulos/cadastro-empresas/" class="home-card">
+          <a href="./modulos/cadastro-empresas/" class="home-card" id="card-cadastro-empresas">
             <div class="home-card-icone">
               <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M10 42V12a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v30"/>
@@ -112,5 +113,14 @@
     <footer class="eco-footer">
         <p>EcoFlux &copy; 2026</p>
     </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            if (usuarioCorrente.tipo === 'cliente') {
+                var card = document.getElementById('card-cadastro-empresas');
+                if (card) card.style.display = 'none';
+            }
+        });
+    </script>
   </body>
 </html>

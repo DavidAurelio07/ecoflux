@@ -4,459 +4,269 @@ let idEditando = null;
 
 const form = document.querySelector(".form-servico");
 
-
-// FECHAR MODAL AO CLICAR FORA
 document.addEventListener("DOMContentLoaded", () => {
 
     document
         .getElementById("modalDetalhes")
         .addEventListener("click", (e) => {
-
-            if (e.target === e.currentTarget) {
-                fecharModal();
-            }
-
+            if (e.target === e.currentTarget) fecharModal();
         });
+
+    const secaoForm = document.getElementById("secao-form");
+    if (secaoForm) {
+        secaoForm.style.display =
+            (usuarioCorrente.tipo === "cliente" || usuarioCorrente.tipo === "administrador")
+            ? "" : "none";
+    }
 
 });
 
+function podeCriarSolicitacao() {
+    return usuarioCorrente.tipo === "cliente" || usuarioCorrente.tipo === "administrador";
+}
 
-// GERAR LINHA DA TABELA
+function podeEditarExcluir(item) {
+    if (usuarioCorrente.tipo === "administrador") return true;
+    return String(item.usuarioId) === String(usuarioCorrente.id);
+}
+
+function podeAceitarCancelar() {
+    return usuarioCorrente.tipo === "empresa" || usuarioCorrente.tipo === "administrador";
+}
+
 function gerarLinha(item) {
 
+    const botoesAcao = `
+        ${podeEditarExcluir(item) ? `
+            <button class="btn-editar" onclick="editarSolicitacao('${item.id}')">Editar</button>
+            <button class="btn-excluir" onclick="excluirSolicitacao('${item.id}')">Excluir</button>
+        ` : ""}
+        ${podeAceitarCancelar() ? (
+            item.status !== "Em andamento"
+            ? `<button class="btn-aceitar" onclick="aceitarServico('${item.id}')">Aceitar</button>`
+            : `<button class="btn-cancelar" onclick="cancelarServico('${item.id}')">Cancelar</button>`
+        ) : ""}
+    `;
+
     return `
-
-        <tr class="linha-clicavel"
-            onclick="verDetalhes(${item.id})">
-
+        <tr class="linha-clicavel" onclick="verDetalhes('${item.id}')">
             <td>${item.id}</td>
-
             <td>${item.nomeSolicitante}</td>
-
             <td>${item.bairro}</td>
-
-            <td>
-                ${item.materiais
-                    ? item.materiais.join(", ")
-                    : "Não informado"}
-            </td>
-
-            <td class="status-${item.status.replace(" ", "-")}">
-                ${item.status}
-            </td>
-
-            <td>
-                ${item.empresa || "Sem nenhuma empresa"}
-            </td>
-
-            <td class="acoes"
-                onclick="event.stopPropagation()">
-
-                <button
-                    class="btn-editar"
-                    onclick="editarSolicitacao(${item.id})">
-                    Editar
-                </button>
-
-                <button
-                    class="btn-excluir"
-                    onclick="excluirSolicitacao(${item.id})">
-                    Excluir
-                </button>
-
-                ${
-                    item.status !== "Em andamento"
-                    ? `
-                        <button
-                            class="btn-aceitar"
-                            onclick="aceitarServico(${item.id})">
-                            Aceitar
-                        </button>
-                    `
-                    : `
-                        <button
-                            class="btn-cancelar"
-                            onclick="cancelarServico(${item.id})">
-                            Cancelar
-                        </button>
-                    `
-                }
-
-            </td>
-
+            <td>${item.materiais ? item.materiais.join(", ") : "Não informado"}</td>
+            <td class="status-${item.status.replace(" ", "-")}">${item.status}</td>
+            <td>${item.empresa || "Sem nenhuma empresa"}</td>
+            <td class="acoes" onclick="event.stopPropagation()">${botoesAcao}</td>
         </tr>
-
     `;
 }
 
-
-// VER DETALHES
 async function verDetalhes(id) {
-
     const resposta = await fetch(`${api}/${id}`);
-
     const item = await resposta.json();
-
     abrirModal(item);
-
 }
 
+if (form) {
+    form.addEventListener("submit", async (e) => {
 
-// SUBMIT FORM
-form.addEventListener("submit", async (e) => {
+        e.preventDefault();
 
-    e.preventDefault();
+        if (!podeCriarSolicitacao()) {
+            alert("Você não tem permissão para criar solicitações.");
+            return;
+        }
 
-    const nome = document.getElementById("fnome").value;
+        const nome      = document.getElementById("fnome").value;
+        const telefone  = document.getElementById("ftelefone").value;
+        const endereco  = document.getElementById("fendereco").value;
+        const bairro    = document.getElementById("fbairro").value;
+        const quantidade = document.getElementById("fquantidade").value;
+        const data      = document.getElementById("fdata").value;
+        const descricao = document.getElementById("fdescricao").value;
 
-    const telefone = document.getElementById("ftelefone").value;
+        const materiais = [];
+        if (document.getElementById("vidro").checked)     materiais.push("Vidro");
+        if (document.getElementById("plastico").checked)  materiais.push("Plástico");
+        if (document.getElementById("papel").checked)     materiais.push("Papel");
+        if (document.getElementById("metal").checked)     materiais.push("Metal");
+        if (document.getElementById("eletronico").checked) materiais.push("Eletrônico");
 
-    const endereco = document.getElementById("fendereco").value;
+        const novaSolicitacao = {
+            usuarioId:      usuarioCorrente.id,
+            nomeSolicitante: nome,
+            telefone,
+            endereco,
+            bairro,
+            quantidade,
+            dataSolicitada: data,
+            descricao,
+            materiais,
+            status:  "Disponível",
+            empresa: "Nenhuma"
+        };
 
-    const bairro = document.getElementById("fbairro").value;
+        if (idEditando === null) {
+            await fetch(api, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(novaSolicitacao)
+            });
+            alert("Solicitação cadastrada com sucesso!");
+        } else {
+            await fetch(`${api}/${idEditando}`, {
+                method: "PUT",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(novaSolicitacao)
+            });
+            alert("Solicitação atualizada!");
+            idEditando = null;
+        }
 
-    const quantidade = document.getElementById("fquantidade").value;
+        form.reset();
+        carregarSolicitacoes();
+    });
+}
 
-    const data = document.getElementById("fdata").value;
-
-    const descricao = document.getElementById("fdescricao").value;
-
-
-    // MATERIAIS
-    const materiais = [];
-
-    if (document.getElementById("vidro").checked) {
-        materiais.push("Vidro");
-    }
-
-    if (document.getElementById("plastico").checked) {
-        materiais.push("Plástico");
-    }
-
-    if (document.getElementById("papel").checked) {
-        materiais.push("Papel");
-    }
-
-    if (document.getElementById("metal").checked) {
-        materiais.push("Metal");
-    }
-
-    if (document.getElementById("eletronico").checked) {
-        materiais.push("Eletrônico");
-    }
-
-
-    const novaSolicitacao = {
-
-        nomeSolicitante: nome,
-
-        telefone,
-
-        endereco,
-
-        bairro,
-
-        quantidade,
-
-        dataSolicitada: data,
-
-        descricao,
-
-        materiais,
-
-        status: "Disponível",
-
-        empresa: "Nenhuma"
-
-    };
-
-
-    // CADASTRAR
-    if (idEditando === null) {
-
-        await fetch(api, {
-
-            method: "POST",
-
-            headers: {
-                "Content-Type": "application/json"
-            },
-
-            body: JSON.stringify(novaSolicitacao)
-
-        });
-
-        alert("Solicitação cadastrada com sucesso!");
-
-    }
-
-    // EDITAR
-    else {
-
-        await fetch(`${api}/${idEditando}`, {
-
-            method: "PUT",
-
-            headers: {
-                "Content-Type": "application/json"
-            },
-
-            body: JSON.stringify(novaSolicitacao)
-
-        });
-
-        alert("Solicitação atualizada!");
-
-        idEditando = null;
-
-    }
-
-    form.reset();
-
-    carregarSolicitacoes();
-
-});
-
-
-// CARREGAR SOLICITAÇÕES
 async function carregarSolicitacoes() {
 
     const resposta = await fetch(api);
+    const todos    = await resposta.json();
 
-    const dados = await resposta.json();
+    let dados;
 
-    const tabela = document.getElementById("listaSolicitacoes");
-
-    tabela.innerHTML = "";
-
-    dados.forEach(item => {
-
-        tabela.innerHTML += gerarLinha(item);
-
-    });
-
-}
-
-
-// EXCLUIR
-async function excluirSolicitacao(id) {
-
-    const confirmar = confirm(
-        "Deseja excluir esta solicitação?"
-    );
-
-    if (confirmar) {
-
-        await fetch(`${api}/${id}`, {
-
-            method: "DELETE"
-
-        });
-
-        carregarSolicitacoes();
-
+    if (usuarioCorrente.tipo === "administrador") {
+        dados = todos;
+    } else if (usuarioCorrente.tipo === "empresa") {
+        dados = todos.filter(item =>
+            item.status === "Disponível" ||
+            item.empresa === usuarioCorrente.nome
+        );
+    } else {
+        dados = todos.filter(item =>
+            String(item.usuarioId) === String(usuarioCorrente.id)
+        );
     }
 
+    const tabela = document.getElementById("listaSolicitacoes");
+    tabela.innerHTML = "";
+    dados.forEach(item => { tabela.innerHTML += gerarLinha(item); });
 }
 
-
-// EDITAR
-async function editarSolicitacao(id) {
-
+async function excluirSolicitacao(id) {
     const resposta = await fetch(`${api}/${id}`);
+    const item     = await resposta.json();
 
-    const item = await resposta.json();
+    if (!podeEditarExcluir(item)) {
+        alert("Você não tem permissão para excluir esta solicitação.");
+        return;
+    }
+
+    if (confirm("Deseja excluir esta solicitação?")) {
+        await fetch(`${api}/${id}`, { method: "DELETE" });
+        carregarSolicitacoes();
+    }
+}
+
+async function editarSolicitacao(id) {
+    const resposta = await fetch(`${api}/${id}`);
+    const item     = await resposta.json();
+
+    if (!podeEditarExcluir(item)) {
+        alert("Você não tem permissão para editar esta solicitação.");
+        return;
+    }
 
     idEditando = id;
 
+    document.getElementById("fnome").value      = item.nomeSolicitante;
+    document.getElementById("ftelefone").value  = item.telefone;
+    document.getElementById("fendereco").value  = item.endereco;
+    document.getElementById("fbairro").value    = item.bairro;
+    document.getElementById("fquantidade").value = item.quantidade;
+    document.getElementById("fdata").value      = item.dataSolicitada;
+    document.getElementById("fdescricao").value = item.descricao;
 
-    document.getElementById("fnome").value =
-        item.nomeSolicitante;
-
-    document.getElementById("ftelefone").value =
-        item.telefone;
-
-    document.getElementById("fendereco").value =
-        item.endereco;
-
-    document.getElementById("fbairro").value =
-        item.bairro;
-
-    document.getElementById("fquantidade").value =
-        item.quantidade;
-
-    document.getElementById("fdata").value =
-        item.dataSolicitada;
-
-    document.getElementById("fdescricao").value =
-        item.descricao;
-
-
-    document.getElementById("vidro").checked =
-        item.materiais.includes("Vidro");
-
-    document.getElementById("plastico").checked =
-        item.materiais.includes("Plástico");
-
-    document.getElementById("papel").checked =
-        item.materiais.includes("Papel");
-
-    document.getElementById("metal").checked =
-        item.materiais.includes("Metal");
-
-    document.getElementById("eletronico").checked =
-        item.materiais.includes("Eletrônico");
-
+    document.getElementById("vidro").checked     = item.materiais.includes("Vidro");
+    document.getElementById("plastico").checked  = item.materiais.includes("Plástico");
+    document.getElementById("papel").checked     = item.materiais.includes("Papel");
+    document.getElementById("metal").checked     = item.materiais.includes("Metal");
+    document.getElementById("eletronico").checked = item.materiais.includes("Eletrônico");
 }
 
-
-// ACEITAR SERVIÇO
 async function aceitarServico(id) {
+    if (!podeAceitarCancelar()) {
+        alert("Apenas empresas podem aceitar solicitações.");
+        return;
+    }
 
     const resposta = await fetch(`${api}/${id}`);
+    const item     = await resposta.json();
 
-    const item = await resposta.json();
-
-    item.status = "Em andamento";
-
-    item.empresa = "Eco Reciclagem";
-
+    item.status  = "Em andamento";
+    item.empresa = usuarioCorrente.nome;
 
     await fetch(`${api}/${id}`, {
-
         method: "PUT",
-
-        headers: {
-            "Content-Type": "application/json"
-        },
-
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify(item)
-
     });
 
     carregarSolicitacoes();
-
 }
 
-
-// CANCELAR SERVIÇO
 async function cancelarServico(id) {
+    if (!podeAceitarCancelar()) {
+        alert("Você não tem permissão para cancelar esta solicitação.");
+        return;
+    }
 
     const resposta = await fetch(`${api}/${id}`);
+    const item     = await resposta.json();
 
-    const item = await resposta.json();
-
-    item.status = "Disponível";
-
+    item.status  = "Disponível";
     item.empresa = "Nenhuma";
 
-
     await fetch(`${api}/${id}`, {
-
         method: "PUT",
-
-        headers: {
-            "Content-Type": "application/json"
-        },
-
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify(item)
-
     });
 
     carregarSolicitacoes();
-
 }
 
+document.getElementById("pesquisa").addEventListener("keyup", async (e) => {
+    const valor = e.target.value.toLowerCase();
+    const resposta = await fetch(api);
+    const dados    = await resposta.json();
 
-// PESQUISA
-document
-    .getElementById("pesquisa")
-    .addEventListener("keyup", async (e) => {
+    const filtrados = dados.filter(item =>
+        item.nomeSolicitante.toLowerCase().includes(valor) ||
+        item.bairro.toLowerCase().includes(valor)
+    );
 
-        const valor = e.target.value.toLowerCase();
+    const tabela = document.getElementById("listaSolicitacoes");
+    tabela.innerHTML = "";
+    filtrados.forEach(item => { tabela.innerHTML += gerarLinha(item); });
+});
 
-        const resposta = await fetch(api);
-
-        const dados = await resposta.json();
-
-
-        const filtrados = dados.filter(item =>
-
-            item.nomeSolicitante
-                .toLowerCase()
-                .includes(valor)
-
-            ||
-
-            item.bairro
-                .toLowerCase()
-                .includes(valor)
-
-        );
-
-
-        const tabela = document.getElementById("listaSolicitacoes");
-
-        tabela.innerHTML = "";
-
-
-        filtrados.forEach(item => {
-
-            tabela.innerHTML += gerarLinha(item);
-
-        });
-
-    });
-
-
-// ABRIR MODAL
 function abrirModal(item) {
-
-    document.getElementById("modalDetalhes")
-        .style.display = "flex";
-
-
-    document.getElementById("detalheNome")
-        .innerText = item.nomeSolicitante;
-
-    document.getElementById("detalheTelefone")
-        .innerText = item.telefone;
-
-    document.getElementById("detalheEndereco")
-        .innerText = item.endereco;
-
-    document.getElementById("detalheBairro")
-        .innerText = item.bairro;
-
-    document.getElementById("detalheQuantidade")
-        .innerText = item.quantidade;
-
-    document.getElementById("detalheData")
-        .innerText = item.dataSolicitada;
-
-    document.getElementById("detalheMateriais")
-        .innerText = item.materiais.join(", ");
-
-    document.getElementById("detalheDescricao")
-        .innerText = item.descricao;
-
-    document.getElementById("detalheStatus")
-        .innerText = item.status;
-
-    document.getElementById("detalheEmpresa")
-        .innerText = item.empresa || "Nenhuma empresa";
-
+    document.getElementById("modalDetalhes").style.display = "flex";
+    document.getElementById("detalheNome").innerText       = item.nomeSolicitante;
+    document.getElementById("detalheTelefone").innerText   = item.telefone;
+    document.getElementById("detalheEndereco").innerText   = item.endereco;
+    document.getElementById("detalheBairro").innerText     = item.bairro;
+    document.getElementById("detalheQuantidade").innerText = item.quantidade;
+    document.getElementById("detalheData").innerText       = item.dataSolicitada;
+    document.getElementById("detalheMateriais").innerText  = item.materiais.join(", ");
+    document.getElementById("detalheDescricao").innerText  = item.descricao;
+    document.getElementById("detalheStatus").innerText     = item.status;
+    document.getElementById("detalheEmpresa").innerText    = item.empresa || "Nenhuma empresa";
 }
 
-
-// FECHAR MODAL
 function fecharModal() {
-
-    document.getElementById("modalDetalhes")
-        .style.display = "none";
-
+    document.getElementById("modalDetalhes").style.display = "none";
 }
 
-
-// INICIAR
 carregarSolicitacoes();

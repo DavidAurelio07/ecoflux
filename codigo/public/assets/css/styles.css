@@ -2109,3 +2109,48 @@ body{
         flex-direction: column;
     }
 }
+
+/* USUÁRIO LOGADO / LOGOUT */
+
+.user-info-box {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.user-info-nome {
+    color: #ffffff;
+    font-family: 'Nunito', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.user-info-tipo {
+    background-color: rgba(255, 255, 255, 0.2);
+    color: #ffffff;
+    font-family: 'Nunito', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 2px 8px;
+    border-radius: 20px;
+}
+
+.btn-logout {
+    background-color: transparent;
+    border: 1.5px solid rgba(255, 255, 255, 0.6);
+    color: #ffffff;
+    font-family: 'Nunito', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 5px 14px;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.btn-logout:hover {
+    background-color: rgba(255, 255, 255, 0.15);
+    border-color: #ffffff;
+}

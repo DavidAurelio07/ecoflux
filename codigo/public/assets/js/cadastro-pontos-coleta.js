@@ -175,17 +175,38 @@ function filtrarTabela() {
     const linha = document.createElement("tr");
     if (ponto.id === idSelecionado) linha.classList.add("linha-selecionada");
 
+    const tdAcoes = document.createElement("td");
+    const divAcoes = document.createElement("div");
+    divAcoes.className = "pc-acoes";
+
+    const btnEditar = document.createElement("button");
+    btnEditar.className = "pc-btn-icone editar";
+    btnEditar.title = "Editar";
+    btnEditar.innerHTML = iconeEditar();
+    btnEditar.onclick = () => selecionarParaEditar(ponto.id);
+
+    const btnExcluir = document.createElement("button");
+    btnExcluir.className = "pc-btn-icone deletar";
+    btnExcluir.title = "Excluir";
+    btnExcluir.innerHTML = iconeLixeira();
+    btnExcluir.onclick = () => selecionarEExcluir(ponto.id);
+
+    const btnDetalhes = document.createElement("button");
+    btnDetalhes.className = "pc-btn-icone expandir";
+    btnDetalhes.title = "Detalhes";
+    btnDetalhes.innerHTML = iconeChevron();
+    btnDetalhes.onclick = () => alternarDetalhes(ponto.id);
+
+    divAcoes.appendChild(btnEditar);
+    divAcoes.appendChild(btnExcluir);
+    divAcoes.appendChild(btnDetalhes);
+    tdAcoes.appendChild(divAcoes);
+
     linha.innerHTML =
       "<td>" + ponto.nome + "</td>" +
       "<td>" + ponto.bairro + "</td>" +
-      "<td>" + (ponto.materiais || []).join(", ") + "</td>" +
-      "<td>" +
-        "<div class='pc-acoes'>" +
-          "<button class='pc-btn-icone editar'   title='Editar'   onclick='selecionarParaEditar(" + ponto.id + ")'>" + iconeEditar() + "</button>" +
-          "<button class='pc-btn-icone deletar'  title='Excluir'  onclick='selecionarEExcluir(" + ponto.id + ")'>" + iconeLixeira() + "</button>" +
-          "<button class='pc-btn-icone expandir' title='Detalhes' onclick='alternarDetalhes(" + ponto.id + ")'>" + iconeChevron() + "</button>" +
-        "</div>" +
-      "</td>";
+      "<td>" + (ponto.materiais || []).join(", ") + "</td>";
+    linha.appendChild(tdAcoes);
 
     corpo.appendChild(linha);
 

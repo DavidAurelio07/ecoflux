@@ -12,7 +12,7 @@
 
 // Página inicial de Login
 const LOGIN_URL = "/modulos/login/login.html";
-let RETURN_URL = "/modulos/index.html";
+let RETURN_URL = "/index.html";
 const API_URL = '/usuarios';
 
 // Objeto para o banco de dados de usuários baseado em JSON
@@ -25,10 +25,6 @@ var usuarioCorrente = {};
 function initLoginApp () {
     let pagina = window.location.pathname;
     if (pagina != LOGIN_URL) {
-        // CONFIGURA A URLS DE RETORNO COMO A PÁGINA ATUAL
-        sessionStorage.setItem('returnURL', pagina);
-        RETURN_URL = pagina;
-
         // INICIALIZA USUARIOCORRENTE A PARTIR DE DADOS NO LOCAL STORAGE, CASO EXISTA
         usuarioCorrenteJSON = sessionStorage.getItem('usuarioCorrente');
         if (usuarioCorrenteJSON) {
@@ -47,10 +43,9 @@ function initLoginApp () {
         });
     }
     else {
-        // VERIFICA SE A URL DE RETORNO ESTÁ DEFINIDA NO SESSION STORAGE, CASO CONTRARIO USA A PÁGINA INICIAL
-        let returnURL = sessionStorage.getItem('returnURL');
-        RETURN_URL = returnURL || RETURN_URL
-        
+        // LIMPA QUALQUER RETORNO SALVO ANTERIORMENTE E SEMPRE VAI PARA A HOME
+        sessionStorage.removeItem('returnURL');
+
         // INICIALIZA BANCO DE DADOS DE USUÁRIOS
         carregarUsuarios(() => {
             console.log('Usuários carregados...');
@@ -147,15 +142,19 @@ function addUser (nome, login, senha, email, tipo) {
 function showUserInfo (element) {
     var elemUser = document.getElementById(element);
     if (elemUser) {
-        elemUser.innerHTML = `${usuarioCorrente.nome} (${usuarioCorrente.login}) 
-                    <a onclick="logoutUser()">❌</a>`;
+        elemUser.innerHTML = `
+            <div class="user-info-box">
+                <span class="user-info-nome">${usuarioCorrente.nome}</span>
+                <span class="user-info-tipo">${usuarioCorrente.tipo}</span>
+                <button class="btn-logout" onclick="logoutUser()">Sair</button>
+            </div>`;
     }
 }
 
 function protegerPagina (tiposPermitidos) {
     if (!tiposPermitidos.includes(usuarioCorrente.tipo)) {
         alert('Você não tem permissão para acessar esta página.');
-        window.location.href = '/modulos/index.html';
+        window.location.href = '/index.html';
     }
 }
 

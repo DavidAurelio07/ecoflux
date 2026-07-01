@@ -159,42 +159,20 @@
   ],
   "solicitacoesColeta": [
     {
-      "id": "1",
-      "usuarioId": 2,
-      "empresaId": null,
-      "nomeSolicitante": "Maria Clara",
-      "telefone": "(31) 99999-1111",
-      "endereco": "Rua das Flores, 120",
-      "bairro": "Centro",
-      "cidade": "Belo Horizonte",
-      "materiais": [
-        "Plástico",
-        "Papel"
-      ],
-      "quantidade": "3 sacos",
-      "dataSolicitada": "2026-05-10",
-      "descricao": "Materiais separados corretamente para coleta.",
-      "status": "Em andamento",
-      "empresa": "Eco Reciclagem"
-    },
-    {
-      "id": "2",
-      "usuarioId": 1,
-      "empresaId": "EMP001",
       "nomeSolicitante": "Carlos Eduardo",
       "telefone": "(31) 98888-7777",
       "endereco": "Av. Amazonas, 500",
       "bairro": "Savassi",
-      "cidade": "Belo Horizonte",
-      "materiais": [
-        "Metal",
-        "Vidro"
-      ],
       "quantidade": "5 caixas",
       "dataSolicitada": "2026-05-12",
-      "descricao": "Materiais armazenados na garagem.",
+      "descricao": "Materiais armazenados na garagem.\n",
+      "materiais": [
+        "Vidro",
+        "Metal"
+      ],
       "status": "Em andamento",
-      "empresa": "Eco Reciclagem"
+      "empresa": "Eco Reciclagem",
+      "id": "2"
     },
     {
       "id": "3",
@@ -337,8 +315,7 @@
       "atendePessoasFisicas": true,
       "atendeEmpresas": true,
       "raioAtendimento": 20,
-      "certificacaoAmbiental": "Sim",
-      "status": "ativa"
+      "certificacaoAmbiental": "Sim"
     },
     {
       "id": "EMP002",
