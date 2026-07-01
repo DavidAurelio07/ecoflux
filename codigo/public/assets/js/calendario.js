@@ -1,23 +1,22 @@
-
 const apiUrl = 'http://localhost:3000';
 const form = document.querySelector(".calendario-form");
 const select = document.querySelector("#regiao");
 const resultado = document.querySelector(".calendario-result");
 
 const materiais = {
-  1: "Papel e Papelão",
+  1: "Papel",
   2: "Plástico",
   3: "Vidro",
-  4: "Orgânicos",
-  5: "Eletrônicos",
+  4: "Metal",
+  5: "Eletrônico",
 };
 
 const icones = {
-  "Papel e Papelão":      "📄",
-  "Plástico":             "♻️",
-  "Vidro":                "🍾",
-  "Orgânicos":            "🌿",
-  "Eletrônicos":          "💻",
+  "Papel":      "📄",
+  "Plástico":   "♻️",
+  "Vidro":      "🍾",
+  "Metal":      "🔩",
+  "Eletrônico": "💻",
 };
 
 function filtrarEmpresas(empresas, materiaisIds) {

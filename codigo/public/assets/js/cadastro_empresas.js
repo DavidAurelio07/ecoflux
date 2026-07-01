@@ -375,9 +375,7 @@ function visualizarEmpresa(id) {
 }
 
 function gerarId() {
-  const nums = todasEmpresasGlobais.map(e => parseInt((e.id || '').replace('EMP', '')) || 0);
-  const max  = nums.length ? Math.max(...nums) : 0;
-  return 'EMP' + String(max + 1).padStart(3, '0');
+  return 'EMP' + Math.random().toString(36).slice(2, 10).toUpperCase();
 }
 
 function mostrarToast(msg, tipo = 'ok') {

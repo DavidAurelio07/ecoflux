@@ -356,7 +356,7 @@ function abrirModal(item) {
     document.getElementById("detalheBairro").innerText     = item.bairro;
     document.getElementById("detalheQuantidade").innerText = item.quantidade;
     document.getElementById("detalheData").innerText       = item.dataSolicitada;
-    document.getElementById("detalheMateriais").innerText  = item.materiais.join(", ");
+    document.getElementById("detalheMateriais").innerText  = (item.materiais || []).join(", ");
     document.getElementById("detalheDescricao").innerText  = item.descricao;
     document.getElementById("detalheStatus").innerText     = item.status;
     document.getElementById("detalheEmpresa").innerText    = item.empresa || "Nenhuma empresa";

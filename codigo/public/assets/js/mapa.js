@@ -76,10 +76,10 @@ function plotarPonto(ponto) {
         <div class="eco-endereco">${enderecoCompleto}</div>
     `;
 
-    // clicar na lista → ir no mapa
+    // clicar na lista → ir para a página de detalhe do ponto
+    item.style.cursor = "pointer";
     item.addEventListener("click", () => {
-        mapa.setView([ponto.latitude, ponto.longitude], 16);
-        marcador.openPopup();
+        window.location.href = "../detalhe-pontos-de-coleta/?id=" + ponto.id;
     });
 
     lista.appendChild(item);
