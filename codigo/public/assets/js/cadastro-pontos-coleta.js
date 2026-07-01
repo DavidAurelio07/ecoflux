@@ -15,7 +15,7 @@ async function carregarDados() {
 
     pontos = (usuarioCorrente.tipo === 'administrador')
       ? todosPontos
-      : todosPontos.filter(p => p.usuarioId === usuarioCorrente.id);
+      : todosPontos.filter(p => String(p.usuarioId) === String(usuarioCorrente.id));
   } catch {
     mostrarMensagem("Não foi possível conectar ao servidor. Verifique se o json-server está rodando.", "erro");
     pontos = [];

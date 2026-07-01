@@ -67,7 +67,7 @@ async function carregarEmpresas() {
 
     empresas = (usuarioCorrente.tipo === 'administrador')
       ? todasEmpresas
-      : todasEmpresas.filter(e => e.usuarioId === usuarioCorrente.id);
+      : todasEmpresas.filter(e => String(e.usuarioId) === String(usuarioCorrente.id));
 
     empresasFiltradas = [...empresas];
     paginaAtual = 1;

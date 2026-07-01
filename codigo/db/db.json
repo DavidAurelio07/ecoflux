@@ -70,18 +70,18 @@
       "endereco": "Rua A, 123",
       "bairro": "Centro",
       "cidade": "Belo Horizonte",
-      "materiaisIds": [
-        2
-      ],
       "descricao": "Coleta de plástico",
       "ativo": true,
-      "usuarioId": 1,
+      "usuarioId": "4",
       "latitude": -19.936,
       "longitude": -43.934,
       "horario": "Seg-Sex: 8h-18h | Sáb: 8h-12h",
       "tipo": "reciclagem",
       "favorito": false,
-      "avaliacao": 4
+      "avaliacao": 4,
+      "materiais": [
+        "Plástico"
+      ]
     },
     {
       "id": "2",
@@ -89,19 +89,19 @@
       "endereco": "Av. Otacílio Negrão de Lima, 5000 - Pampulha",
       "bairro": "Pampulha",
       "cidade": "Belo Horizonte",
-      "materiaisIds": [
-        1,
-        3
-      ],
       "descricao": "Ponto de coleta comum",
       "ativo": true,
-      "usuarioId": 1,
+      "usuarioId": "4",
       "latitude": -19.865,
       "longitude": -43.971,
       "horario": "Seg-Dom: 6h-20h",
       "tipo": "lixo_comum",
       "favorito": false,
-      "avaliacao": 5
+      "avaliacao": 5,
+      "materiais": [
+        "Papel",
+        "Vidro"
+      ]
     },
     {
       "id": "3",
@@ -109,19 +109,19 @@
       "endereco": "Av. Afonso Pena, 1500 - Centro",
       "bairro": "Centro",
       "cidade": "Belo Horizonte",
-      "materiaisIds": [
-        2,
-        4
-      ],
       "descricao": "Centro de reciclagem urbano",
       "ativo": true,
-      "usuarioId": 1,
+      "usuarioId": "5",
       "latitude": -19.919,
       "longitude": -43.938,
       "horario": "Seg-Sex: 7h-19h",
       "tipo": "reciclagem",
       "favorito": true,
-      "avaliacao": 4
+      "avaliacao": 4,
+      "materiais": [
+        "Plástico",
+        "Metal"
+      ]
     },
     {
       "id": "4",
@@ -129,32 +129,33 @@
       "endereco": "Av. Tito Fulgêncio, 800 - Barreiro",
       "bairro": "Barreiro",
       "cidade": "Belo Horizonte",
-      "materiaisIds": [
-        1,
-        2,
-        3
-      ],
       "descricao": "Ecoponto regional",
       "ativo": true,
-      "usuarioId": 1,
+      "usuarioId": "5",
       "latitude": -20.017,
       "longitude": -44.004,
       "horario": "Seg-Sáb: 8h-17h",
       "tipo": "reciclagem",
       "favorito": false,
-      "avaliacao": 4
+      "avaliacao": 4,
+      "materiais": [
+        "Papel",
+        "Plástico",
+        "Vidro"
+      ]
     },
     {
-      "nome": "asd",
-      "endereco": "asd",
-      "bairro": "das",
-      "cidade": "das",
-      "descricao": "dsa",
+      "nome": "EcoReciclagem",
+      "endereco": "Rua X, 504",
+      "bairro": "Bandeirantes",
+      "cidade": "São Paulo",
+      "descricao": "",
       "materiais": [
-        "Plástico"
+        "Vidro",
+        "Metal"
       ],
       "usuarioId": "4",
-      "id": "GrJP6otvzm4"
+      "id": "Lyt-UTr7CSY"
     }
   ],
   "solicitacoesColeta": [
@@ -290,7 +291,7 @@
   "empresas": [
     {
       "id": "EMP001",
-      "usuarioId": 4,
+      "usuarioId": "4",
       "nomeFantasia": "Eco Reciclagem",
       "razaoSocial": "Eco Reciclagem Ltda",
       "cnpj": "12.345.678/0001-90",
@@ -315,11 +316,12 @@
       "atendePessoasFisicas": true,
       "atendeEmpresas": true,
       "raioAtendimento": 20,
-      "certificacaoAmbiental": "Sim"
+      "certificacaoAmbiental": "Sim",
+      "status": "ativa"
     },
     {
       "id": "EMP002",
-      "usuarioId": 5,
+      "usuarioId": "5",
       "nomeFantasia": "Verde Soluções Ambientais",
       "razaoSocial": "Verde Soluções Ambientais S/A",
       "cnpj": "23.456.789/0001-01",
@@ -374,7 +376,8 @@
       "atendeEmpresas": false,
       "raioAtendimento": 15,
       "certificacaoAmbiental": "Não",
-      "status": "pendente"
+      "status": "pendente",
+      "usuarioId": null
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"
