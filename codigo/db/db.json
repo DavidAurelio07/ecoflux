@@ -63,6 +63,14 @@
       "email": "reciclagemeco@gmail.com",
       "tipo": "empresa",
       "id": "dXbQIGQ4Kfw"
+    },
+    {
+      "login": "Saul",
+      "senha": "123",
+      "nome": "Saul de Castro Macedo",
+      "email": "saulcastro@gmai.com",
+      "tipo": "cliente",
+      "id": "l5iL6L6t7Tg"
     }
   ],
   "materiais": [
