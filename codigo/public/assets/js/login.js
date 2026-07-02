@@ -11,7 +11,7 @@
 
 
 // Página inicial de Login
-const LOGIN_URL = "/modulos/login/login.html";
+const LOGIN_URL = "/login/login.html";
 let RETURN_URL = "/index.html";
 const API_URL = '/usuarios';
 

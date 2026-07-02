@@ -65,12 +65,21 @@
       "id": "dXbQIGQ4Kfw"
     },
     {
+<<<<<<< HEAD
       "login": "Saul",
       "senha": "123",
       "nome": "Saul de Castro Macedo",
       "email": "saulcastro@gmai.com",
       "tipo": "cliente",
       "id": "l5iL6L6t7Tg"
+=======
+      "login": "tiago_belico",
+      "senha": "123",
+      "nome": "Tiago Belico",
+      "email": "tiagobelico@gmail.com",
+      "tipo": "cliente",
+      "id": "DpH13IE"
+>>>>>>> f768e2b44554aff7d0f350d915aa53c6611ed8ca
     }
   ],
   "materiais": [
@@ -521,6 +530,22 @@
       ],
       "status": "Em andamento",
       "empresa": "Verde Soluções Ambientais"
+    },
+    {
+      "usuarioId": "DpH13IE",
+      "nomeSolicitante": "Tiago Belico",
+      "telefone": "31 99355-9641",
+      "endereco": " Rua  Bangu",
+      "bairro": "215",
+      "quantidade": "50",
+      "dataSolicitada": "2026-07-25",
+      "descricao": "Peças  de carro usado e peças de moto",
+      "materiais": [
+        "Metal"
+      ],
+      "status": "Disponível",
+      "empresa": "Nenhuma",
+      "id": "ZgfX8il"
     }
   ],
   "calendariosColeta": [

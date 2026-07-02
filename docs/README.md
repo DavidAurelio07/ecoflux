@@ -222,7 +222,7 @@ Permite o acesso de usuários cadastrados no sistema com diferentes perfis: admi
   * O sistema validará as credenciais e identificará o tipo de usuário.
 * **Arquivos relacionados:** `modulos/login/index.html`, `assets/js/login.js`
 
-![Tela de Funcionalidade](images/login.jfif)
+![Tela de Funcionalidade](images/login.png)
 
 ### Funcionalidade 2 - Mapa de Pontos de Coleta
 

@@ -1,4 +1,4 @@
-const apiUrl = 'http://localhost:3000';
+const apiUrl = '';
 const form = document.querySelector(".calendario-form");
 const select = document.querySelector("#regiao");
 const resultado = document.querySelector(".calendario-result");

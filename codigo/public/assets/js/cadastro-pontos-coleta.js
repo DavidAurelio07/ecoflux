@@ -1,4 +1,4 @@
-const api = "http://localhost:3000/pontosColeta";
+const api = "/pontosColeta";
 let pontos = [];
 let idSelecionado = null;
 

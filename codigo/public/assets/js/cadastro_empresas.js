@@ -1,4 +1,4 @@
-const EMPRESAS_API_URL = 'http://localhost:3000/empresas';
+const EMPRESAS_API_URL = '/empresas';
 
 const inputNomeFantasia    = document.getElementById('emp-nomeFantasia');
 const inputRazaoSocial     = document.getElementById('emp-razaoSocial');
