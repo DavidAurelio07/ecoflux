@@ -178,7 +178,7 @@ Relação de ferramentas empregadas pelo grupo durante o projeto.
 | Ambiente                    | Plataforma | Link de acesso                                     |
 | --------------------------- | ---------- | -------------------------------------------------- |
 | Processo de Design Thinking | Miro       | https://miro.com/welcomeonboard/Z0FtUzNXbGRzVCt3MEd5L2YzWmNRamFPeE1WUzhvVThvY3VXQWxwMDluemYwYVVyNGJCcGt4WFhJTWdrK2xyYzFjcjV4WS9FSFNjT1VOM1Rvc2VuYjBmSEltOUFGRlF5a1Zuay9uTnJQREgxSlcvQ2lQOElmL0JKY1BNbDhrVVlBd044SHFHaVlWYWk0d3NxeHNmeG9BPT0hdjE=?share_link_id=964897650617       |
-| Repositório de código     | GitHub     | https://github.com/ICEI-PUC-Minas-PMGES-TI/pmg-es-2026-1-ti1-0427100-ecoflux.git     |
+| Repositório de código     | GitHub     | https://github.com/ICEI-PUC-Minas-PMGES-TI/pmg-es-2026-1-ti1-0427100-ecoflux     |
 | Hospedagem do site          | Render     | https://ecoflux-33eg.onrender.com/login/login.html |
 | Protótipo Interativo       | MarvelApp  |https://marvelapp.com/prototype/35d96g5g/screen/98674384  |
 |                             |            |                                                    |
