@@ -1,36 +1,38 @@
-[![Open in Codespaces](https://classroom.github.com/assets/launch-codespace-2972f46106e565e64193e422d61a12cf1da4916b45550586e14ef0a7c637dd04.svg)](https://classroom.github.com/open-in-codespaces?assignment_repo_id=23490669)
-# ECOFLUX
+# EcoFlux 
 
-Escreva um ou dois parágrafo resumindo o objetivo do seu projeto.
+Plataforma web desenvolvida para facilitar o acesso à reciclagem e à coleta seletiva. O EcoFlux conecta cidadãos, pontos de coleta e empresas parceiras, permitindo consultar pontos de coleta, agendar a retirada de materiais recicláveis e acompanhar o calendário de coleta por região — tornando o processo mais simples e acessível no dia a dia.
 
-## Alunos integrantes da equipe
+🔗 [Acesse o projeto no ar](https://ecoflux-33eg.onrender.com/login/login.html)
 
-* Tiago Belico de Oliveira e Silva
-* Saul de Castro Macedo
-* David Aurélio Pedrosa
-* Daniel Eiji Serra Tsuruga
+## O problema
 
-## Professores responsáveis
+O descarte incorreto de lixo e a baixa adesão à reciclagem nas cidades acontecem, em grande parte, pela falta de informação da população e pelo acesso limitado à coleta seletiva. O EcoFlux nasceu para reduzir essa distância, aproximando cidadãos, catadores e gestores públicos.
 
-* Cleiton Silva Tavares
-* Ricardo Bruno da Cruz Costa
-* Rommel Vieira Carneiro
+## Funcionalidades
 
+- **Login** de usuários
+- **Mapa de pontos de coleta** com localização e detalhes
+- **Cadastro de pontos de coleta**
+- **Cadastro de empresas** parceiras de reciclagem
+- **Solicitação de coleta** — cidadão agenda retirada de materiais recicláveis
+- **Calendário de coleta** por região
 
+## Tecnologias
 
-## Instruções de utilização 
+- HTML5, CSS3, JavaScript
+- Node.js
+- JSON Server (API REST simulada)
+- Bootstrap
 
-> **IMPORTANTE: APAGUE ESSA SEÇÃO DE INSTRUÇÕES ANTES DE ENTREGAR SEU TRABALHO**
+## Minha contribuição no projeto - David Aurélio
 
-No desenvolvimento desse trabalho, o grupo deverá utilizar esse repositório como local para entrega de todos os artefatos a serem produzidos. Em especial, o grupo deverá providenciar a alteração dos seguintes arquivos:
+Fui responsável pelo módulo de **Solicitação de Coleta** (interface, lógica em JavaScript e estrutura de dados), além de contribuir com estilização (CSS) e ajustes/integração em praticamente todos os outros módulos (login, mapa de coleta, cadastro de pontos, cadastro de empresas e calendário). Também participei da fase de Product Discovery, incluindo pesquisa do problema, criação de personas, proposta de valor e wireframes.
 
-* **Capa do projeto** (Esse arquivo aqui): Informação básica sobre o projeto, alunos do grupo e professores responsáveis;
-* **Arquivo CITATION.cff**: descritor do projeto, utilizado para geração do certificado ao final da disciplina.
-* **Pasta código**: todos os arquivos resultantes da programação do software.
-* **Pasta docs --> arquivo README.md**: Documentação completa do projeto.
-* **Pasta video**: video de apresentação do projeto.
+## Equipe
 
-Toda a documentação do projeto é estruturada por meio da linguagem Markdown adotada pelo GitHub e por diversas outras plataformas. Aprenda Markdown e use para documentar o projeto:
+- Tiago Belico de Oliveira e Silva
+- Saul de Castro Macedo
+- David Aurélio Pedrosa
+- Daniel Eiji Serra Tsuruga
 
-* [Sintaxe básica de gravação e formatação no GitHub - GitHub Docs](https://docs.github.com/pt/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax)
-* [Markdown® Básico: Sintaxe, Uso &amp; Exemplos [Passo a Passo]](https://markdown.net.br/sintaxe-basica/)
+Projeto desenvolvido para a disciplina de Trabalho Interdisciplinar em Engenharia de Software — PUC Minas.
